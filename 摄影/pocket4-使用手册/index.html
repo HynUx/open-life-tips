@@ -759,7 +759,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <table>
           <thead><tr><th>挡位</th><th>怎么调</th><th>用在哪</th></tr></thead>
           <tbody>
-            <tr><td><b>自动</b>（默认）</td><td>只拖 EV（−2.0 ~ +2.0）；ISO 自动</td><td>20 张卡</td></tr>
+            <tr><td><b>自动</b>（默认）</td><td>只拖 EV（−2.0 ~ +2.0）；ISO 自动（50–12800，低光 25600）</td><td>20 张卡</td></tr>
             <tr><td><b>手动</b>（PRO）</td><td>左 S 快门 · 右 ISO；EV 失效</td><td>慢动作 / 宠物 / 演唱会 / 烟花</td></tr>
           </tbody>
         </table>
@@ -850,13 +850,44 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <h3 class="subh" id="principles">六条原理</h3>
       <div class="grid g3"><div class="spec"><div class="v">曝光与快门</div><div class="d">快门 ≈ 1/(帧率×2)：4K/30 用 1/60，4K/60 用 1/120</div><div class="d" style="margin-top:6px"><b>所以</b>：进 PRO 手动锁了快门或 ISO，EV 就不再补偿，亮度直接调 ISO 或快门</div></div><div class="spec"><div class="v">光线方向</div><div class="d">顺光平、侧光立体、逆光出轮廓</div><div class="d" style="margin-top:6px"><b>所以</b>：人像先找光，再找背景</div></div><div class="spec"><div class="v">距离与焦段</div><div class="d">人离背景越远，背景越虚；变焦只负责收紧画面</div><div class="d" style="margin-top:6px"><b>所以</b>：想突出人：靠近 + 2×；想让背景虚：人离背景远</div></div><div class="spec"><div class="v">前景与层次</div><div class="d">前、中、后三层，画面才有深度</div><div class="d" style="margin-top:6px"><b>所以</b>：风景先找前景，再摆地平线</div></div><div class="spec"><div class="v">运动与帧率</div><div class="d">高帧率凝固，更高帧率慢放</div><div class="d" style="margin-top:6px"><b>所以</b>：有动作就升帧率，别硬拍 30</div></div><div class="spec"><div class="v">色温与氛围</div><div class="d">K 值低于现场＝偏冷，高于现场＝偏暖</div><div class="d" style="margin-top:6px"><b>所以</b>：想冷就往低走，想暖就往高走</div></div></div>
 
-      <h3 class="subh">怎么用这些卡</h3>
+      <h3 class="subh">默认值（卡里没写到的，都按这个）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项</th><th>默认</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><b>挡位</b></td><td>自动</td><td>只拖 EV；S/ISO 不用碰</td></tr>
+            <tr><td><b>曝光</b></td><td>EV 0 · ISO 自动</td><td>ISO 由相机在范围内自选</td></tr>
+            <tr><td><b>快门</b></td><td>自动</td><td>≈1/(帧率×2)；手动范围 1/8000–1/4s</td></tr>
+            <tr><td><b>白平衡</b></td><td>自动 · 色调 0</td><td>想冷 / 暖再切手动 K</td></tr>
+            <tr><td><b>图像调节</b></td><td>纹理 0 · 去噪 0</td><td>左滑 → 图像调节</td></tr>
+            <tr><td><b>色彩</b></td><td>普通</td><td>左滑 → 色彩（另可选 HDR / D-Log）</td></tr>
+            <tr><td><b>胶片影调</b></td><td>关</td><td>左滑 → 胶片影调</td></tr>
+            <tr><td><b>美颜 / 对焦</b></td><td>关 / 连续</td><td>不用设</td></tr>
+            <tr><td><b>分辨率 / 帧率</b></td><td>4K/30</td><td>卡片标题另写的，以标题为准</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subh">ISO 范围（官方规格，按模式不同）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模式</th><th>ISO 范围</th></tr></thead>
+          <tbody>
+            <tr><td>拍照</td><td>50–12800</td></tr>
+            <tr><td>录像 4K/30 · 4K/60</td><td>50–12800</td></tr>
+            <tr><td>低光视频</td><td>50–25600</td></tr>
+            <tr><td>慢动作 4K/120 · 240</td><td>50–12800</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin:8px 0 0">来源：DJI 官方参数页 osmo-pocket-4/specs。自动挡里 ISO 不用设；卡片里写的 ISO 范围是场景建议值。</p>
+
+      <h3 class="subh">卡怎么读</h3>
       <ul class="how">
         <li><b>挡位看第一行</b>：自动＝只调 EV；手动＝进 PRO 调 S/ISO。</li>
         <li><b>4 张手动</b>：慢动作 / 宠物 / 演唱会 / 烟花；其余 20 张全自动。</li>
         <li><b>7 行固定</b>：挡位 · 曝光 · 白平衡 · 图像调节 · 色彩 · 胶片影调 · 其余。</li>
         <li><b>取每行第一个值</b>；灰字＝另一种挡位。</li>
-        <li><b>没写到的用默认</b>：美颜 关 · 对焦 连续 · 色彩 普通 · 胶片影调 关 · 纹理 0 · 去噪 0。</li>
         <li><b>数值来源</b>：高赞笔记实测 + 通用规律补齐，是起点值，不是官方规格。</li>
       </ul>
 
