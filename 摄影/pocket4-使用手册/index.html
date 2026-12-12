@@ -754,11 +754,17 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       </div>
 
       <h3 class="subh">EV / S / ISO 到底怎么填</h3>
-      <div class="tip" style="margin:0 0 14px">左滑 → 曝光，面板里两条路：<br>
-      · <b>自动挡</b>：拖 <b>EV</b>（−2.0 ~ +2.0）决定整体亮暗；ISO 相机自己选，卡里的 ISO 范围是建议值，暗光噪点多就改手动锁 ISO；<br>
-      · <b>切手动</b>：左边 <b>S（快门）</b>、右边 <b>ISO</b>；这时 EV 不再生效。<br>
-      卡片上写的「自动 EV +0.3 ｜ 手动 S 1/60 · ISO 100–400」，就是两种挡位各自的值。<br>
-      <b>什么时候用哪个：</b>默认<b>自动</b>（只调 EV）；要<b>锁快门</b>（跑跳、宠物、慢动作）、舞台太暗、烟花要拉线条时，才切<b>手动</b>。每张卡第一行「挡位」已直接标了推荐。<br><b>🔰 新手照这句做：24 张全用自动挡</b>，只有第一行写「手动」的 4 张（慢动作、宠物、演唱会、烟花）才进 PRO。</div>
+      <p class="note" style="margin:0 0 8px">左滑 → 曝光。两个挡位二选一：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>挡位</th><th>怎么调</th><th>用在哪</th></tr></thead>
+          <tbody>
+            <tr><td><b>自动</b>（默认）</td><td>只拖 EV（−2.0 ~ +2.0）；ISO 自动</td><td>20 张卡</td></tr>
+            <tr><td><b>手动</b>（PRO）</td><td>左 S 快门 · 右 ISO；EV 失效</td><td>慢动作 / 宠物 / 演唱会 / 烟花</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin:8px 0 0">卡里的 ISO 范围＝自动挡下的建议上限。</p>
 
       <h3 class="subh">每个参数在哪改（对照表）</h3>
       <p class="swipe">← 左右滑动看全表 →</p>
@@ -844,13 +850,15 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <h3 class="subh" id="principles">六条原理</h3>
       <div class="grid g3"><div class="spec"><div class="v">曝光与快门</div><div class="d">快门 ≈ 1/(帧率×2)：4K/30 用 1/60，4K/60 用 1/120</div><div class="d" style="margin-top:6px"><b>所以</b>：进 PRO 手动锁了快门或 ISO，EV 就不再补偿，亮度直接调 ISO 或快门</div></div><div class="spec"><div class="v">光线方向</div><div class="d">顺光平、侧光立体、逆光出轮廓</div><div class="d" style="margin-top:6px"><b>所以</b>：人像先找光，再找背景</div></div><div class="spec"><div class="v">距离与焦段</div><div class="d">人离背景越远，背景越虚；变焦只负责收紧画面</div><div class="d" style="margin-top:6px"><b>所以</b>：想突出人：靠近 + 2×；想让背景虚：人离背景远</div></div><div class="spec"><div class="v">前景与层次</div><div class="d">前、中、后三层，画面才有深度</div><div class="d" style="margin-top:6px"><b>所以</b>：风景先找前景，再摆地平线</div></div><div class="spec"><div class="v">运动与帧率</div><div class="d">高帧率凝固，更高帧率慢放</div><div class="d" style="margin-top:6px"><b>所以</b>：有动作就升帧率，别硬拍 30</div></div><div class="spec"><div class="v">色温与氛围</div><div class="d">K 值低于现场＝偏冷，高于现场＝偏暖</div><div class="d" style="margin-top:6px"><b>所以</b>：想冷就往低走，想暖就往高走</div></div></div>
 
-      <h3 class="subh">新手先记住三件事</h3>
-      <div class="grid g2">
-        <div class="tip"><b>① 挡位只看卡上第一行。</b>写「自动」＝你只拖<b>曝光</b>那行的 <b>EV</b>，S/ISO 不用碰（ISO 会自己变）；写「手动」＝进 <b>PRO</b> 拖 S 和 ISO。24 张里只有 4 张是手动：慢动作、宠物、演唱会、烟花。</div>
-        <div class="tip" style="margin-top:10px"><b>② 每张卡都是同样 7 行。</b>挡位 → 曝光 → 白平衡 → 图像调节 → 色彩 → 胶片影调 → 其余。<b>每行第一个值就是你要设的</b>，第二行灰字是另一种挡位的值。</div>
-        <div class="tip" style="margin-top:10px"><b>③ 卡上没写到的，全用默认。</b>美颜 关、对焦 连续、色彩 普通、胶片影调 关、纹理 0、去噪 0——不用另外设，也别在自动挡里找 S/ISO。</div>
-        <div class="tip" style="margin-top:10px"><b>这些数值怎么来的。</b>K 值、色调、ISO 范围摘自多篇高赞笔记的实拍参数（原帖写了数值的直接照搬）；笔记没写到的场景，按「快门 ≈ 1/(帧率×2)、白加黑减、K 低于现场偏冷」这些通用规律补齐。所以它是<b>起始参考值，不是 DJI 官方规格</b>——同一场景换个光线，数字就该动。</div>
-      </div>
+      <h3 class="subh">怎么用这些卡</h3>
+      <ul class="how">
+        <li><b>挡位看第一行</b>：自动＝只调 EV；手动＝进 PRO 调 S/ISO。</li>
+        <li><b>4 张手动</b>：慢动作 / 宠物 / 演唱会 / 烟花；其余 20 张全自动。</li>
+        <li><b>7 行固定</b>：挡位 · 曝光 · 白平衡 · 图像调节 · 色彩 · 胶片影调 · 其余。</li>
+        <li><b>取每行第一个值</b>；灰字＝另一种挡位。</li>
+        <li><b>没写到的用默认</b>：美颜 关 · 对焦 连续 · 色彩 普通 · 胶片影调 关 · 纹理 0 · 去噪 0。</li>
+        <li><b>数值来源</b>：高赞笔记实测 + 通用规律补齐，是起点值，不是官方规格。</li>
+      </ul>
 
       <h3 class="subh">六种拍摄模式</h3>
       <p class="note" style="margin:0 0 8px">在哪切模式：点拍摄界面上的模式图标 → 滑动选择 → 单击返回（官方手册 4.1）。慢动作、实况的具体选项以真机为准，固件不同可能不同。</p>
