@@ -1,0 +1,9 @@
+# Pocket 4 使用手册
+
+DJI Osmo Pocket 4 零基础友好手册，面向没有摄影经验的使用者。
+
+- 网页版：`index.html`（单文件，可离线）
+- 打印版：`Pocket4_零基础操作手册.pdf`
+- 调研来源：`调研摘要_2026-12.md`
+
+在线地址：https://hynux.github.io/open-life-tips/摄影/pocket4-使用手册/
