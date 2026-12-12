@@ -690,7 +690,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         </table>
       </div>
       <details style="margin-top:12px">
-        <summary>更多术语：ISO、快门、帧率、PRO、锐度/去噪、D-Log</summary>
+        <summary>更多术语：ISO、快门、帧率、PRO、锐度/降噪、D-Log</summary>
         <p class="swipe">← 左右滑动看全表 →</p>
         <div class="table-wrap" style="margin-top:10px">
           <table>
@@ -700,7 +700,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
               <tr><td><b>快门</b></td><td>每帧曝光的时间。不用算：4K/30 用 1/60，4K/60 用 1/120。</td></tr>
               <tr><td><b>帧率</b></td><td>每秒拍多少张。30 正常，60 顺滑能慢放，120/240 拍慢动作。</td></tr>
               <tr><td><b>PRO</b></td><td>参数页的按钮。点开才能手动调快门、ISO、白平衡；不点只有 EV。</td></tr>
-              <tr><td><b>锐度 / 去噪</b></td><td>都在参数页里：锐度让边缘更清楚（拍皮肤往 − 调），去噪让画面更干净（往 + 调会磨平细节）。</td></tr>
+              <tr><td><b>锐度 / 降噪</b></td><td>都在参数页里：锐度让边缘更清楚（拍皮肤往 − 调），降噪让画面更干净（往 + 调会磨平细节）。</td></tr>
               <tr><td><b>D-Log</b></td><td>给专业后期调色用的灰片模式，拍出来发灰，新手别开。</td></tr>
             </tbody>
           </table>
@@ -740,13 +740,14 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         </div>
       </div>
 
+      <div class="tip" style="margin-bottom:10px"><b>中文界面里：</b>EV＝「曝光补偿」、WB＝「白平衡」、ISO＝「感光度」；「降噪」就是本文写的降噪。</div>
       <div class="tip" style="margin-bottom:14px"><b>先记住：下滑出来的控制中心不是调画质的地方。</b>调画质在两个地方——<b>上滑</b>（分辨率/帧率）和<b>左滑</b>（EV、白平衡、色调、锐度）。下滑的控制中心只管参考线、云台模式、自定义模式这些。</div>
 
       <h3 class="subh">开机后按顺序做 4 步</h3>
       <div class="steps" style="margin-bottom:6px">
         <div class="step" style="box-shadow:none"><div class="n">01</div><h3>上滑 → 设 4K/30</h3><p>从拍摄界面底部往上滑，进拍摄参数页：分辨率选 4K、帧率选 30。设置完从顶部下滑返回。</p></div>
         <div class="step" style="box-shadow:none"><div class="n">02</div><h3>左滑 → 设 EV / 白平衡</h3><p>在拍摄界面左滑，进图像和音频参数：拖 EV 滑杆；白平衡选自动，或切 K 值到 4500–4800K。</p></div>
-        <div class="step" style="box-shadow:none"><div class="n">03</div><h3>点 PRO → 锐度 / 去噪</h3><p>还在左滑页，点 PRO 才出现高级参数：锐度、去噪、快门、ISO。新手只动锐度和去噪，快门 ISO 先自动。</p></div>
+        <div class="step" style="box-shadow:none"><div class="n">03</div><h3>点 PRO → 锐度 / 降噪</h3><p>还在左滑页，点 PRO 才出现高级参数：锐度、降噪、快门、ISO。新手只动锐度和降噪，快门 ISO 先自动。</p></div>
         <div class="step" style="box-shadow:none"><div class="n">04</div><h3>下滑 → 开参考线</h3><p>从顶部下滑进控制中心，打开「参考线」（就是网格）。想存模板，点控制中心第一项「自定义模式」。</p></div>
       </div>
 
@@ -757,10 +758,10 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           <thead><tr><th>参数</th><th>在哪个界面</th><th>怎么改</th><th>推荐值</th></tr></thead>
           <tbody>
             <tr><td><b>分辨率 / 帧率 / 慢动作</b></td><td>拍摄界面底部<b>上滑</b></td><td>滑动选择 4K、30 / 60 帧</td><td>4K/30</td></tr>
-            <tr><td><b>EV（曝光补偿）</b></td><td><b>左滑</b>图像参数</td><td>拖滑杆</td><td>0；逆光 ±0.3</td></tr>
+            <tr><td><b>曝光补偿</b>（英文标 EV）</td><td><b>左滑</b>图像参数</td><td>拖滑杆</td><td>0；逆光 ±0.3</td></tr>
             <tr><td><b>白平衡</b></td><td><b>左滑</b>图像参数</td><td>选自动，或切 K 值</td><td>自动；拍人 4500–4800K</td></tr>
             <tr><td><b>胶片影调</b></td><td><b>左滑</b>图像参数</td><td>选风格 + 强度</td><td>清新 / 暖调 30%</td></tr>
-            <tr><td><b>锐度 / 去噪</b></td><td><b>左滑 → 点 PRO</b></td><td>拖滑杆 ±</td><td>锐度 −1、去噪 −1</td></tr>
+            <tr><td><b>锐度 / 降噪</b></td><td><b>左滑 → 点 PRO</b></td><td>拖滑杆 ±</td><td>锐度 −1、降噪 −1</td></tr>
             <tr><td><b>快门 / ISO</b></td><td><b>左滑 → 点 PRO</b></td><td>手动选数值</td><td>先自动；暗光 ISO 800–1600</td></tr>
             <tr><td><b>参考线（网格）</b></td><td><b>顶部下滑</b> → 控制中心</td><td>打开「参考线」</td><td>开</td></tr>
             <tr><td><b>自定义模式（模板）</b></td><td><b>顶部下滑</b> → 控制中心第一项</td><td>选槽位保存当前参数</td><td>存 5 个</td></tr>
@@ -776,7 +777,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <summary>进阶：存 5 个自己的模板（C1–C5）——先把 4K/30 用好，这块以后再看</summary>
       <div class="card" style="margin-top:12px">
         <h3 class="subh">5.1 怎么保存预设场景（C1–C5）</h3>
-        <p style="margin:0 0 2px">自定义模式能存几套参数，官方只写「控制中心 → 自定义模式」；实测是 5 个槽（C1–C5），换固件后以真机为准。每个槽记住一整套参数：分辨率/帧率、色彩、胶片影调、白平衡、EV、锐度、去噪。拍之前点一下槽位，整套参数跟着走。</p>
+        <p style="margin:0 0 2px">自定义模式能存几套参数，官方只写「控制中心 → 自定义模式」；实测是 5 个槽（C1–C5），换固件后以真机为准。每个槽记住一整套参数：分辨率/帧率、色彩、胶片影调、白平衡、EV、锐度、降噪。拍之前点一下槽位，整套参数跟着走。</p>
 
         <div class="steps" style="margin:16px 0 4px">
           <div class="step" style="box-shadow:none"><div class="n">01</div><h3>顶部下滑 → 控制中心</h3><p>从拍摄界面顶部下滑，打开控制中心。第一项就是「自定义模式」。</p></div>
@@ -792,7 +793,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           <table>
             <thead><tr><th>槽</th><th>名字</th><th>存什么</th><th>用在哪</th></tr></thead>
             <tbody>
-              <tr><td><b>C1</b></td><td>人像</td><td>4K/30 · WB 4500–4800K · EV +0.3 · 锐度 −1 · 去噪 −1</td><td>半身、自拍 → <a href="#card-cool-white">冷白皮</a></td></tr>
+              <tr><td><b>C1</b></td><td>人像</td><td>4K/30 · WB 4500–4800K · EV +0.3 · 锐度 −1 · 降噪 −1</td><td>半身、自拍 → <a href="#card-cool-white">冷白皮</a></td></tr>
               <tr><td><b>C2</b></td><td>人+景</td><td>4K/30 · WB 自动 · EV 0 · 清新 30%</td><td>旅行照 → <a href="#card-travel-portrait">环境人像</a></td></tr>
               <tr><td><b>C3</b></td><td>风景</td><td>4K/30 · WB 5600K · EV −0.3 · 清新 30%</td><td>山、海、日落 → <a href="#card-sea-sunset">海边日落</a></td></tr>
               <tr><td><b>C4</b></td><td>Vlog</td><td>4K/30 · 1× · 防风降噪 + 人声增强 · EV 0</td><td>口播、边走拍 → <a href="#card-people-vlog">人物 Vlog</a></td></tr>
@@ -864,7 +865,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <p class="note" style="margin:0 0 12px">脸好看是第一位的</p>
         <div class="grid g2"><article class="recipe" id="card-cool-white">
             <div class="recipe-head"><h4>冷白皮人像</h4><span class="mode">4K/30</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3</span><span class="pw">自动曝光下脸偏暗时补一点，不是只亮脸</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 4700K</span><span class="pw">可在 4500–4800K 微调；比窗边日光（约 5500K）低，脸更冷白，别低于 4000K</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 −1（皮肤柔） · 去噪 −1（留细节） · 胶片影调 清新 30%（可选）</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3</span><span class="pw">自动曝光下脸偏暗时补一点，不是只亮脸</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 4700K</span><span class="pw">可在 4500–4800K 微调；比窗边日光（约 5500K）低，脸更冷白，别低于 4000K</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 −1（皮肤柔） · 降噪 −1（留细节） · 胶片影调 清新 30%（可选）</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>让脸朝向窗或反光板，45° 侧光</li><li>镜头略高于眼睛，下颌线更干净</li><li>让被拍的人离背景 2 米，选深色墙</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>光在脸上，人在三分线上，镜头略高于眼睛</span></div>
@@ -874,7 +875,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </article>
           <article class="recipe" id="card-sunny-clear">
             <div class="recipe-head"><h4>阳光清透人像</h4><span class="mode">4K/60</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3（自动曝光）</span><span class="pw"></span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 4500K</span><span class="pw">比户外日光低约 1000K，压黄、去灰</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 −1 · 去噪 −1 · 胶片影调 清新 30%</span><span class="pw">皮肤柔，不显毛孔</span></div><div class="prow"><span class="pk">其它</span><span class="pv">4K/60 留慢放余地</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3（自动曝光）</span><span class="pw"></span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 4500K</span><span class="pw">比户外日光低约 1000K，压黄、去灰</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 −1 · 降噪 −1 · 胶片影调 清新 30%</span><span class="pw">皮肤柔，不显毛孔</span></div><div class="prow"><span class="pk">其它</span><span class="pv">4K/60 留慢放余地</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>侧逆光站，让光擦过脸颊</li><li>背景选海或天空，画面要亮</li><li>4K/60 拍，后期能慢放</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>光擦过脸，背景要亮</span></div>
@@ -904,7 +905,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </article>
           <article class="recipe" id="card-night-portrait">
             <div class="recipe-head"><h4>夜景人像</h4><span class="mode">4K/30</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3（自动曝光）</span><span class="pw">先这样拍；还暗再进 PRO 把 ISO 抬到 800–1600</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 3800–4300K</span><span class="pw">比路灯略低一点，保留霓虹的暖色</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 0 · 去噪 +1</span><span class="pw"></span></div><div class="prow"><span class="pk">其它</span><span class="pv">自动曝光 EV +0.3</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3（自动曝光）</span><span class="pw">先这样拍；还暗再进 PRO 把 ISO 抬到 800–1600</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 3800–4300K</span><span class="pw">比路灯略低一点，保留霓虹的暖色</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 0 · 降噪 +1</span><span class="pw"></span></div><div class="prow"><span class="pk">其它</span><span class="pv">自动曝光 EV +0.3</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>找霓虹、橱窗当背景</li><li>让脸转向光源，别让背景比脸亮</li><li>靠着栏杆或墙，稳住 1/60</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>脸比背景亮一点</span></div>
@@ -936,7 +937,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </article>
           <article class="recipe" id="card-sea-blue">
             <div class="recipe-head"><h4>海边蓝调</h4><span class="mode">4K/30</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3</span><span class="pw">阴天或傍晚提亮暗部，浪更干净</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 4300K</span><span class="pw">比现场低 → 偏冷，海更蓝</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 +1 · 去噪 0</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.3</span><span class="pw">阴天或傍晚提亮暗部，浪更干净</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 4300K</span><span class="pw">比现场低 → 偏冷，海更蓝</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 +1 · 降噪 0</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>阴天或日落后 20 分钟拍</li><li>找白浪、礁石当前景</li><li>低机位，让浪花靠近镜头</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>把黄压掉，海才蓝</span></div>
@@ -946,7 +947,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </article>
           <article class="recipe" id="card-mountains">
             <div class="recipe-head"><h4>山野自然</h4><span class="mode">4K/30</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV −0.3</span><span class="pw">压住天空高光，保云层</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 5600K</span><span class="pw">接近日光，绿色不荧光</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 0 · 去噪 +1</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV −0.3</span><span class="pw">压住天空高光，保云层</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 5600K</span><span class="pw">接近日光，绿色不荧光</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 0 · 降噪 +1</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>低机位，找枝叶当前景</li><li>一镜只做一个动作，慢推</li><li>前、中、后三层都要有</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>前景、中景、远景，缺一不可</span></div>
@@ -1030,7 +1031,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </article>
           <article class="recipe" id="card-food">
             <div class="recipe-head"><h4>美食特写</h4><span class="mode">4K/30</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.7</span><span class="pw">食物要亮，才显得新鲜</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 5600–6000K</span><span class="pw">不偏黄，酱汁颜色正</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 +1 · 去噪 0</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">曝光</span><span class="pv">EV +0.7</span><span class="pw">食物要亮，才显得新鲜</span></div><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 5600–6000K</span><span class="pw">不偏黄，酱汁颜色正</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 +1 · 降噪 0</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>45° 俯拍 + 侧光</li><li>对焦在酱汁或最亮的反光点</li><li>背景留白，别堆满</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>高光在酱汁上</span></div>
@@ -1092,7 +1093,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </article>
           <article class="recipe" id="card-cabin">
             <div class="recipe-head"><h4>车内人像</h4><span class="mode">4K/30</span></div>
-            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 5000K</span><span class="pw">车外日光约 5500K，略降；太黄会脏</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 −1 · 去噪 +1</span><span class="pw"></span></div><div class="prow"><span class="pk">其它</span><span class="pv">自动曝光 EV +0.3</span><span class="pw"></span></div></div></div>
+            <div class="pb-params"><span class="sect-label">参数</span><div class="pb-body"><div class="prow"><span class="pk">白平衡</span><span class="pv">WB 5000K</span><span class="pw">车外日光约 5500K，略降；太黄会脏</span></div><div class="prow"><span class="pk">画面</span><span class="pv">锐度 −1 · 降噪 +1</span><span class="pw"></span></div><div class="prow"><span class="pk">其它</span><span class="pv">自动曝光 EV +0.3</span><span class="pw"></span></div></div></div>
             <div class="where"><a href="#settings">这些参数在哪改 →</a></div>
             <div class="pb-how"><span class="sect-label">怎么拍</span><div class="pb-body"><ul><li>脸朝车窗：车窗是最大的柔光箱，比车内灯干净</li><li>人坐后排靠窗，脸朝玻璃</li><li>镜头从副驾侧斜后方拍</li><li>别开顶灯，会把脸打平</li></ul></div></div>
             <div class="pb-motto"><span class="sect-label">口诀</span><span>脸朝窗，别开顶灯</span></div>
