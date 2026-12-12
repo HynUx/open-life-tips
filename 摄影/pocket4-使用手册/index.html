@@ -225,6 +225,17 @@ section:first-of-type{border-top:0; padding-top:8px}
 .look-tags{font-size:11.5px; color:var(--muted)}
 .ref{font-size:11.5px; color:var(--coral-dark); border:0; margin-top:2px}
 .ref:hover{text-decoration:underline}
+/* 原理标签与参数解释 */
+.principles{display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 4px}
+.principles .p{font-size:10.5px; font-weight:700; color:#2F6079; background:#EDF5F9; border:1px solid #CFE3EC; padding:1px 7px; border-radius:99px; white-space:nowrap}
+.keyparams{display:grid; gap:5px; margin:2px 0 6px}
+.kp{display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:baseline; font-size:12.5px; line-height:1.55}
+.kp b{font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink)}
+.kp span{color:var(--muted)}
+.otherparams{font-size:11.5px; color:var(--muted); line-height:1.65; background:#FAF7F5; border:1px solid #F1E8E2; border-radius:8px; padding:6px 9px}
+.motto{font-size:13px; font-weight:750; color:#4A3B35; border-left:3px solid var(--coral); padding-left:9px; line-height:1.5}
+.fail{font-size:11.5px; color:#7A5410; background:var(--amber-soft); border:1px solid #F3E0BC; border-radius:8px; padding:5px 9px; line-height:1.55}
+
 
 /* 时间线 */
 .timeline{position:relative; display:grid; gap:16px; margin-left:6px; padding-left:24px; border-left:2px dashed var(--coral-line)}
@@ -349,8 +360,8 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <h1>口袋里的<br><em>第一台相机</em></h1>
     <p class="lede">写给 15 岁、第一次拿相机的你。不用背参数，不用懂原理——照着做，第一次出门就能拍出能发出去的片子。</p>
     <div class="chips">
-      <span class="chip"><b>6</b> 大主场景</span>
-      <span class="chip"><b>9</b> 个加分场景</span>
+      <span class="chip"><b>6</b> 条原理</span>
+      <span class="chip"><b>20</b> 个场景</span>
       <span class="chip"><b>3</b> 张示意图</span>
       <span class="chip">2026 固件新玩法</span>
     </div>
@@ -390,12 +401,16 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <a href="#keys"><span>04</span>摇杆和按键</a>
     <a href="#settings"><span>05</span>一次设好</a>
     <a href="#presets" class="sub"><span>5.1</span>存成模板</a>
-    <a href="#scenes"><span>06</span>六大主场景</a>
-    <a href="#extras"><span>07</span>场景配方库</a>
-    <a href="#update"><span>08</span>固件新玩法</a>
-    <a href="#export"><span>09</span>导出与剪辑</a>
-    <a href="#safety"><span>10</span>千万别做</a>
-    <a href="#faq"><span>11</span>出问题先看</a>
+    <a href="#scenes"><span>06</span>场景手册</a>
+    <a href="#cat-portrait" class="sub"><span>6.1</span>人像</a>
+    <a href="#cat-scenery" class="sub"><span>6.2</span>风光</a>
+    <a href="#cat-city" class="sub"><span>6.3</span>城市</a>
+    <a href="#cat-life" class="sub"><span>6.4</span>生活</a>
+    <a href="#cat-moment" class="sub"><span>6.5</span>瞬间</a>
+    <a href="#update"><span>07</span>固件新玩法</a>
+    <a href="#export"><span>08</span>导出与剪辑</a>
+    <a href="#safety"><span>09</span>千万别做</a>
+    <a href="#faq"><span>10</span>出问题先看</a>
     <a href="#cheatsheet"><span>A</span>速查卡</a>
     <a href="#plan"><span>B</span>7 天练习</a>
   </aside>
@@ -407,7 +422,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <a href="#start" style="border:0">30 秒上手</a><a href="#know" style="border:0">它是什么</a>
         <a href="#setup" style="border:0">开机 8 件事</a><a href="#screen" style="border:0">屏幕手势</a>
         <a href="#keys" style="border:0">摇杆按键</a><a href="#settings" style="border:0">一次设好</a><a href="#presets" style="border:0">存成模板</a>
-        <a href="#scenes" style="border:0">六大场景</a><a href="#extras" style="border:0">配方库</a>
+        <a href="#scenes" style="border:0">场景手册</a><a href="#cat-portrait" style="border:0">人像</a><a href="#cat-scenery" style="border:0">风光</a><a href="#cat-life" style="border:0">生活</a>
         <a href="#update" style="border:0">固件新玩法</a><a href="#export" style="border:0">导出剪辑</a>
         <a href="#safety" style="border:0">千万别做</a><a href="#faq" style="border:0">出问题</a>
         <a href="#cheatsheet" style="border:0">速查卡</a><a href="#plan" style="border:0">7 天练习</a>
@@ -439,7 +454,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <div class="spec"><div class="k">第 1 步 · 10 分钟</div><div class="v">开机能录</div><div class="d">第 2、3、4 节，把机器用起来</div></div>
         <div class="spec"><div class="k">第 2 步 · 第 1 天</div><div class="v">拍人拍景</div><div class="d">第 6 节，挑一个场景照着做</div></div>
         <div class="spec"><div class="k">第 3 步 · 第 1 周</div><div class="v">会加花样</div><div class="d">加分场景、慢动作、运镜</div></div>
-        <div class="spec"><div class="k">第 4 步 · 第 1 条片</div><div class="v">剪出来发</div><div class="d">第 9 节，剪 30 秒配音乐</div></div>
+        <div class="spec"><div class="k">第 4 步 · 第 1 条片</div><div class="v">剪出来发</div><div class="d">第 8 节，剪 30 秒配音乐</div></div>
       </div>
     </section>
 
@@ -694,324 +709,285 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <div class="sec-head">
         <div class="sec-num">06</div>
         <div>
-          <h2>六大主场景</h2>
-          <div class="sub">每个都是：怎么站 → 怎么设 → 怎么做 → 一句口诀</div>
+          <h2>场景手册</h2>
+          <div class="sub">先懂 6 条原理，再看 20 个场景：每个参数都告诉你「为什么」</div>
         </div>
       </div>
 
-      <div class="grid g2">
-
-        <!-- 6.1 -->
-        <article class="scene" id="s1">
-          <div class="scene-head"><div class="scene-ico">🙂</div><div><h3>人像（半身 / 特写）</h3><p class="goal">脸干净、皮肤透、眼睛有光</p></div></div>
-          <ul>
-            <li><b>光</b>：脸朝着光（窗、太阳、路灯），侧对光 45° 最好看，别背光</li>
-            <li><b>机位</b>：胸口到眼睛的高度，稍微仰一点点</li>
-            <li><b>距离</b>：0.6–1.2 米，点 2×，比例更舒服</li>
-            <li><b>构图</b>：人放左 1/3 或右 1/3，头顶留一点空</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">4K/30</span><span class="pill">WB 4800–5000K</span><span class="pill">EV +0.3</span><span class="pill">纹理 −1</span><span class="pill">去噪 +1</span><span class="pill">美颜关</span>
-            <button class="copy" data-copy="人像：4K/30 · WB 4800–5000K · EV +0.3 · 纹理 −1 · 去噪 +1 · 美颜关">复制</button>
-          </div>
-          <div class="quote">光在脸上，人在线上，镜头略低。</div>
-          <div class="warn"><b>翻车：</b>背光 → 脸黑；离太近（&lt; 0.2 米）→ 对不上焦；正午顶光 → 眼窝有阴影，往阴影里退两步。</div>
-        </article>
-
-        <!-- 6.2 -->
-        <article class="scene" id="s2">
-          <div class="scene-head"><div class="scene-ico">🧍</div><div><h3>人像 + 背景（旅行照）</h3><p class="goal">人好看，背景也看得出「这是哪儿」</p></div></div>
-          <ul>
-            <li><b>拉开距离</b>：人离背景 3–5 米，你离人 1 米，开 2×</li>
-            <li><b>找线条</b>：马路、栏杆、走廊、海岸线，指向人</li>
-            <li><b>找框</b>：门、窗、树枝，把人框在中间</li>
-            <li><b>低机位拉腿</b>：蹲下，1×，脚贴画面底边</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">4K/30</span><span class="pill">EV 0</span><span class="pill">WB 自动</span><span class="pill">胶片影调 清新 30%</span>
-            <button class="copy" data-copy="人像+背景：4K/30 · EV 0 · WB 自动 · 胶片影调 清新 30%">复制</button>
-          </div>
-          <div class="quote">人往前站，背景往后放，2 倍压一压。</div>
-          <div class="warn"><b>翻车：</b>人和背景贴太近 → 像证件照；背景太乱 → 左右挪两步，找干净的一面墙。</div>
-        </article>
-
-        <!-- 6.3 -->
-        <article class="scene" id="s3">
-          <div class="scene-head"><div class="scene-ico">🏞️</div><div><h3>纯风景（山、海、城市、天空）</h3><p class="goal">稳、平、有层次</p></div></div>
-          <ul>
-            <li><b>先对平</b>：开水平仪，地平线别歪，这是风景照的生死线</li>
-            <li><b>三分法</b>：天好看天占 2/3；地好看地占 2/3</li>
-            <li><b>找前景</b>：石头、花、栏杆、草，放画面下方</li>
-            <li><b>动起来</b>：站定，从左到右慢慢平移 3 秒</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">4K/30</span><span class="pill">WB 5600K</span><span class="pill">EV −0.3</span><span class="pill">清新 30%</span>
-            <button class="copy" data-copy="纯风景：4K/30 · WB 5600K · EV −0.3 · 胶片影调 清新 30%；日落 EV −0.7">复制</button>
-          </div>
-          <div class="quote">先找前景，再摆地平线，最后慢慢移。</div>
-          <div class="warn"><b>翻车：</b>地平线歪、画面空、太阳直怼镜头（会伤传感器，别长时间对着）。日落提前 20 分钟到，EV 再 −0.7。</div>
-        </article>
-
-        <!-- 6.4 -->
-        <article class="scene" id="s4">
-          <div class="scene-head"><div class="scene-ico">🎙️</div><div><h3>人物 Vlog（自拍口播）</h3><p class="goal">像跟朋友视频，但更稳更好看</p></div></div>
-          <ul>
-            <li><b>翻转</b>：三击摇杆，或点屏幕右下角</li>
-            <li><b>手位</b>：手臂伸直，镜头略低于眼睛，显脸小</li>
-            <li><b>看哪里</b>：看镜头，不是看屏幕</li>
-            <li><b>距离</b>：40–60 厘米，1×，别开广角怼脸</li>
-            <li><b>走路</b>：膝盖微屈、小步走</li>
-            <li><b>分段拍</b>：一段 5–10 秒，说一句就停</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">4K/30</span><span class="pill">1×</span><span class="pill">3D 降噪 + 人声增强</span><span class="pill">AF-C</span>
-            <button class="copy" data-copy="人物Vlog：4K/30 · 1× · 3D 防风降噪 + 人声增强 · 连续自动对焦">复制</button>
-          </div>
-          <div class="quote">手伸直，眼看镜头，走小步。</div>
-          <div class="warn"><b>翻车：</b>边走边大幅度转手 → 画面晕；风口说话 → 全是呼呼声；一段拍 3 分钟 → 后期根本不想剪。</div>
-        </article>
-
-        <!-- 6.5 -->
-        <article class="scene" id="s5">
-          <div class="scene-head"><div class="scene-ico">🌿</div><div><h3>自然风光 Vlog（旅拍）</h3><p class="goal">让别人看完想出门</p></div></div>
-          <ul>
-            <li><b>五招运镜</b>（一镜只做一个动作）：推＝向前走近｜拉＝往后退｜摇＝站定左右扫｜移＝侧着走｜跟＝跟在人背后</li>
-            <li><b>低机位</b>：蹲下、贴地前进，草和石头从镜头边擦过</li>
-            <li><b>遮挡转场</b>：树、门、墙、人的背擦过镜头</li>
-            <li><b>延时</b>：放稳，拍云、日落、车流，10 分钟起步</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">4K/30</span><span class="pill">WB 5600K</span><span class="pill">EV −0.3</span><span class="pill">走慢一点</span>
-            <button class="copy" data-copy="风光Vlog：4K/30 · WB 5600K · EV −0.3 · 一镜一个动作">复制</button>
-          </div>
-          <div class="quote">一镜一个动作，慢比快高级。</div>
-          <div class="warn"><b>翻车：</b>边走边乱晃、一镜里又推又摇、镜头里全是路人。</div>
-        </article>
-
-        <!-- 6.6 -->
-        <article class="scene" id="s6">
-          <div class="scene-head"><div class="scene-ico">🎬</div><div><h3>人物 + 风景 + 慢动作</h3><p class="goal">把 1 秒的瞬间拉成 8 秒的电影感</p></div></div>
-          <ul>
-            <li><b>先设</b>：上滑 → 慢动作 → 4K/120（4 倍慢）或 4K/240（8 倍慢）</li>
-            <li><b>要光</b>：慢动作特别吃光，在亮的地方拍</li>
-            <li><b>提前录</b>：动作开始前 1 秒就按录制</li>
-            <li><b>动作要大</b>：跳起、转身回眸、甩头发、踩水花、撒落叶</li>
-            <li><b>没有声音</b>：后期配音乐</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">4K/120</span><span class="pill">快门自动</span><span class="pill">WB 5600K</span><span class="pill">EV 0</span>
-            <button class="copy" data-copy="慢动作：4K/120（4倍慢）或 4K/240（8倍慢）· 快门自动 · WB 5600K · EV 0">复制</button>
-          </div>
-          <div class="quote">亮处拍、提前录、动作大。</div>
-          <div class="warn"><b>翻车：</b>树荫下拍慢动作 → 又暗又糊；动作太小 → 慢放也看不出什么。</div>
-        </article>
-      </div>
-
-      <figure style="margin-top:18px">
-        <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" aria-label="三分法与人景距离">
-          <rect x="40" y="90" width="330" height="250" fill="#FBF7F4" stroke="#2b2b2b" stroke-width="2.5"/>
-          <line class="grid" x1="150" y1="90" x2="150" y2="340"/>
-          <line class="grid" x1="260" y1="90" x2="260" y2="340"/>
-          <line class="grid" x1="40" y1="173" x2="370" y2="173"/>
-          <line class="grid" x1="40" y1="257" x2="370" y2="257"/>
-          <circle cx="260" cy="185" r="17" fill="#2b2b2b"/>
-          <path d="M260 205 C244 214 240 240 240 258 L240 300 L280 300 L280 258 C280 240 276 214 260 205 Z" fill="#2b2b2b"/>
-          <text x="40" y="62" class="lbl" font-weight="bold">① 三分法：人站在线上</text>
-          <text x="40" y="368" class="sub">人放左 1/3 或右 1/3，别站正中间</text>
-          <text x="40" y="392" class="sub">地平线放上 1/3（天多）或下 1/3（地多）</text>
-          <text x="470" y="62" class="lbl" font-weight="bold">② 人像 + 背景：拉开三层</text>
-          <rect x="800" y="150" width="14" height="210" class="bg"/>
-          <text x="760" y="140" class="sub" text-anchor="middle">背景</text>
-          <line x1="470" y1="360" x2="860" y2="360" stroke="#C9B8B0" stroke-width="2.5"/>
-          <rect x="486" y="312" width="46" height="48" rx="8" fill="#2b2b2b"/>
-          <rect x="500" y="292" width="18" height="22" fill="#2b2b2b"/>
-          <circle cx="509" cy="303" r="7" fill="#E8552F"/>
-          <circle cx="620" cy="238" r="18" fill="#2b2b2b"/>
-          <path d="M620 260 C604 270 600 300 600 322 L600 358 L640 358 L640 322 C640 300 636 270 620 260 Z" fill="#2b2b2b"/>
-          <path d="M534 384 L596 384" stroke="#E8552F" stroke-width="2" fill="none"/>
-          <path d="M534 378 L534 390 M596 378 L596 390" stroke="#E8552F" stroke-width="2"/>
-          <text x="565" y="410" text-anchor="middle" class="sub">约 1 米</text>
-          <path d="M648 384 L796 384" stroke="#E8552F" stroke-width="2" fill="none"/>
-          <path d="M648 378 L648 390 M796 378 M796 390" stroke="#E8552F" stroke-width="2"/>
-          <path d="M796 378 L796 390" stroke="#E8552F" stroke-width="2"/>
-          <text x="722" y="410" text-anchor="middle" class="sub">3–5 米</text>
-          <text x="470" y="440" class="sub">你靠近人、人远离背景，再开 2×，背景就「压」过来了</text>
-        </svg>
-        <figcaption>三分法，以及「人—你—背景」的距离关系。</figcaption>
-      </figure>
-    </section>
-
-    <!-- 07 -->
-    <section id="extras">
-      <div class="sec-head">
-        <div class="sec-num">07</div>
-        <div>
-          <h2>场景配方库</h2>
-          <div class="sub">16 个出片场景 × 参数 × 拍法 × 成片效果；每个都标了模式与色调</div>
-        </div>
+      <h3 style="font-size:18px;margin:6px 0 10px">6.0 六条原理</h3>
+      <div class="grid g3">
+        <div class="spec"><div class="k">P1</div><div class="v">曝光与快门</div><div class="d">快门 ≈ 帧率×2；EV 是补偿，ISO 是代价</div><div class="d" style="margin-top:6px"><b>所以</b>：亮的地方压 EV，暗的地方抬 ISO，先保快门</div></div><div class="spec"><div class="k">P2</div><div class="v">光线方向</div><div class="d">顺光平、侧光立体、逆光出轮廓</div><div class="d" style="margin-top:6px"><b>所以</b>：人像先找光，再找背景</div></div><div class="spec"><div class="k">P3</div><div class="v">距离与焦段</div><div class="d">越近越虚，越长越压</div><div class="d" style="margin-top:6px"><b>所以</b>：想突出人，就靠近 + 2×</div></div><div class="spec"><div class="k">P4</div><div class="v">前景与层次</div><div class="d">前、中、后三层，画面才有深度</div><div class="d" style="margin-top:6px"><b>所以</b>：风景先找前景，再摆地平线</div></div><div class="spec"><div class="k">P5</div><div class="v">运动与帧率</div><div class="d">高帧率凝固，更高帧率慢放</div><div class="d" style="margin-top:6px"><b>所以</b>：有动作就升帧率，别硬拍 30</div></div><div class="spec"><div class="k">P6</div><div class="v">色温与氛围</div><div class="d">白平衡不是调准，是调情绪</div><div class="d" style="margin-top:6px"><b>所以</b>：想冷就往低走，想暖就往高走</div></div>
       </div>
 
       <p class="swipe">← 左右滑动看全表 →</p>
-      <div class="table-wrap">
+      <div class="table-wrap" style="margin-top:14px">
         <table>
-          <thead><tr><th>模式</th><th>什么时候用</th><th>注意</th></tr></thead>
+          <thead><tr><th>原理</th><th>影响什么</th><th>对应场景</th></tr></thead>
           <tbody>
-            <tr><td><b>视频 4K/30</b></td><td>日常、人像、风景，90% 场景</td><td>最通用，文件也不大</td></tr>
-            <tr><td><b>视频 4K/60</b></td><td>跑跳、宠物、想后期慢放</td><td>光线要够，文件大一倍</td></tr>
-            <tr><td><b>慢动作 4K/120 · 240</b></td><td>水花、跳跃、甩头发</td><td>特别吃光，必须在亮处</td></tr>
-            <tr><td><b>延时</b></td><td>云、日落、车流</td><td>放稳，10 分钟起步</td></tr>
-            <tr><td><b>实况照片</b></td><td>合影、抓表情</td><td>事后能选封面帧</td></tr>
-            <tr><td><b>竖屏 3K</b></td><td>抖音、小红书穿搭</td><td>原生竖屏，不用裁</td></tr>
+            <tr><td><b>P1 曝光</b></td><td>亮不亮、噪点、高光</td><td>雪景、烟花、演唱会、夜景人像</td></tr>
+            <tr><td><b>P2 光线方向</b></td><td>脸干不干净、有没有轮廓光</td><td>冷白皮、阳光清透、逆光发丝、夜景人像</td></tr>
+            <tr><td><b>P3 距离与焦段</b></td><td>背景虚化、人景关系</td><td>旅行环境人像、街拍、美食</td></tr>
+            <tr><td><b>P4 前景与层次</b></td><td>画面深不深、有没有立体感</td><td>山野、海边、城市、风光运镜</td></tr>
+            <tr><td><b>P5 运动与帧率</b></td><td>糊不糊、能不能慢放</td><td>宠物、慢动作、人物 Vlog、运镜</td></tr>
+            <tr><td><b>P6 色温与氛围</b></td><td>冷暖、干不干净</td><td>日落、蓝调、咖啡店、地铁</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="tip" style="margin-top:14px">下面 16 套参数来自小红书博主实拍总结，属于<b>起点值</b>：光线变了先调 EV，颜色不对再动白平衡。常用的 5 套，按 <a href="#presets">C1–C5</a> 存进相机。</div>
+      <div class="tip" style="margin-top:14px">每张卡里的参数分两层：<b>关键参数</b>写清「为什么这么调」，<b>其它参数</b>用一句话解释。看完原理再看卡，就会自己推了。</div>
 
-      <h3 style="font-size:18px;margin:26px 0 4px">人像</h3>
+      <h3 id="cat-portrait" style="font-size:18px;margin:30px 0 4px">6.1 人像</h3>
         <p class="note" style="margin:0 0 12px">脸好看是第一位的</p>
-        <div class="grid g3">
+        <div class="grid g2">
           <article class="recipe">
             <div class="recipe-head"><h4>冷白皮人像</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 4700K</span><span class="pill">EV +0.3</span><span class="pill">ISO 50–6400</span><span class="pill">锐度 0</span><span class="pill">去噪 −1</span><span class="pill">普通 10-bit</span></div>
-            <ul class="how"><li>脸朝窗光，镜头略高于眼睛</li><li>背景找深色墙，人离背景 2 米</li><li>EV 先 +0.3，脸亮了再回调</li></ul>
+            <div class="principles"><span class="p">P2 光线方向</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>WB 4700K</b><span>现场约 5000K，减 300K 肤色才白而不黄</span></div><div class="kp"><b>EV +0.3</b><span>脸比背景暗时，先补脸</span></div></div>
+            <div class="otherparams">ISO 50–6400（光足自动压低）· 锐度 0（保皮肤质感）· 去噪 −1（留细节）· 普通 10-bit</div>
+            <ul class="how"><li>脸朝窗 45°，让光斜着打在脸上</li><li>镜头略高于眼睛，下颌线更干净</li><li>背景离人 2 米，选深色墙</li></ul>
+            <div class="motto">光在脸上，人在线上，镜头略低</div>
+            <div class="fail">翻车：正午顶光 → 眼窝有阴影，退到阴影里</div>
             <div class="look"><div class="swatches"><i style="background:#F4ECE7"></i><i style="background:#E3D3C9"></i><i style="background:#8C9AA6"></i></div><div class="look-tags">冷白 · 通透 · 阴影偏青</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%86%B7%E7%99%BD%E7%9A%AE%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>阳光清透人像</h4><span class="mode">4K/60</span></div>
-            <div class="pill-row"><span class="pill">WB 4000K</span><span class="pill">EV +0.3</span><span class="pill">锐度 −1</span><span class="pill">去噪 −1</span><span class="pill">胶片影调 CC 30%</span></div>
+            <div class="principles"><span class="p">P2 光线方向</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>WB 4000K</b><span>偏冷一档，压掉皮肤的黄</span></div><div class="kp"><b>锐度 −1</b><span>皮肤柔，不显毛孔</span></div></div>
+            <div class="otherparams">EV +0.3（脸亮一档）· 去噪 −1 · 胶片影调 CC 30% · 4K/60 留慢放余地</div>
             <ul class="how"><li>侧逆光站，让光擦过脸颊</li><li>背景选海或天空，画面要亮</li><li>4K/60 拍，后期能慢放</li></ul>
+            <div class="motto">光擦过脸，背景要亮</div>
+            <div class="fail">翻车：大光比 → 脸黑，补一块反光板或白墙</div>
             <div class="look"><div class="swatches"><i style="background:#FFF3E6"></i><i style="background:#F0D9C4"></i><i style="background:#A8BFAE"></i></div><div class="look-tags">暖高光 · 皮肤有光泽 · 整体轻透</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B5%B7%E8%BE%B9%E6%B8%85%E9%80%8F%20pocket4" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>逆光发丝</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 5600K</span><span class="pill">EV −0.7</span><span class="pill">ISO 100</span><span class="pill">快门 1/60</span><span class="pill">点人脸测光</span></div>
-            <ul class="how"><li>太阳在人物后方 45°</li><li>头发边缘要露出来，别扎太紧</li><li>点人脸测光后把 EV 压到 −0.7</li></ul>
+            <div class="principles"><span class="p">P2 光线方向</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.7</b><span>先保高光，脸暗后期能提</span></div><div class="kp"><b>点人脸测光</b><span>不然相机会按背景曝光</span></div></div>
+            <div class="otherparams">WB 5600K · 快门 1/60 · ISO 100 · 锐度 0</div>
+            <ul class="how"><li>太阳在人物后方 45°</li><li>头发散开，边缘要露出来</li><li>点人脸测光后把 EV 压到 −0.7</li></ul>
+            <div class="motto">太阳在背后，头发要露边</div>
+            <div class="fail">翻车：镜头吃光 → 画面发灰，用手挡一下镜头上方</div>
             <div class="look"><div class="swatches"><i style="background:#E9C27A"></i><i style="background:#B9784A"></i><i style="background:#5B4636"></i></div><div class="look-tags">金边 · 轮廓光 · 脸偏暗但干净</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E9%80%86%E5%85%89%E5%8F%91%E4%B8%9D%20pocket4" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
+            <div class="recipe-head"><h4>旅行环境人像</h4><span class="mode">4K/30</span></div>
+            <div class="principles"><span class="p">P3 距离与焦段</span><span class="p">P4 前景与层次</span></div>
+            <div class="keyparams"><div class="kp"><b>2×</b><span>压缩背景，人和景都清楚</span></div><div class="kp"><b>人离背景 3–5 米</b><span>拉开层次，不然像证件照</span></div></div>
+            <div class="otherparams">WB 自动 · EV 0 · 胶片影调 清新 30% · ISO 100</div>
+            <ul class="how"><li>找马路、栏杆、走廊当引导线</li><li>门、窗、树枝把人框住</li><li>低机位，脚贴画面底边，腿更长</li></ul>
+            <div class="motto">人往前站，背景往后放，2 倍压一压</div>
+            <div class="fail">翻车：背景太乱 → 左右挪两步，找干净一面墙</div>
+            <div class="look"><div class="swatches"><i style="background:#E8DCCB"></i><i style="background:#C9A87C"></i><i style="background:#5E6B5A"></i></div><div class="look-tags">背景压缩 · 人景分离 · 旅行感</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%97%85%E8%A1%8C%E4%BA%BA%E5%83%8F%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
+          </article>
+          <article class="recipe">
             <div class="recipe-head"><h4>夜景人像</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 3300–3800K</span><span class="pill">EV +0.3</span><span class="pill">ISO 800</span><span class="pill">快门 1/60</span><span class="pill">锐度 0</span></div>
+            <div class="principles"><span class="p">P2 光线方向</span><span class="p">P1 曝光与快门</span></div>
+            <div class="keyparams"><div class="kp"><b>ISO 800</b><span>背景要亮，噪点可以接受</span></div><div class="kp"><b>WB 3300–3800K</b><span>保留霓虹的暖色</span></div></div>
+            <div class="otherparams">EV +0.3 · 快门 1/60 · 锐度 0 · 去噪 +1</div>
             <ul class="how"><li>找霓虹、橱窗当背景</li><li>脸转向光源，别让背景比脸亮</li><li>靠着栏杆或墙，稳住 1/60</li></ul>
+            <div class="motto">脸比背景亮一档</div>
+            <div class="fail">翻车：背景过曝 → 换到暗一点的墙前</div>
             <div class="look"><div class="swatches"><i style="background:#F2C9A0"></i><i style="background:#6B4A5E"></i><i style="background:#1E2233"></i></div><div class="look-tags">霓虹虚化 · 脸亮一档 · 暗部有颜色</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%9C%E6%99%AF%E4%BA%BA%E5%83%8F%20pocket4" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
         </div>
 
-      <h3 style="font-size:18px;margin:26px 0 4px">风光</h3>
+      <h3 id="cat-scenery" style="font-size:18px;margin:30px 0 4px">6.2 风光</h3>
         <p class="note" style="margin:0 0 12px">稳、平、有层次</p>
-        <div class="grid g3">
+        <div class="grid g2">
           <article class="recipe">
             <div class="recipe-head"><h4>海边日落</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 5300K</span><span class="pill">EV −0.3</span><span class="pill">ISO 100</span><span class="pill">快门 1/60</span><span class="pill">清新 30%</span></div>
-            <ul class="how"><li>提前 20 分钟到，等太阳贴海面</li><li>点天空测光，EV 再 −0.3</li><li>人放画面 1/3，留出天空</li></ul>
+            <div class="principles"><span class="p">P6 色温与氛围</span><span class="p">P1 曝光与快门</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.3</b><span>先保天空，云才有层次</span></div><div class="kp"><b>WB 5300K</b><span>暖，但不脏</span></div></div>
+            <div class="otherparams">ISO 100 · 快门 1/60 · 胶片影调 清新 30% · 日落时 EV 再压到 −0.7</div>
+            <ul class="how"><li>提前 20 分钟到，等太阳贴海面</li><li>点天空测光，别让相机按地面曝光</li><li>人放画面 1/3，留出天空</li></ul>
+            <div class="motto">先找前景，再摆地平线，最后慢慢移</div>
+            <div class="fail">翻车：太阳直怼镜头 → 伤传感器，别长时间对着</div>
             <div class="look"><div class="swatches"><i style="background:#F6A15C"></i><i style="background:#C96A6A"></i><i style="background:#3E4A66"></i></div><div class="look-tags">橙紫天空 · 海面反光 · 暖调不脏</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B5%B7%E8%BE%B9%E6%97%A5%E8%90%BD%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>海边蓝调</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 4300K</span><span class="pill">EV +0.3</span><span class="pill">ISO 50–800</span><span class="pill">锐度 +1</span><span class="pill">去噪 0</span></div>
-            <ul class="how"><li>阴天或日落后 20 分钟拍</li><li>找白浪、礁石当前景</li><li>WB 4300K 把黄压掉，海才蓝</li></ul>
+            <div class="principles"><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>WB 4300K</b><span>把黄压掉，海才是蓝的</span></div><div class="kp"><b>EV +0.3</b><span>暗部提一点，浪才干净</span></div></div>
+            <div class="otherparams">ISO 50–800 · 锐度 +1 · 去噪 0 · 快门 1/60</div>
+            <ul class="how"><li>阴天或日落后 20 分钟拍</li><li>找白浪、礁石当前景</li><li>低机位，让浪花靠近镜头</li></ul>
+            <div class="motto">把黄压掉，海才蓝</div>
+            <div class="fail">翻车：白平衡太高 → 海发绿</div>
             <div class="look"><div class="swatches"><i style="background:#DDEFF4"></i><i style="background:#8FC3D6"></i><i style="background:#2F6E8C"></i></div><div class="look-tags">青蓝 · 浪花干净 · 皮肤不黄</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B5%B7%E8%BE%B9%E8%93%9D%E8%B0%83%20pocket4" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>山野自然</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 5600K</span><span class="pill">EV −0.3</span><span class="pill">ISO 100</span><span class="pill">锐度 0</span><span class="pill">去噪 +1</span></div>
-            <ul class="how"><li>低机位，找枝叶当前景</li><li>一镜只做一个动作，慢推</li><li>EV −0.3 压住天空高光</li></ul>
-            <div class="look"><div class="swatches"><i style="background:#CFE3C8"></i><i style="background:#7FA36B"></i><i style="background:#2F5D4A"></i></div><div class="look-tags">绿色不荧光 · 天空通透 · 前中后景</div></div>
+            <div class="principles"><span class="p">P4 前景与层次</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.3</b><span>压住天空高光，保云层</span></div><div class="kp"><b>WB 5600K</b><span>绿色不荧光</span></div></div>
+            <div class="otherparams">ISO 100 · 锐度 0 · 去噪 +1 · 快门 1/60</div>
+            <ul class="how"><li>低机位，找枝叶当前景</li><li>一镜只做一个动作，慢推</li><li>前、中、后三层都要有</li></ul>
+            <div class="motto">前景、中景、远景，缺一不可</div>
+            <div class="fail">翻车：绿色过饱和 → 降一档饱和度</div>
+            <div class="look"><div class="swatches"><i style="background:#CFE3C8"></i><i style="background:#7FA36B"></i><i style="background:#2F5D4A"></i></div><div class="look-tags">绿色不荧光 · 天空通透 · 层次分明</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%88%B7%E5%A4%96%E5%A4%A7%E8%87%AA%E7%84%B6%20pocket4" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>雪景</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 5300K</span><span class="pill">EV −0.7</span><span class="pill">ISO 100</span><span class="pill">快门 1/60</span></div>
-            <ul class="how"><li>雪地反光强，EV 先 −0.7</li><li>找红/黄衣服做对比</li><li>阴天把 WB 提到 6500K 防蓝</li></ul>
+            <div class="principles"><span class="p">P1 曝光与快门</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.7</b><span>雪反光强，不压就一片白</span></div><div class="kp"><b>WB 5300K</b><span>阴天提到 6500K 防蓝</span></div></div>
+            <div class="otherparams">ISO 100 · 快门 1/60 · 锐度 0</div>
+            <ul class="how"><li>雪地反光强，EV 先 −0.7</li><li>找红、黄衣服做对比</li><li>人像时给人补一点光</li></ul>
+            <div class="motto">雪要白，不要灰</div>
+            <div class="fail">翻车：雪发灰 / 人惨白 → 检查 EV 和白平衡</div>
             <div class="look"><div class="swatches"><i style="background:#FFFFFF"></i><i style="background:#DCE8F2"></i><i style="background:#8FA6BF"></i></div><div class="look-tags">雪是白不是灰 · 阴影偏蓝 · 人像不惨白</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E9%9B%AA%E6%99%AF%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
+          <article class="recipe">
+            <div class="recipe-head"><h4>风光运镜 Vlog</h4><span class="mode">4K/30</span></div>
+            <div class="principles"><span class="p">P5 运动与帧率</span><span class="p">P4 前景与层次</span></div>
+            <div class="keyparams"><div class="kp"><b>4K/30</b><span>够用，文件不大</span></div><div class="kp"><b>一镜一动作</b><span>推、拉、摇、移、跟，选一个</span></div></div>
+            <div class="otherparams">WB 5600K · EV −0.3 · 慢走 · 开启防抖</div>
+            <ul class="how"><li>推：向前走近；拉：往后退；摇：站定左右扫；移：侧着走；跟：跟在人背后</li><li>低机位贴地前进，草和石头擦过镜头</li><li>遮挡转场：树、门、墙擦过镜头</li></ul>
+            <div class="motto">一镜一个动作，慢比快高级</div>
+            <div class="fail">翻车：边走边乱晃 / 一镜里又推又摇</div>
+            <div class="look"><div class="swatches"><i style="background:#D9CDBF"></i><i style="background:#8A9A7B"></i><i style="background:#3B4A3F"></i></div><div class="look-tags">电影感 · 层次 · 稳定</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E9%A3%8E%E5%85%89%20vlog%20pocket4%20%E8%BF%90%E9%95%9C" target="_blank" rel="noopener">看真实范例 ↗</a>
+          </article>
         </div>
 
-      <h3 style="font-size:18px;margin:26px 0 4px">城市</h3>
+      <h3 id="cat-city" style="font-size:18px;margin:30px 0 4px">6.3 城市</h3>
         <p class="note" style="margin:0 0 12px">把日常拍出电影感</p>
-        <div class="grid g3">
+        <div class="grid g2">
           <article class="recipe">
             <div class="recipe-head"><h4>城市街拍</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 5300K</span><span class="pill">EV −0.3</span><span class="pill">ISO 100</span><span class="pill">锐度 +</span><span class="pill">对比 +</span></div>
+            <div class="principles"><span class="p">P3 距离与焦段</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.3</b><span>保霓虹和招牌的高光</span></div><div class="kp"><b>对比 +</b><span>街道更硬朗</span></div></div>
+            <div class="otherparams">WB 5300K · ISO 100 · 快门 1/60 · 锐度 +</div>
             <ul class="how"><li>靠墙或柱子稳住，等一个路人进画面</li><li>找霓虹、招牌、湿地面反光</li><li>人放画面边缘，留出街道</li></ul>
+            <div class="motto">等一个人走进画面</div>
+            <div class="fail">翻车：画面里全是路人 → 换机位或等空档</div>
             <div class="look"><div class="swatches"><i style="background:#F0D36B"></i><i style="background:#C4553B"></i><i style="background:#2A2A33"></i></div><div class="look-tags">对比强 · 霓虹有颜色 · 地面反光</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%9F%8E%E5%B8%82%E8%A1%97%E6%8B%8D%20pocket4" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>地铁通勤</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 4300K</span><span class="pill">EV 0</span><span class="pill">ISO 400</span><span class="pill">快门 1/60</span></div>
-            <ul class="how"><li>站台尽头拍车进站，等风</li><li>靠门框稳住，别挡人</li><li>冷白灯下 WB 4300K 救肤色</li></ul>
+            <div class="principles"><span class="p">P6 色温与氛围</span><span class="p">P1 曝光与快门</span></div>
+            <div class="keyparams"><div class="kp"><b>WB 4300K</b><span>冷白灯下救肤色，不然发绿</span></div><div class="kp"><b>ISO 400</b><span>车厢暗，先保快门</span></div></div>
+            <div class="otherparams">EV 0 · 快门 1/60 · 锐度 0</div>
+            <ul class="how"><li>站台尽头拍车进站，等那一阵风</li><li>靠门框稳住，别挡人</li><li>冷白灯下白平衡往低走</li></ul>
+            <div class="motto">冷白灯下，白平衡往低走</div>
+            <div class="fail">翻车：肤色发绿 → WB 再降 200K</div>
             <div class="look"><div class="swatches"><i style="background:#E8E4DE"></i><i style="background:#9AA3A8"></i><i style="background:#3A3F45"></i></div><div class="look-tags">冷调 · 背景暗 · 肤色不绿</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%9C%B0%E9%93%81%20pocket4%20vlog" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>商场探店</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 4200K</span><span class="pill">EV 0</span><span class="pill">ISO 400</span><span class="pill">锐度 −1</span></div>
+            <div class="principles"><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>WB 4200K</b><span>混合光偏冷，压低才不脏</span></div><div class="kp"><b>锐度 −1</b><span>顶灯硬，柔一点</span></div></div>
+            <div class="otherparams">EV 0 · ISO 400 · 快门 1/60</div>
             <ul class="how"><li>找橱窗光当主光，别站顶灯正下方</li><li>拍穿搭用竖屏 3K</li><li>背景找干净的一面墙</li></ul>
+            <div class="motto">找橱窗，别站顶灯</div>
+            <div class="fail">翻车：顶灯在脸上留阴影 → 侧一步</div>
             <div class="look"><div class="swatches"><i style="background:#F7EFE6"></i><i style="background:#D9C8B8"></i><i style="background:#6E6259"></i></div><div class="look-tags">灯光均匀 · 颜色不脏 · 适合穿搭</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%95%86%E5%9C%BA%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
         </div>
 
-      <h3 style="font-size:18px;margin:26px 0 4px">生活</h3>
-        <p class="note" style="margin:0 0 12px">吃、喝、毛孩子</p>
-        <div class="grid g3">
+      <h3 id="cat-life" style="font-size:18px;margin:30px 0 4px">6.4 生活</h3>
+        <p class="note" style="margin:0 0 12px">吃、喝、毛孩子、口播</p>
+        <div class="grid g2">
           <article class="recipe">
             <div class="recipe-head"><h4>咖啡店</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 4300K</span><span class="pill">EV 0</span><span class="pill">ISO 200</span><span class="pill">胶片影调 暖调 30%</span></div>
-            <ul class="how"><li>靠窗坐，45° 俯拍</li><li>让光从侧面打在杯子上</li><li>把桌面的杂物移出画面</li></ul>
+            <div class="principles"><span class="p">P6 色温与氛围</span><span class="p">P4 前景与层次</span></div>
+            <div class="keyparams"><div class="kp"><b>WB 4300K</b><span>暖木色，咖啡才有食欲</span></div><div class="kp"><b>暖调 30%</b><span>直出就有氛围</span></div></div>
+            <div class="otherparams">EV 0 · ISO 200 · 快门 1/60</div>
+            <ul class="how"><li>靠窗坐，45° 俯拍</li><li>让光从侧面打在杯子上</li><li>把桌面杂物移出画面</li></ul>
+            <div class="motto">靠窗坐，光从侧面来</div>
+            <div class="fail">翻车：顶灯直射 → 杯子上一个白点</div>
             <div class="look"><div class="swatches"><i style="background:#E8C9A0"></i><i style="background:#B07A4F"></i><i style="background:#4A3428"></i></div><div class="look-tags">暖木色 · 咖啡有食欲 · 暗部不黑</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%92%96%E5%95%A1%E5%BA%97%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>美食特写</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 5600–6000K</span><span class="pill">EV +0.7</span><span class="pill">ISO 50–1600</span><span class="pill">锐度 +1</span><span class="pill">去噪 0</span></div>
-            <ul class="how"><li>45° 俯拍 + 侧光</li><li>对焦在酱汁或最亮的反光点</li><li>EV +0.7，颜色才透</li></ul>
+            <div class="principles"><span class="p">P3 距离与焦段</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>EV +0.7</b><span>食物要亮，才显得新鲜</span></div><div class="kp"><b>WB 5600–6000K</b><span>不偏黄，酱汁颜色正</span></div></div>
+            <div class="otherparams">ISO 50–1600 · 锐度 +1 · 去噪 0 · 快门 1/60</div>
+            <ul class="how"><li>45° 俯拍 + 侧光</li><li>对焦在酱汁或最亮的反光点</li><li>背景留白，别堆满</li></ul>
+            <div class="motto">高光在酱汁上</div>
+            <div class="fail">翻车：颜色发灰 → EV 再加一档</div>
             <div class="look"><div class="swatches"><i style="background:#F2B24C"></i><i style="background:#C0512F"></i><i style="background:#5A2E1F"></i></div><div class="look-tags">高光在酱汁 · 颜色饱和不假 · 背景干净</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E7%BE%8E%E9%A3%9F%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>宠物</h4><span class="mode">4K/60</span></div>
-            <div class="pill-row"><span class="pill">WB 5400K</span><span class="pill">EV 0</span><span class="pill">ISO 400</span><span class="pill">快门 1/120</span></div>
-            <ul class="how"><li>蹲到它眼睛高度</li><li>4K/60 连拍跑跳，后期能慢放</li><li>眼睛要有高光，别逆光拍</li></ul>
+            <div class="principles"><span class="p">P5 运动与帧率</span></div>
+            <div class="keyparams"><div class="kp"><b>1/120</b><span>跑跳才不糊</span></div><div class="kp"><b>4K/60</b><span>后期能慢放</span></div></div>
+            <div class="otherparams">WB 5400K · ISO 400 · EV 0</div>
+            <ul class="how"><li>蹲到它眼睛高度</li><li>4K/60 连拍跑跳</li><li>眼睛要有高光，别逆光拍</li></ul>
+            <div class="motto">蹲下来，和它平视</div>
+            <div class="fail">翻车：逆光拍 → 黑脸，转到顺光</div>
             <div class="look"><div class="swatches"><i style="background:#E6D3B3"></i><i style="background:#A98A63"></i><i style="background:#4B4038"></i></div><div class="look-tags">毛发细节 · 眼睛有神 · 背景虚</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%AE%A0%E7%89%A9%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
+          <article class="recipe">
+            <div class="recipe-head"><h4>人物 Vlog</h4><span class="mode">4K/30</span></div>
+            <div class="principles"><span class="p">P2 光线方向</span><span class="p">P5 运动与帧率</span></div>
+            <div class="keyparams"><div class="kp"><b>1×</b><span>广角怼脸会畸变</span></div><div class="kp"><b>3D 降噪 + 人声增强</b><span>户外风大也清楚</span></div></div>
+            <div class="otherparams">EV 0 · 快门 1/60 · 连续自动对焦</div>
+            <ul class="how"><li>三击摇杆翻转镜头</li><li>手臂伸直，镜头略低于眼睛</li><li>看镜头不看屏幕，小步走</li></ul>
+            <div class="motto">手伸直，眼看镜头，走小步</div>
+            <div class="fail">翻车：边走边转手 → 画面晕；一段拍 3 分钟 → 不想剪</div>
+            <div class="look"><div class="swatches"><i style="background:#F3E9DF"></i><i style="background:#D8C3B0"></i><i style="background:#6B5B50"></i></div><div class="look-tags">自然 · 稳 · 口播清楚</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=pocket4%20%E8%87%AA%E6%8B%8D%20vlog%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
+          </article>
         </div>
 
-      <h3 style="font-size:18px;margin:26px 0 4px">夜晚</h3>
-        <p class="note" style="margin:0 0 12px">灯光越乱，越要稳住</p>
-        <div class="grid g3">
+      <h3 id="cat-moment" style="font-size:18px;margin:30px 0 4px">6.5 瞬间</h3>
+        <p class="note" style="margin:0 0 12px">凝固或慢放</p>
+        <div class="grid g2">
+          <article class="recipe">
+            <div class="recipe-head"><h4>慢动作</h4><span class="mode">4K/120 · 240</span></div>
+            <div class="principles"><span class="p">P5 运动与帧率</span></div>
+            <div class="keyparams"><div class="kp"><b>4K/120 或 240</b><span>4 倍 / 8 倍慢</span></div><div class="kp"><b>快门自动</b><span>高帧率下要保证进光</span></div></div>
+            <div class="otherparams">WB 5600K · EV 0 · 务必在亮处拍</div>
+            <ul class="how"><li>动作开始前 1 秒就录</li><li>动作要大：跳、转身、甩头发、踩水花</li><li>后期配音乐，慢动作没声音</li></ul>
+            <div class="motto">亮处拍、提前录、动作大</div>
+            <div class="fail">翻车：树荫下拍 → 又暗又糊</div>
+            <div class="look"><div class="swatches"><i style="background:#DCE3E8"></i><i style="background:#8FA3B0"></i><i style="background:#2F3A42"></i></div><div class="look-tags">凝固 · 颗粒感 · 电影慢镜</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=pocket4%20%E6%85%A2%E5%8A%A8%E4%BD%9C%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
+          </article>
           <article class="recipe">
             <div class="recipe-head"><h4>演唱会</h4><span class="mode">4K/30</span></div>
-            <div class="pill-row"><span class="pill">WB 自动</span><span class="pill">EV −0.3</span><span class="pill">ISO 1600</span><span class="pill">快门 1/120</span></div>
-            <ul class="how"><li>🟣 4P 用 3× 长焦，最高 18×</li><li>避开激光直射镜头</li><li>靠稳或举高，别一直变焦</li></ul>
+            <div class="principles"><span class="p">P1 曝光与快门</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>ISO 1600</b><span>舞台暗，先保亮</span></div><div class="kp"><b>EV −0.3</b><span>别让舞台灯过曝</span></div></div>
+            <div class="otherparams">快门 1/120 · WB 自动 · 4P 用 3× 长焦（最高 18×）</div>
+            <ul class="how"><li>长焦抓舞台，别一直变焦</li><li>避开激光直射镜头</li><li>靠稳或举高，手臂夹紧</li></ul>
+            <div class="motto">宁可暗一点，别让灯过曝</div>
+            <div class="fail">翻车：激光直射 → 烧传感器，不可逆</div>
             <div class="look"><div class="swatches"><i style="background:#7B4DFF"></i><i style="background:#FF4D8D"></i><i style="background:#120E1F"></i></div><div class="look-tags">舞台色保留 · 脸不过曝 · 噪点可接受</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%BC%94%E5%94%B1%E4%BC%9A%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
           <article class="recipe">
             <div class="recipe-head"><h4>烟花</h4><span class="mode">4K/60</span></div>
-            <div class="pill-row"><span class="pill">WB 4300K</span><span class="pill">EV −0.7</span><span class="pill">ISO 400</span><span class="pill">快门 1/120</span></div>
-            <ul class="how"><li>找水面或玻璃倒影</li><li>提前构好图，等烟花进画面</li><li>EV −0.7 保住夜空的黑</li></ul>
+            <div class="principles"><span class="p">P1 曝光与快门</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.7</b><span>夜空要黑，烟花才亮</span></div><div class="kp"><b>1/120</b><span>凝固烟花线条</span></div></div>
+            <div class="otherparams">ISO 400 · WB 4300K · 4K/60</div>
+            <ul class="how"><li>找水面或玻璃倒影</li><li>提前构好图，等烟花进画面</li><li>别开长曝光，会糊成一片</li></ul>
+            <div class="motto">夜空黑，烟花才亮</div>
+            <div class="fail">翻车：烟雾大 → 换下风口</div>
             <div class="look"><div class="swatches"><i style="background:#1A1A24"></i><i style="background:#FFB347"></i><i style="background:#E8552F"></i></div><div class="look-tags">夜空纯黑 · 烟花不过曝 · 有倒影</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E7%83%9F%E8%8A%B1%20pocket4%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">看真实范例 ↗</a>
           </article>
         </div>
 
-      <p class="note" style="margin-top:22px">色板表示成片色调倾向（肤色 / 中间调 / 暗部），不是原图；点「看真实范例」会跳到小红书对应关键词的搜索结果。</p>
+      <p class="note" style="margin-top:22px">色板表示成片色调倾向（肤色 / 中间调 / 暗部），不是原图；点「看真实范例」跳到小红书对应关键词的搜索结果。参数是起点值，光线变了先调 EV，颜色不对再动白平衡。</p>
     </section>
 
     <!-- 08 -->
     <section id="update">
       <div class="sec-head">
-        <div class="sec-num">08</div>
+        <div class="sec-num">07</div>
         <div>
           <h2>2026 年更新后，多了这些新玩法</h2>
           <div class="sub">8 月、9 月两轮固件；在 Mimo 里更新，电量 50% 以上，中途别断电</div>
@@ -1063,7 +1039,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <!-- 09 -->
     <section id="export">
       <div class="sec-head">
-        <div class="sec-num">09</div>
+        <div class="sec-num">08</div>
         <div>
           <h2>拍完怎么到手机</h2>
           <div class="sub">3 种方式，再剪 3 步</div>
@@ -1090,7 +1066,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <!-- 10 -->
     <section id="safety">
       <div class="sec-head">
-        <div class="sec-num">10</div>
+        <div class="sec-num">09</div>
         <div>
           <h2>千万别做</h2>
           <div class="sub">这些真的会把机器弄坏</div>
@@ -1112,7 +1088,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <!-- 11 -->
     <section id="faq">
       <div class="sec-head">
-        <div class="sec-num">11</div>
+        <div class="sec-num">10</div>
         <div>
           <h2>出问题了？先看这里</h2>
           <div class="sub">点开对应症状</div>
