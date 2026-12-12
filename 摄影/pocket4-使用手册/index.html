@@ -200,9 +200,9 @@ section:first-of-type{border-top:0; padding-top:8px}
 .warn{margin-top:6px; background:var(--amber-soft); border:1px solid #F3E0BC; color:#71500F; border-radius:12px; padding:10px 14px; font-size:13.5px; line-height:1.7}
 .warn b{color:var(--amber)}
 .copy{
-  position:absolute; top:16px; right:16px; border:1px solid var(--line); background:#fff; color:var(--muted);
-  font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
-  z-index:2;
+  border:1px solid var(--line); background:#fff; color:var(--muted);
+  font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  flex:0 0 auto;
 }
 .copy:hover{border-color:var(--coral-line); color:var(--coral-dark); background:var(--coral-soft)}
 
@@ -217,7 +217,7 @@ section:first-of-type{border-top:0; padding-top:8px}
 .recipe{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:8px; transition:.18s}
 .recipe:hover{border-color:var(--coral-line); box-shadow:var(--shadow); transform:translateY(-2px)}
 .recipe-head{display:flex; align-items:center; gap:8px; justify-content:space-between}
-.recipe h4{font-size:16.5px; font-weight:800; margin:0}
+.recipe h4{font-size:16.5px; font-weight:800; margin:0; margin-right:auto}
 .mode{font-size:11px; font-weight:700; color:var(--coral-dark); background:var(--coral-soft); border:1px solid var(--coral-line); padding:2px 8px; border-radius:99px; white-space:nowrap}
 .recipe .pill-row{margin:2px 0 0; gap:5px}
 .recipe .pill{font-size:11.5px; padding:1px 7px}
@@ -314,7 +314,7 @@ svg .bg{fill:#F3EDE9; stroke:#C9B8B0; stroke-width:2}
 footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
 .foot-in{max-width:1180px; margin:auto; padding:36px 24px 60px; display:grid; grid-template-columns:1.4fr 1fr; gap:32px; font-size:13.5px; color:var(--muted)}
 @media(max-width:760px){.foot-in{grid-template-columns:1fr}}
-.foot-h{margin:0 0 8px; font-size:12px; letter-spacing:.18em; color:var(--ink); border:0; padding:0; background:none}
+.foot-h{margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.18em; color:var(--ink); border:0; padding:0; background:none}
 .foot-in ul{margin:0; padding-left:18px}
 .foot-in li{margin:3px 0}
 
@@ -347,6 +347,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
 .check input:focus-visible + .box,.day input:focus-visible + .box{box-shadow:0 0 0 4px rgba(232,85,47,.3)}
 
 /* 打印 */
+@page{size:A4; margin:14mm}
 @media print{
   body{background:#fff; font-size:11pt}
   .topbar,.toc,.progress,.copy,.toast,.hero-cta,.chips,.mobile-toc,#toTop,#tocBtn,.toc-panel,.skip,.ref{display:none !important}
@@ -357,14 +358,17 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
   .card,.scene,.recipe,.mini,.tl,.step,.spec,.tip,.quote,.warn,.check,.day,figure,.table-wrap{page-break-inside:avoid; box-shadow:none}
   a{color:#000; border:0}
   h2,h3,h4{page-break-after:avoid}
-  th{background:#fff !important; color:#000 !important; border-bottom:2px solid #000}
+  th{background:#f5f5f5 !important; color:#000 !important; border:1px solid #000}
+  td{border:1px solid #ccc}
+  summary::after{display:none}
+  details.fold .card{page-break-inside:auto}
   tr{page-break-inside:avoid}
   .sec-head{page-break-after:avoid; page-break-inside:avoid}
   section{padding-top:4mm}
   .scene,.card{padding:6mm}
   footer{page-break-before:avoid}
 }
-@media(max-width:640px){ .swipe{display:block} }
+@media(max-width:1023px){ .swipe{display:block} }
 @media(prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important; scroll-behavior:auto !important}}
 </style>
 </head>
@@ -393,7 +397,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <p class="lede">写给 15 岁、第一次拿相机的你。不用背参数，不用懂原理——照着做，第一周就能剪出一条能发的 30 秒片子。</p>
     <div class="chips">
       <span class="chip"><b>6</b> 条原理</span>
-      <span class="chip"><b>21</b> 个场景</span>
+      <span class="chip"><b>24</b> 个场景</span>
       <span class="chip"><b>3</b> 张示意图</span>
       <span class="chip">2026 固件新玩法</span>
     </div>
@@ -435,6 +439,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     <a href="#settings"><span>05</span>一次设好</a>
     <a href="#presets" class="sub"><span>5.1</span>存成模板</a>
     <a href="#scenes"><span>06</span>场景手册</a>
+    <a href="#principles" class="sub"><span>6.0</span>六条原理</a>
     <a href="#cat-portrait" class="sub"><span>6.1</span>人像</a>
     <a href="#cat-scenery" class="sub"><span>6.2</span>风光</a>
     <a href="#cat-city" class="sub"><span>6.3</span>城市</a>
@@ -455,7 +460,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <a href="#start" style="border:0">30 秒上手</a><a href="#know" style="border:0">它是什么</a>
         <a href="#setup" style="border:0">开机 8 件事</a><a href="#screen" style="border:0">屏幕手势</a>
         <a href="#keys" style="border:0">摇杆按键</a><a href="#settings" style="border:0">一次设好</a><a href="#presets" style="border:0">存成模板</a>
-        <a href="#scenes" style="border:0">场景手册</a><a href="#cat-portrait" style="border:0">人像</a><a href="#cat-scenery" style="border:0">风光</a><a href="#cat-city" style="border:0">城市</a><a href="#cat-life" style="border:0">生活</a><a href="#cat-moment" style="border:0">瞬间</a><a href="#glossary" style="border:0">术语</a>
+        <a href="#scenes" style="border:0">场景手册</a><a href="#glossary" style="border:0">术语</a><a href="#cat-portrait" style="border:0">人像</a><a href="#cat-scenery" style="border:0">风光</a><a href="#cat-city" style="border:0">城市</a><a href="#cat-life" style="border:0">生活</a><a href="#cat-moment" style="border:0">瞬间</a>
         <a href="#update" style="border:0">固件新玩法</a><a href="#export" style="border:0">导出剪辑</a>
         <a href="#safety" style="border:0">千万别做</a><a href="#faq" style="border:0">出问题</a>
         <a href="#cheatsheet" style="border:0">速查卡</a><a href="#plan" style="border:0">7 天练习</a>
@@ -473,13 +478,13 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       </div>
 
       <div class="steps">
-        <div class="step"><div class="n">01</div><h3>转屏幕 = 开机</h3><p>顺时针把屏幕转开，托着镜头的「小手臂」（行话叫云台）会自己伸出来。关机就转回去，或按电源键。</p></div>
+        <div class="step"><div class="n">01</div><h3>转屏幕 = 开机</h3><p>顺时针把屏幕转开，托着镜头的「小手臂」（行话叫云台）会自己伸出来。关机：长按拍摄按键，或在非拍摄状态下把屏幕逆时针转回去。</p></div>
         <div class="step"><div class="n">02</div><h3>红点 = 开始录</h3><p>点一下红色圆点开始，再点一下停。不用长按，也不用进菜单。</p></div>
         <div class="step"><div class="n">03</div><h3>右滑 = 看相册</h3><p>拍完在屏幕上向右滑，检查、删掉废片。左滑才调参数，别点错。</p></div>
       </div>
 
       <div class="tip" style="margin-top:18px">
-        <b>第三条铁律：手永远不要掰镜头。</b>它自己会转。你用力掰会烧电机，维修要好几百上千。
+        <b>再加一条铁律：手永远不要掰镜头。</b>它自己会转。你用力掰会烧电机，维修要好几百上千。
       </div>
 
       <h3 class="subh">学习路线（不用一次学完）</h3>
@@ -577,7 +582,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">1 · 充满电</span><span class="d">原装线 + 普通充电头，充到 100%。第一次更新固件很耗电。</span></span></label>
           <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">2 · 撕膜、装挂绳</span><span class="d">屏幕膜撕掉；挂绳穿好。防摔，真的有用。</span></span></label>
           <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">3 · 转屏开机</span><span class="d">顺时针转屏幕，云台会自己伸出来。别用手把镜头拉出来。</span></span></label>
-          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">4 · 连手机</span><span class="d">下载 DJI Mimo → 开机 → 按提示连 Wi-Fi。第一次激活要 DJI 账号（让家长帮忙登录一次）。激活、更新、传片都靠它。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">4 · 连手机</span><span class="d">下载 DJI Mimo → 开机 → 按提示连 Wi-Fi。第一次激活要 DJI 账号（让家长帮忙登录一次）。激活、更新、传片都在 Mimo 里做。</span></span></label>
           <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">5 · 更新固件</span><span class="d">Mimo 首页弹更新就点，中途别断电。2026 年 8 / 9 月两次更新加了不少新功能（详见 <a href="#update">07 固件新玩法</a>）。</span></span></label>
           <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">6 · 设成 4K/30</span><span class="d">屏幕上滑 → 分辨率 4K、帧率 30（每秒 30 张）。最通用，文件也不至于爆炸。</span></span></label>
           <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">7 · 开网格 + 水平仪</span><span class="d">顶部下滑 → 控制中心 → 参考线，打开网格。新手最容易拍歪，开了就不会。</span></span></label>
@@ -585,7 +590,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         </div>
       </div>
 
-      <div class="tip" style="margin-top:14px"><b>顺手关一个：</b>控制中心 → 系统设置 → 声音 → 触摸音、快门音全关。不然拍 vlog 会录进「滴滴」声。</div>
+      <div class="tip" style="margin-top:14px"><b>嫌提示音吵：</b>控制中心第 15 项「提示音」可以调音量（官方手册只写调音量；能不能单独关触摸音/快门音，以真机为准）。</div>
     </section>
 
     <!-- 03 -->
@@ -623,14 +628,14 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       </figure>
 
       <div class="grid g2">
-        <div class="card" style="padding:18px"><div class="label">↓ 下滑</div><p style="margin:4px 0 0">控制中心：自定义模式、参考线、云台模式、系统设置。第一次设置时用。</p></div>
+        <div class="card" style="padding:18px"><div class="label">↓ 下滑</div><p style="margin:4px 0 0">控制中心：自定义模式、参考线、云台模式、转屏开拍、系统设置。第一次设置时用。</p></div>
         <div class="card" style="padding:18px"><div class="label">↑ 上滑</div><p style="margin:4px 0 0">拍摄参数：分辨率、帧率、慢动作。换拍摄规格时用。</p></div>
         <div class="card" style="padding:18px"><div class="label">→ 右滑</div><p style="margin:4px 0 0">相册。拍完检查、删掉废片。</p></div>
         <div class="card" style="padding:18px"><div class="label">← 左滑</div><p style="margin:4px 0 0">图像和音频参数：EV（曝光补偿，调整体亮暗）、白平衡、胶片影调；点 PRO 进高级参数，才有快门（曝光时间）、ISO（感光度）。</p></div>
       </div>
 
       <div class="tip" style="margin-top:16px">
-        <b>PRO 是参数页里的一个按钮</b>（屏幕下方一排图标里，标着 PRO 的那个），点开才会出现快门、ISO 和手动白平衡（第一屏只有自动白平衡）。新手只用得着两个：<b>EV</b>——整幅太暗就 +、太亮就 −；<b>WB</b>——K 值低于现场偏冷、高于现场偏暖（日光约 5500K，拍人想冷白就设 4500–4800K）。其他全交给自动。
+        <b>PRO 是参数页里的按钮</b>，点开才有快门、ISO、手动白平衡。新手只碰两个：<b>EV</b>（太暗 +、太亮 −）和 <b>WB</b>（想冷白就设 4500–4800K）。其余交给自动。
       </div>
 <h3 id="glossary" class="subh">3.1 术语速查（看不懂就回这里）</h3>
       <p class="note" style="margin:0 0 10px">先记这 6 个，就够拍完第一条片。</p>
@@ -640,16 +645,16 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           <thead><tr><th>词</th><th>人话</th></tr></thead>
           <tbody>
             <tr><td><b>EV（曝光补偿）</b></td><td>整幅画面变亮 / 变暗，+ 更亮、− 更暗；只在自动曝光时有效。</td></tr>
-            <tr><td><b>WB（白平衡）</b></td><td>画面的冷暖。K 值低于现场＝偏冷，高于现场＝偏暖。日光约 5500K，室内暖灯约 3000–3500K。</td></tr>
+            <tr><td><b>WB（白平衡）</b></td><td>画面的冷暖。K 值低于现场＝偏冷，高于现场＝偏暖。日光约 5500–5600K，室内暖灯约 3000–3500K。</td></tr>
             <tr><td><b>测光</b></td><td>手指在屏幕上点哪，相机就按那个位置的亮度决定曝光。点脸→脸亮；点天空→天空亮、脸暗。</td></tr>
             <tr><td><b>三分线</b></td><td>打开网格线后的 3×3 线；把人或地平线放在线上，比放正中间好看。</td></tr>
-            <tr><td><b>V30</b></td><td>SD 卡速度等级，卡面印着。4K 要 V30 以上，V10 的便宜卡别买。</td></tr>
             <tr><td><b>胶片影调</b></td><td>机内滤镜风格（清新 / 暖调 / CC 等），后面的百分比是浓淡。</td></tr>
           </tbody>
         </table>
       </div>
       <details style="margin-top:12px">
         <summary>更多术语：ISO、快门、帧率、PRO、锐度/去噪、D-Log</summary>
+        <p class="swipe">← 左右滑动看全表 →</p>
         <div class="table-wrap" style="margin-top:10px">
           <table>
             <thead><tr><th>词</th><th>人话</th></tr></thead>
@@ -678,14 +683,13 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       </div>
 
       <div class="grid g2">
-        <div class="spec"><div class="k">推摇杆</div><div class="v">镜头上下左右转</div><div class="d">屏幕右侧出现滑块时，摇杆变成放大 / 缩小</div></div>
+        <div class="spec"><div class="k">推摇杆</div><div class="v">左右平移，上下俯仰</div><div class="d">要变焦：点拍摄界面的「切换摇杆控制」图标（或单击 C 键），上下拨就变放大 / 缩小</div></div>
         <div class="spec"><div class="k">单击摇杆</div><div class="v">返回 / 退出跟随</div><div class="d">退出智能跟随时用</div></div>
         <div class="spec"><div class="k">双击摇杆</div><div class="v">镜头立刻回正</div><div class="d">拍歪了一秒救回来</div></div>
         <div class="spec"><div class="k">三击摇杆</div><div class="v">镜头翻转</div><div class="d">变成自拍视角</div></div>
-        <div class="spec"><div class="k">点屏幕上的「+」</div><div class="v">单击 2× / 双击 4×</div><div class="d">2× 是机内裁切，画质基本不变；4× 是数码变焦，发社交够用</div></div>
-        <div class="spec"><div class="k">长按 C 键</div><div class="v">自定义功能</div><div class="d">建议设成「一键 2 倍」或「一键翻转」</div></div>
+        <div class="spec"><div class="k">机身上的变焦按键</div><div class="v">单击 2× / 双击 4×，再单击回 1×</div><div class="d">注意：双击屏幕是「选跟随目标」，不是变焦</div></div>
         <div class="spec"><div class="k">长按摇杆</div><div class="v">锁定镜头朝向</div><div class="d">走路时画面不会乱飘</div></div>
-        <div class="spec"><div class="k">C 键（默认）</div><div class="v">单击切换摇杆控制，双击回中，三击锁定 / 解锁</div><div class="d">长按可改功能</div></div>
+        <div class="spec"><div class="k">C 键</div><div class="v">单击切换摇杆控制 · 双击回中 · 三击锁定 / 解锁 · 长按自定义</div><div class="d">默认行为，长按可改</div></div>
       </div>
     </section>
 
@@ -720,9 +724,8 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <details class="fold" id="presets">
       <summary>进阶：存 5 个自己的模板（C1–C5）——先把 4K/30 用好，这块以后再看</summary>
       <div class="card" style="margin-top:12px">
-        <div class="label">05.1 · 模板</div>
-        <h3 style="font-size:21px;margin:6px 0 8px">怎么保存预设场景（C1–C5）</h3>
-        <p style="margin:0 0 2px">Pocket 4 有 <b>5 个自定义预设位（C1–C5）</b>。每个槽记住一整套参数：分辨率/帧率、色彩、胶片影调、白平衡、EV、锐度、去噪。拍之前点一下槽位，整套参数跟着走。</p>
+        <h3 class="subh">5.1 怎么保存预设场景（C1–C5）</h3>
+        <p style="margin:0 0 2px">自定义模式能存几套参数，官方只写「控制中心 → 自定义模式」；实测是 5 个槽（C1–C5），换固件后以真机为准。每个槽记住一整套参数：分辨率/帧率、色彩、胶片影调、白平衡、EV、锐度、去噪。拍之前点一下槽位，整套参数跟着走。</p>
 
         <div class="steps" style="margin:16px 0 4px">
           <div class="step" style="box-shadow:none"><div class="n">01</div><h3>顶部下滑 → 控制中心</h3><p>从拍摄界面顶部下滑，打开控制中心。第一项就是「自定义模式」。</p></div>
@@ -747,21 +750,6 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
           </table>
         </div>
 
-        <h4 style="font-size:16px;margin:22px 0 6px">搭好这 5 个槽</h4>
-        <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <div class="label">建成进度</div>
-          <div class="note"><b id="presets-count" style="color:var(--green)">0/5</b> 已完成</div>
-        </div>
-        <div class="bar"><i id="presets-bar"></i></div>
-
-        <div class="checklist" data-group="presets">
-          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C1 · 人像</span><span class="d">4K/30 · WB 4500–4800K · EV +0.3 · 锐度 −1 · 去噪 −1 · 美颜关</span></span></label>
-          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C2 · 人+景</span><span class="d">4K/30 · WB 自动 · EV 0 · 胶片影调 清新 30%</span></span></label>
-          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C3 · 风景</span><span class="d">4K/30 · WB 5600K · EV −0.3 · 胶片影调 清新 30%</span></span></label>
-          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C4 · Vlog</span><span class="d">4K/30 · 1× · 防风降噪 + 人声增强 · EV 0</span></span></label>
-          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C5 · 夜景</span><span class="d">4K/30 · WB 3800–4300K · EV +0.3 · ISO 上限 1600</span></span></label>
-        </div>
-
         <h4 style="font-size:16px;margin:22px 0 6px">保存后自检 3 秒</h4>
         <ul style="margin:0 0 4px">
           <li>切到 C1，拍 5 秒，回看参数还在不在。</li>
@@ -770,12 +758,11 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         </ul>
 
         <details style="margin-top:14px"><summary>保存了，切过去却没变化？</summary><p>先确认是不是存在了别的槽（槽位亮起的那个才是当前）；再确认是在控制中心 → 自定义模式里存的；最后检查固件更新后是否被重置。</p></details>
-        <details><summary>能存 6 个以上吗？</summary><p>不能，固定 5 个。低频场景（烟花、雪景）用最接近的模板，现场只改 EV 和白平衡，两下就够。🟣 4P 另有官方「舞台 / 日落」预设。</p></details>
+        <details><summary>能存几个？</summary><p>实测 5 个（C1–C5），官方手册未写数量，以真机为准。低频场景（烟花、雪景）用最接近的模板，现场只改 EV 和白平衡。🟣 4P 另有官方「舞台 / 日落」预设。</p></details>
 
         <p class="note" style="margin-top:12px">模板管「风格」，不管「今天太阳多大」——切到 C1–C5 后 <b>EV 仍要按现场光线微调</b>。日落时，你把 C3 的 EV 压到 −0.7；慢动作是拍摄模式，不是预设，切过去后 WB 用 5600K。</p>
       </div>
       </details>
-      </div>
     </section>
 
     <!-- 06 -->
@@ -789,12 +776,12 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       </div>
 
       <p class="qe-label">快速入口 · 想拍什么，直接翻</p>
-      <div class="lookup"><a class="lk" href="#card-cool-white">脸白净、肤色通透</a><a class="lk" href="#card-backlit-hair">逆光金边 / 剪影</a><a class="lk" href="#card-travel-portrait">人和风景都要</a><a class="lk" href="#card-sea-sunset">海边日落</a><a class="lk" href="#card-sea-blue">海边阴天蓝调</a><a class="lk" href="#card-mountains">山野森林</a><a class="lk" href="#card-snow">雪地</a><a class="lk" href="#card-street">街拍霓虹</a><a class="lk" href="#card-subway">地铁通勤</a><a class="lk" href="#card-mall">商场穿搭</a><a class="lk" href="#card-cafe">咖啡店</a><a class="lk" href="#card-food">食物</a><a class="lk" href="#card-pet">猫狗宠物</a><a class="lk" href="#card-people-vlog">对镜头说话</a><a class="lk" href="#card-slow-motion">水花 / 跳跃 / 甩头发</a><a class="lk" href="#card-concert">演唱会</a><a class="lk" href="#card-fireworks">烟花</a><a class="lk" href="#card-cabin">车内自拍</a></div>
+      <div class="lookup"><a class="lk" href="#card-cool-white">脸白净、肤色通透</a><a class="lk" href="#card-sunny-clear">阳光清透</a><a class="lk" href="#card-night-portrait">夜景人像</a><a class="lk" href="#card-photo-portrait">拍照片 · 人像</a><a class="lk" href="#card-photo-scenery">拍照片 · 风景</a><a class="lk" href="#card-backlit-hair">逆光金边 / 剪影</a><a class="lk" href="#card-travel-portrait">人和风景都要</a><a class="lk" href="#card-sea-sunset">海边日落</a><a class="lk" href="#card-sea-blue">海边阴天蓝调</a><a class="lk" href="#card-mountains">山野森林</a><a class="lk" href="#card-snow">雪地</a><a class="lk" href="#card-street">街拍霓虹</a><a class="lk" href="#card-subway">地铁通勤</a><a class="lk" href="#card-mall">商场穿搭</a><a class="lk" href="#card-cafe">咖啡店</a><a class="lk" href="#card-food">食物</a><a class="lk" href="#card-pet">猫狗宠物</a><a class="lk" href="#card-people-vlog">对镜头说话</a><a class="lk" href="#card-slow-motion">水花 / 跳跃 / 甩头发</a><a class="lk" href="#card-slowmo-portrait">海边慢动作人像</a><a class="lk" href="#card-scenery-vlog">风光运镜</a><a class="lk" href="#card-concert">演唱会</a><a class="lk" href="#card-fireworks">烟花</a><a class="lk" href="#card-cabin">车内自拍</a></div>
 
-      <h3 class="subh">6.0 六条原理</h3>
+      <h3 class="subh" id="principles">6.0 六条原理</h3>
       <div class="grid g3"><div class="spec"><div class="k">P1</div><div class="v">曝光与快门</div><div class="d">快门 ≈ 1/(帧率×2)：4K/30 用 1/60，4K/60 用 1/120</div><div class="d" style="margin-top:6px"><b>所以</b>：进 PRO 手动锁了快门或 ISO，EV 就不再补偿，亮度直接调 ISO 或快门</div></div><div class="spec"><div class="k">P2</div><div class="v">光线方向</div><div class="d">顺光平、侧光立体、逆光出轮廓</div><div class="d" style="margin-top:6px"><b>所以</b>：人像先找光，再找背景</div></div><div class="spec"><div class="k">P3</div><div class="v">距离与焦段</div><div class="d">人离背景越远，背景越虚；变焦只负责收紧画面</div><div class="d" style="margin-top:6px"><b>所以</b>：想突出人：靠近 + 2×；想让背景虚：人离背景远</div></div><div class="spec"><div class="k">P4</div><div class="v">前景与层次</div><div class="d">前、中、后三层，画面才有深度</div><div class="d" style="margin-top:6px"><b>所以</b>：风景先找前景，再摆地平线</div></div><div class="spec"><div class="k">P5</div><div class="v">运动与帧率</div><div class="d">高帧率凝固，更高帧率慢放</div><div class="d" style="margin-top:6px"><b>所以</b>：有动作就升帧率，别硬拍 30</div></div><div class="spec"><div class="k">P6</div><div class="v">色温与氛围</div><div class="d">K 值低于现场＝偏冷，高于现场＝偏暖</div><div class="d" style="margin-top:6px"><b>所以</b>：想冷就往低走，想暖就往高走</div></div></div>
 
-      <h3 class="subh">先记住两件事</h3>
+      <h3 class="subh">先记住一件事</h3>
       <div class="grid g2">
         <div class="tip"><b>默认用自动曝光。</b>下面的参数默认在自动档下调：只碰 EV、白平衡、锐度这些。要锁快门 / ISO 的卡会写明「PRO：」，这时再左滑进参数页手动调。</div>
         
@@ -807,11 +794,12 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <table>
           <thead><tr><th>模式</th><th>怎么开</th><th>适合</th><th>注意</th></tr></thead>
           <tbody>
+            <tr><td><b>照片</b></td><td>模式图标 → 照片</td><td>人像、风景、想放大裁切</td><td>3700 万像素，单张最清晰</td></tr>
             <tr><td><b>视频 4K/30</b></td><td>上滑 → 4K/30</td><td>日常、人像、风景，90% 场景</td><td>最通用，文件也不大</td></tr>
             <tr><td><b>视频 4K/60</b></td><td>上滑 → 4K/60</td><td>跑跳、宠物、想后期慢放</td><td>光线要够，文件大一倍</td></tr>
             <tr><td><b>慢动作 4K/120·240</b></td><td>模式图标 → 慢动作（以真机为准）</td><td>水花、跳跃、甩头发</td><td>每帧进光少，必须在亮处</td></tr>
             <tr><td><b>延时</b></td><td>拍摄页切到「延时」模式</td><td>云、日落、车流</td><td>放稳，10 分钟起步</td></tr>
-            <tr><td><b>实况照片</b></td><td>切到「照片」→ 开实况开关</td><td>合影、抓表情</td><td>事后能选封面帧</td></tr>
+            <tr><td><b>实况照片</b></td><td>模式图标 → 照片 → 开实况（部分固件，以真机为准）</td><td>合影、抓表情</td><td>事后能选封面帧</td></tr>
             <tr><td><b>竖屏 3K</b></td><td>控制中心 → 横竖拍模式 → 锁定竖拍</td><td>抖音、小红书穿搭</td><td>原生竖屏，不用后期裁</td></tr>
           </tbody>
         </table>
@@ -826,7 +814,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         <div class="grid g2"><article class="recipe" id="card-cool-white">
             <div class="recipe-head"><h4>冷白皮人像</h4><span class="mode">4K/30</span></div>
             <div class="principles"><span class="p">P2 光线方向</span><span class="p">P6 色温与氛围</span></div>
-            <div class="keyparams"><div class="kp"><b>WB 4700K</b><span>比窗边日光（约 5500K）低 800K，脸更冷白；别低于 4000K，会发青</span></div><div class="kp"><b>EV +0.3</b><span>自动曝光下脸偏暗时补一点，不是只亮脸</span></div></div>
+            <div class="keyparams"><div class="kp"><b>WB 4700K</b><span>可在 4500–4800K 微调；比窗边日光（约 5500K）低，脸更冷白，别低于 4000K</span></div><div class="kp"><b>EV +0.3</b><span>自动曝光下脸偏暗时补一点，不是只亮脸</span></div></div>
             <div class="otherparams">自动曝光 · 锐度 −1（皮肤柔）· 去噪 −1（留细节）· 胶片影调 清新 30%（可选）</div>
             <ul class="how"><li>让脸朝向窗或反光板，45° 侧光</li><li>镜头略高于眼睛，下颌线更干净</li><li>让被拍的人离背景 2 米，选深色墙</li></ul>
             <div class="motto"><span class="mlabel">口诀</span>光在脸上，人在三分线上，镜头略高于眼睛</div>
@@ -877,13 +865,24 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
             <div class="fail"><span class="mlabel">翻车</span>背景过曝 → 换到暗一点的墙前；脸黑 → 往光源走半步</div>
             <div class="look"><span class="mlabel">成片感觉</span><div class="swatches"><i style="background:#F2C9A0"></i><i style="background:#6B4A5E"></i><i style="background:#1E2233"></i></div><div class="look-tags">霓虹虚化 · 脸比背景亮一点 · 暗部有颜色</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%9C%E6%99%AF%E4%BA%BA%E5%83%8F%20pocket4" target="_blank" rel="noopener">搜小红书参考 ↗</a>
-          </article></div>
+          </article><article class="recipe" id="card-photo-portrait">
+            <div class="recipe-head"><h4>人像照片</h4><span class="mode">照片（3700 万）</span></div>
+            <div class="principles"><span class="p">P2 光线方向</span><span class="p">P6 色温与氛围</span></div>
+            <div class="keyparams"><div class="kp"><b>对焦点放在眼睛</b><span>照片比视频更吃清晰度，眼睛必须实</span></div><div class="kp"><b>EV +0.3</b><span>自动曝光下脸偏暗就加，别过曝</span></div></div>
+            <div class="otherparams">WB 4700K（4500–4800K 可微调）· 锐度 −1 · 美颜关 · 单张 3700 万像素</div>
+            <ul class="how"><li>让脸朝向窗光，45° 侧光</li><li>半身构图：人放左/右三分线，头顶留空</li><li>拍完放大看眼睛，虚了就重拍</li></ul>
+            <div class="motto"><span class="mlabel">口诀</span>先对准眼睛，再按快门</div>
+            <div class="fail"><span class="mlabel">翻车</span>背光 → 脸黑；手抖 → 糊，双臂夹紧再按</div>
+            <div class="look"><span class="mlabel">成片感觉</span><div class="swatches"><i style="background:#F4ECE7"></i><i style="background:#E3D3C9"></i><i style="background:#8C9AA6"></i></div><div class="look-tags">细节多 · 可裁切 · 肤色干净</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=pocket4%20%E6%8B%8D%E7%85%A7%20%E4%BA%BA%E5%83%8F%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">搜小红书参考 ↗</a>
+          </article>
+        </div>
 <h3 id="cat-scenery" class="subh cat">6.2 风光</h3>
         <p class="note" style="margin:0 0 12px">稳、平、有层次</p>
         <div class="grid g2"><article class="recipe" id="card-sea-sunset">
             <div class="recipe-head"><h4>海边日落</h4><span class="mode">4K/30</span></div>
             <div class="principles"><span class="p">P6 色温与氛围</span><span class="p">P1 曝光与快门</span></div>
-            <div class="keyparams"><div class="kp"><b>EV −0.3 起步</b><span>先保天空，云才有层次</span></div><div class="kp"><b>太阳贴海面时压到 −0.7</b><span>同一张卡两个阶段：等太阳下来再压</span></div></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.3 起步</b><span>先保天空，云才有层次</span></div><div class="kp"><b>太阳贴海面时压到 −0.7</b><span>分两步：太阳还高用 −0.3，贴海面再压</span></div></div>
             <div class="otherparams">WB 5600K · 自动曝光 · 胶片影调 清新 30%</div>
             <ul class="how"><li>提前 20 分钟到，等太阳贴海面</li><li>点天空测光，别让相机按地面曝光</li><li>人放画面 1/3，留出天空</li></ul>
             <div class="motto"><span class="mlabel">口诀</span>先找前景，再摆地平线，最后慢慢移</div>
@@ -934,7 +933,18 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
             <div class="fail"><span class="mlabel">翻车</span>边走边乱晃 / 一镜里又推又摇</div>
             <div class="look"><span class="mlabel">成片感觉</span><div class="swatches"><i style="background:#D9CDBF"></i><i style="background:#8A9A7B"></i><i style="background:#3B4A3F"></i></div><div class="look-tags">电影感 · 层次 · 稳定</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E9%A3%8E%E5%85%89%20vlog%20pocket4%20%E8%BF%90%E9%95%9C" target="_blank" rel="noopener">搜小红书参考 ↗</a>
-          </article></div>
+          </article><article class="recipe" id="card-photo-scenery">
+            <div class="recipe-head"><h4>风景照片</h4><span class="mode">照片（3700 万）</span></div>
+            <div class="principles"><span class="p">P4 前景与层次</span><span class="p">P1 曝光与快门</span></div>
+            <div class="keyparams"><div class="kp"><b>EV −0.3</b><span>先保天空和云层，暗部后期能提</span></div><div class="kp"><b>晴天 ISO 自动即可</b><span>光线足，噪点不是问题</span></div></div>
+            <div class="otherparams">WB 5600K · 锐度 0 · 3700 万像素，够打印 A3</div>
+            <ul class="how"><li>打开参考线，地平线放上/下三分线</li><li>找前景：石头、花、栏杆，放画面下方</li><li>等云或等人，画面有"活物"再按</li></ul>
+            <div class="motto"><span class="mlabel">口诀</span>先摆地平线，再等一个动静</div>
+            <div class="fail"><span class="mlabel">翻车</span>太阳直怼镜头；地平线歪</div>
+            <div class="look"><span class="mlabel">成片感觉</span><div class="swatches"><i style="background:#CFE3C8"></i><i style="background:#7FA36B"></i><i style="background:#2F5D4A"></i></div><div class="look-tags">层次 · 细节 · 可打印</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=pocket4%20%E9%A3%8E%E6%99%AF%20%E6%8B%8D%E7%85%A7%20%E5%8F%82%E6%95%B0" target="_blank" rel="noopener">搜小红书参考 ↗</a>
+          </article>
+        </div>
 <h3 id="cat-city" class="subh cat">6.3 城市</h3>
         <p class="note" style="margin:0 0 12px">把日常拍出电影感</p>
         <div class="grid g2"><article class="recipe" id="card-street">
@@ -1061,7 +1071,18 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
             <div class="fail"><span class="mlabel">翻车</span>车窗反光 → 关掉车内灯、镜头贴玻璃</div>
             <div class="look"><span class="mlabel">成片感觉</span><div class="swatches"><i style="background:#F1E7DE"></i><i style="background:#C9B2A3"></i><i style="background:#5C5A55"></i></div><div class="look-tags">柔光 · 皮肤干净 · 窗外流动</div></div>
             <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E8%BD%A6%E5%86%85%E4%BA%BA%E5%83%8F%20pocket4" target="_blank" rel="noopener">搜小红书参考 ↗</a>
-          </article></div>
+          </article><article class="recipe" id="card-slowmo-portrait">
+            <div class="recipe-head"><h4>海边慢动作人像</h4><span class="mode">慢动作 4K/120</span></div>
+            <div class="principles"><span class="p">P5 运动与帧率</span><span class="p">P2 光线方向</span></div>
+            <div class="keyparams"><div class="kp"><b>逆光或侧逆光拍</b><span>发丝、水花才有金边</span></div><div class="kp"><b>动作开始前 1 秒就录</b><span>慢动作要提前，不是看到再按</span></div></div>
+            <div class="otherparams">WB 5600K · 4K/120（4 倍慢）· 必须在亮处</div>
+            <ul class="how"><li>让人从画面一侧走进来穿过镜头</li><li>转身回眸、甩头发、踩水花</li><li>镜头跟着人平移，别原地不动</li></ul>
+            <div class="motto"><span class="mlabel">口诀</span>亮处拍、提前录、动作大</div>
+            <div class="fail"><span class="mlabel">翻车</span>树荫下拍 → 又暗又糊</div>
+            <div class="look"><span class="mlabel">成片感觉</span><div class="swatches"><i style="background:#E9C27A"></i><i style="background:#B9784A"></i><i style="background:#3B4A3F"></i></div><div class="look-tags">金边 · 水花 · 电影慢镜</div></div>
+            <a class="ref" href="https://www.xiaohongshu.com/search_result?keyword=%E6%B5%B7%E8%BE%B9%20%E6%85%A2%E5%8A%A8%E4%BD%9C%20%E4%BA%BA%E5%83%8F" target="_blank" rel="noopener">搜小红书参考 ↗</a>
+          </article>
+        </div>
 
       <p class="note" style="margin-top:22px">色板表示成片色调倾向（肤色 / 中间调 / 暗部），不是原图；「搜小红书参考」会跳到关键词搜索结果。参数是起点值：光线变了先调 EV，颜色不对再动白平衡。</p>
     </section>
@@ -1079,9 +1100,9 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <div class="timeline">
         <div class="tl">
           <div class="when">2026-08-19 · V01.03.1005</div>
-          <h3>会认人、会记模式</h4>
+          <h3>会认人、会记模式</h3>
           <ul>
-            <li><b>智能跟随</b>：双击画面里的目标即可跟随（官方手册 4.3）；2026-08 固件起支持自动识别，出现黄框时按一下摇杆也能跟</li>
+            <li><b>智能跟随</b>：双击画面里的目标开始跟随，单击摇杆或点屏幕结束（官方 4.3）；「黄框自动识别」是 2026-08 固件新增</li>
             <li>智能云台模式：记住上次模式；跟随时还能变焦</li>
             <li>自动补光、自定义按键长按、竖屏虚拟自定义键</li>
             <li>云服务：素材直接传 Google Drive / OneDrive / NAS</li>
@@ -1089,9 +1110,9 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         </div>
         <div class="tl">
           <div class="when">2026-09-17 · v01.03.14.04</div>
-          <h3>逆光更稳，运镜更顺</h4>
+          <h3>逆光更稳，运镜更顺</h3>
           <ul>
-            <li><b>HDR 10-bit</b>（高动态范围：亮处不过曝、暗处不死黑）：大太阳下拍人，脸不黑、天不白——人脸和背景一亮一暗差很多（行话叫「光比大」）时开；开关在左滑的图像参数页里（不同固件位置略有差异）</li>
+            <li><b>HDR 10-bit</b>：亮处不过曝、暗处不死黑。大太阳、脸和背景明暗差大时开；2026-09 固件新增，官方手册未收录，到左滑的图像参数页里找</li>
             <li>照片 HDR 增强</li>
             <li><b>慢动作也能拍 10-bit D-Log</b>（最高 4K/240）</li>
             <li><b>45° 对角运镜</b>：摇杆直接走斜线</li>
@@ -1099,7 +1120,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
         </div>
         <div class="tl">
           <div class="when">Pocket 4P · 双摄长焦版</div>
-          <h3>🟣 拍得更远，预设更省事</h4>
+          <h3>🟣 拍得更远，预设更省事</h3>
           <ul>
             <li>变焦 12× → <b>18×</b>，演唱会、看台、远处招牌</li>
             <li>新增「舞台」「日落」预设，不用调参数</li>
@@ -1110,7 +1131,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
 
       <h3 class="subh">现在就能用的 3 个</h3>
       <div class="grid g3">
-        <div class="spec"><div class="k">拍滑板 / 宠物</div><div class="v">开智能跟随</div><div class="d">黄框出现时把摇杆往里按一下（按，不是推），你只管走</div></div>
+        <div class="spec"><div class="k">拍滑板 / 宠物</div><div class="v">双击屏幕里的目标</div><div class="d">双击目标开始跟随；想停就单击摇杆或点一下屏幕。黄框自动识别是 8 月固件新增</div></div>
         <div class="spec"><div class="k">拍楼梯 / 花丛</div><div class="v">45° 对角推</div><div class="d">摇杆斜着推，一次到位</div></div>
         <div class="spec"><div class="k">逆光 / 海边 / 雪地</div><div class="v">开 HDR</div><div class="d">光线均匀的日子关掉，画面更干净</div></div>
       </div>
@@ -1130,7 +1151,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
 
       <div class="grid g3">
         <div class="spec"><div class="k">日常最快</div><div class="v">Mimo Wi-Fi</div><div class="d">相机开机 → Mimo 连接（手机会加入相机 Wi-Fi，这时没网，正常）→ 相册 → 下载原片，存进手机相册</div></div>
-        <div class="spec"><div class="k">素材多</div><div class="v">USB-C 连电脑</div><div class="d">数据线直连，当 U 盘用</div></div>
+        <div class="spec"><div class="k">素材多</div><div class="v">USB-C 连电脑</div><div class="d">连电脑后点一下相机屏幕，选「文件传输：USB」；没反应就进控制中心选「U 盘模式」</div></div>
         <div class="spec"><div class="k">🟣 4P</div><div class="v">关机导素材</div><div class="d">关机状态插 USB，直接读卡，懒得开机</div></div>
       </div>
 
@@ -1198,18 +1219,20 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
       <p class="swipe">← 左右滑动看全表 →</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>场景</th><th>分辨率</th><th>快门</th><th>ISO</th><th>白平衡</th><th>EV</th><th>一句话</th></tr></thead>
+          <thead><tr><th>场景</th><th>模式 / 分辨率</th><th>白平衡</th><th>EV</th><th>一句话</th></tr></thead>
           <tbody>
-            <tr><td><a href="#card-cool-white"><b>冷白皮人像</b></a></td><td>4K/30</td><td>1/60</td><td>自动</td><td>4500–4800K</td><td>+0.3</td><td>光在脸上</td></tr>
-            <tr><td><a href="#card-travel-portrait"><b>旅行环境人像</b></a></td><td>4K/30</td><td>1/60</td><td>自动</td><td>自动</td><td>0</td><td>人离背景远</td></tr>
-            <tr><td><a href="#card-mountains"><b>山野自然</b></a></td><td>4K/30</td><td>1/60</td><td>自动</td><td>5600K</td><td>−0.3</td><td>前景 + 地平线</td></tr>
-            <tr><td><a href="#card-people-vlog"><b>人物 Vlog</b></a></td><td>4K/30</td><td>1/60</td><td>自动</td><td>自动</td><td>0</td><td>看镜头、小步走</td></tr>
-            <tr><td><a href="#card-scenery-vlog"><b>风光运镜 Vlog</b></a></td><td>4K/30</td><td>1/60</td><td>自动</td><td>5600K</td><td>−0.3</td><td>一镜一动作</td></tr>
-            <tr><td><a href="#card-slow-motion"><b>慢动作</b></a></td><td>4K/120 或 240</td><td>自动</td><td>自动</td><td>5600K</td><td>0</td><td>亮处、提前录</td></tr>
-            <tr><td><a href="#card-night-portrait"><b>夜景人像</b></a></td><td>4K/30</td><td>1/60</td><td>800–1600</td><td>3800–4300K</td><td>+0.3</td><td>脸比背景亮</td></tr>
-            <tr><td><a href="#card-sea-sunset"><b>海边日落</b></a></td><td>4K/30</td><td>1/60</td><td>自动</td><td>5600K</td><td>−0.7</td><td>太阳贴海面再压</td></tr>
+            <tr><td><a href="#card-cool-white"><b>冷白皮人像</b></a></td><td>4K/30</td><td>4500–4800K</td><td>+0.3</td><td>光在脸上</td></tr>
+            <tr><td><a href="#card-travel-portrait"><b>旅行环境人像</b></a></td><td>4K/30</td><td>自动</td><td>0</td><td>人离背景远</td></tr>
+            <tr><td><a href="#card-photo-portrait"><b>人像照片</b></a></td><td>照片 3700 万</td><td>4700K</td><td>+0.3</td><td>先对准眼睛</td></tr>
+            <tr><td><a href="#card-mountains"><b>山野自然</b></a></td><td>4K/30</td><td>5600K</td><td>−0.3</td><td>前景 + 地平线</td></tr>
+            <tr><td><a href="#card-photo-scenery"><b>风景照片</b></a></td><td>照片 3700 万</td><td>5600K</td><td>−0.3</td><td>等一个动静</td></tr>
+            <tr><td><a href="#card-people-vlog"><b>人物 Vlog</b></a></td><td>4K/30</td><td>自动</td><td>0</td><td>看镜头、小步走</td></tr>
+            <tr><td><a href="#card-scenery-vlog"><b>风光运镜 Vlog</b></a></td><td>4K/30</td><td>5600K</td><td>−0.3</td><td>一镜一动作</td></tr>
+            <tr><td><a href="#card-slow-motion"><b>慢动作</b></a></td><td>4K/120 或 240</td><td>5600K</td><td>0</td><td>亮处、提前录</td></tr>
+            <tr><td><a href="#card-slowmo-portrait"><b>海边慢动作人像</b></a></td><td>4K/120</td><td>5600K</td><td>0</td><td>逆光、提前录</td></tr>
+            <tr><td><a href="#card-sea-sunset"><b>海边日落</b></a></td><td>4K/30</td><td>5600K</td><td>−0.3→−0.7</td><td>太阳贴海面再压</td></tr>
           </tbody>
-        </table>
+        
       </div>
       <div class="tip" style="margin-top:14px">参数是「通用参考值」，光线变了就微调——<b>没有一套参数能通吃所有场景</b>。</div>
     </section>
@@ -1240,7 +1263,7 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
 <footer id="sources">
   <div class="foot-in">
     <div>
-      <h2 class="foot-h">依据与出处</h2>
+      <p class="foot-h">依据与出处</p>
       <p style="margin:0 0 8px">网页版 2026-12。操作路径与参数尽量逐条对源，不确定的会写明。</p>
       <ul>
         <li><b>官方</b>：DJI《Osmo Pocket 4 用户手册》v1.0（2026）——按键 3.1、触摸屏 3.2、模式 4.1、智能跟随 4.3、自定义模式（控制中心第一项）。</li>
@@ -1373,6 +1396,14 @@ footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
     opened.forEach(d => d.open = true);
   });
   addEventListener('afterprint', () => { opened.forEach(d => d.open = false); });
+
+  /* 点目录里的 5.1 自动展开模板 */
+  document.querySelectorAll('a[href="#presets"]').forEach(a => a.addEventListener('click', () => {
+    const d = document.getElementById('presets'); if (d) d.open = true;
+  }));
+  addEventListener('hashchange', () => {
+    if (location.hash === '#presets') { const d = document.getElementById('presets'); if (d) d.open = true; }
+  });
 
   /* 复制参数 */
   const toast = $('#toast');
