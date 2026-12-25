@@ -10,7 +10,7 @@
 | [出行](./出行/) | 旅行、路线、攻略 | 待补充 |
 | [居家](./居家/) | 租房、家务、收纳 | 待补充 |
 | [吃喝](./吃喝/) | 餐厅、菜谱、探店 | 待补充 |
-| [数码](./数码/) | 设备、工具、软件 | 待补充 |
+| [数码](./数码/) | 设备、工具、软件 | ✅ [OpenCode Go × DSH Mac 图文教程](./数码/opencode-go-dsh-mac-教程/) |
 | [归档](./归档/) | 过程稿、旧版本 | 待补充 |
 
 ## 约定
@@ -22,3 +22,4 @@
 ## 站点
 
 - Pocket 4 使用手册：https://hynux.github.io/open-life-tips/摄影/pocket4-使用手册/
+- OpenCode Go × DSH Mac 图文教程：https://hynux.github.io/open-life-tips/数码/opencode-go-dsh-mac-教程/
