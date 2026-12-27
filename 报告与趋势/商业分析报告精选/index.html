@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="商业分析报告知识库：23 份精选报告，按入门必读、经典必读、最新必读与中国专题编排；含原文档案、新人深度解读与逐条实测的原文链接。">
+<meta name="theme-color" content="#132a23">
+<title>商业分析报告知识库 · 23 份精选与新人解读</title>
+<style>/* ============================================================
+   Business Report Knowledge Base — editorial library theme
+   ============================================================ */
+:root{
+  --forest:#132a23;
+  --forest-2:#1c3a30;
+  --forest-3:#275044;
+  --ink:#1c2924;
+  --ink-soft:#3f4e47;
+  --muted:#5f6a62;
+  --faint:#667168;
+  --paper:#f5f0e6;
+  --paper-2:#eee7da;
+  --card:#fffdf8;
+  --line:#e2d9ca;
+  --line-strong:#cfc2ae;
+  --cream:#f7f1e5;
+  --cream-soft:#e9e1d2;
+  --gold:#caa064;
+  --terra:#a65235;
+  --terra-deep:#8a4a33;
+  --sage:#5e7e6c;
+  --blue:#3d647a;
+  --amber:#9c6c31;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --display:"Iowan Old Style","Baskerville","Palatino Linotype","Times New Roman",var(--serif);
+  --sans:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --sidebar-w:272px;
+  --radius:4px;
+  --shadow-soft:0 10px 32px rgba(24,37,31,.08);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 8% 2%, rgba(255,255,255,.78), transparent 32%),
+    radial-gradient(circle at 94% 24%, rgba(202,160,100,.10), transparent 30%),
+    linear-gradient(140deg, #f8f4eb 0%, #f2ecdf 55%, #efe8db 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open,body.nav-open{overflow:hidden}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:radial-gradient(rgba(30,41,36,.11) .55px, transparent .65px);
+  background-size:4px 4px;
+}
+::selection{background:rgba(202,160,100,.38);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.sidebar :focus-visible{outline-color:var(--gold)}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:300;background:var(--forest);color:var(--cream);padding:10px 16px;border-radius:4px;transition:top .2s}
+.skip-link:focus{top:14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Sidebar ---------- */
+.app-shell{position:relative;z-index:1}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);z-index:60;
+  display:flex;flex-direction:column;padding:28px 22px 22px 24px;
+  color:var(--cream);
+  background-color:var(--forest);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(202,160,100,.16), transparent 30%),
+    radial-gradient(circle at 90% 92%, rgba(94,126,108,.28), transparent 42%),
+    linear-gradient(165deg, #17332a 0%, #10241d 64%, #0c1c17 100%);
+  box-shadow:8px 0 30px rgba(14,26,21,.12);
+  overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+.sidebar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(rgba(255,255,255,.5) .5px, transparent .7px);background-size:5px 5px}
+.sidebar>*{position:relative;z-index:1}
+.brand{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.brand-mark{flex:0 0 auto;width:44px;height:48px;border:1px solid rgba(202,160,100,.62);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--serif);font-size:23px;font-weight:700;line-height:1;border-radius:2px;background:rgba(255,255,255,.03);letter-spacing:0}
+.brand-kicker{margin:2px 0 5px;font-size:9.5px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.brand-title{margin:0;font-family:var(--serif);font-size:23px;line-height:1.28;font-weight:700;letter-spacing:.02em;color:#fbf5e9}
+.brand-desc{margin:0 0 24px;color:rgba(247,241,229,.62);font-size:12px;line-height:1.8;letter-spacing:.03em}
+.sidebar-close{display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--cream)}
+.nav-label{margin:0 0 8px 10px;color:rgba(247,241,229,.38);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 10px 10px 12px;border:0;border-radius:3px;background:transparent;color:rgba(247,241,229,.76);text-align:left;transition:background .18s,color .18s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff8eb}
+.nav-item.is-active{background:rgba(247,241,229,.12);color:#fffaf0;box-shadow:inset 2px 0 0 var(--gold)}
+.nav-icon{flex:0 0 auto;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;opacity:.85}
+.nav-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nav-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.nav-name{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.02em;line-height:1.4}
+.nav-en{font-size:10px;letter-spacing:.08em;color:rgba(247,241,229,.56);margin-top:1px;line-height:1.3}
+.nav-item.is-active .nav-en{color:rgba(247,241,229,.6)}
+.nav-count{font-family:var(--display);font-size:12px;color:rgba(247,241,229,.62);min-width:22px;text-align:right}
+.nav-item.is-active .nav-count{color:var(--gold)}
+.nav-divider{height:1px;background:rgba(255,255,255,.1);margin:12px 8px}
+.sidebar-progress{margin-top:26px;padding:15px 14px 13px;border:1px solid rgba(255,255,255,.11);border-radius:3px;background:rgba(255,255,255,.035)}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:rgba(247,241,229,.66);letter-spacing:.02em}
+.progress-head strong{font-family:var(--display);font-size:13px;font-weight:500;color:var(--gold)}
+.progress-track{height:3px;margin:9px 0 8px;background:rgba(255,255,255,.13);border-radius:2px;overflow:hidden}
+.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e6c28b);border-radius:2px;transition:width .25s ease}
+.sidebar-progress p{margin:0;font-size:10.5px;color:rgba(247,241,229,.58);line-height:1.5}
+.link-health{display:flex;gap:10px;align-items:center;margin-top:14px;padding:0 4px}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#82c598;box-shadow:0 0 0 4px rgba(130,197,152,.13);flex:0 0 auto}
+.link-health strong{display:block;font-size:11.5px;font-weight:600;color:rgba(247,241,229,.82);letter-spacing:.03em}
+.link-health span{display:block;font-size:10.5px;color:rgba(247,241,229,.58);margin-top:1px}
+.sidebar-foot{margin:auto;padding-top:24px;font-size:10px;line-height:1.7;color:rgba(247,241,229,.48);letter-spacing:.02em}
+.sidebar-scrim{display:none;position:fixed;inset:0;z-index:55;background:rgba(8,16,13,.55);backdrop-filter:blur(2px)}
+.sidebar-scrim.is-visible{display:block}
+
+/* ---------- Main & top bar ---------- */
+.main{position:relative;margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:68px;padding:12px 44px;
+  background:rgba(245,240,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(207,194,174,.55);
+}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(255,253,248,.55);color:var(--ink);transition:border-color .18s,background .18s,color .18s}
+.icon-btn:hover{border-color:var(--ink);background:var(--card)}
+.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.menu-btn{display:none}
+.crumbs{display:flex;align-items:center;gap:9px;min-width:0;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.crumbs #crumbRoot{color:var(--faint)}
+.crumbs #crumbNow{color:var(--ink);font-weight:600;font-family:var(--serif);font-size:14px}
+.crumb-sep{color:var(--faint);opacity:.7}
+.topbar-right{display:flex;align-items:center;gap:16px;min-width:0}
+.searchbox{display:flex;align-items:center;gap:9px;width:300px;height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.66);transition:border-color .18s,box-shadow .18s,background .18s}
+.searchbox:focus-within{border-color:var(--forest-3);background:var(--card);box-shadow:0 0 0 3px rgba(39,80,68,.08)}
+.searchbox svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;flex:0 0 auto}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:12.5px;letter-spacing:.01em}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox kbd{flex:0 0 auto;font-family:var(--display);font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:3px;line-height:1;padding:3px 6px;background:rgba(255,255,255,.4)}
+.verified-chip{display:inline-flex;align-items:center;gap:6px;color:var(--ink-soft);font-size:11px;letter-spacing:.03em;white-space:nowrap}
+.verified-chip svg{width:14px;height:14px;stroke:var(--sage);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mobile-shelves{display:none}
+
+/* ---------- Typography helpers ---------- */
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--terra);font-size:10.5px;font-weight:650;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow-line{display:inline-block;width:30px;height:1px;background:var(--terra);opacity:.7}
+.eyebrow-sm{margin:0 0 8px;color:var(--terra);font-size:10px;font-weight:650;letter-spacing:.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 21px;border:1px solid transparent;border-radius:3px;font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1;transition:transform .18s,background .18s,border-color .18s,color .18s,box-shadow .18s;white-space:nowrap}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--forest);color:var(--cream);box-shadow:0 5px 14px rgba(19,42,35,.16)}
+.btn-primary:hover{background:var(--forest-2);box-shadow:0 8px 20px rgba(19,42,35,.2)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{background:rgba(255,253,248,.7);border-color:var(--ink-soft)}
+.btn-quiet{background:transparent;color:var(--ink-soft);border-color:var(--line);min-height:36px;padding:0 14px;font-size:12px}
+.btn-quiet:hover{background:var(--card);border-color:var(--ink-soft);transform:none}
+.btn-quiet[aria-pressed="true"]{color:var(--terra-deep);border-color:var(--terra);background:rgba(183,93,61,.06)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:12px}
+.text-link{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:0;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);position:relative}
+.text-link::after{content:"";position:absolute;left:0;right:18px;bottom:-4px;height:1px;background:var(--line-strong);transition:background .18s}
+.text-link:hover{color:var(--terra-deep)}
+.text-link:hover::after{background:var(--terra)}
+.text-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Hero ---------- */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.38fr) minmax(300px,.62fr);gap:clamp(32px,5vw,72px);align-items:center;
+  padding:62px 0 58px;
+}
+.hero-title{margin:0 0 24px;font-family:var(--serif);font-weight:700;font-size:clamp(38px,4.2vw,60px);line-height:1.18;letter-spacing:-.015em;color:var(--ink)}
+.hero-title em{font-style:normal;color:var(--terra);position:relative;white-space:nowrap;z-index:0}
+.hero-title em::after{content:"";position:absolute;left:2px;right:0;bottom:.06em;height:.28em;background:rgba(202,160,100,.24);z-index:-1}
+.hero-lead{max-width:640px;margin:0 0 30px;color:var(--ink-soft);font-size:15.5px;line-height:1.95;letter-spacing:.01em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin:0;padding-top:20px;border-top:1px solid var(--line)}
+.hero-stats>div{min-width:92px;padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
+.hero-stats>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stats dt{color:var(--muted);font-size:10.5px;letter-spacing:.08em;margin-bottom:2px}
+.hero-stats dd{margin:0;font-family:var(--display);font-size:28px;line-height:1.3;color:var(--forest);letter-spacing:-.02em}
+.hero-note{
+  position:relative;padding:28px 28px 30px;background:var(--card);border:1px solid var(--line-strong);border-radius:2px;
+  box-shadow:12px 14px 0 -6px var(--paper-2), 12px 14px 0 -5px var(--line), var(--shadow-soft);
+  transform:rotate(.6deg);
+}
+.hero-note::before{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;background:linear-gradient(90deg,var(--forest) 0 34%,var(--terra) 34% 62%,var(--gold) 62% 100%)}
+.note-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px dashed var(--line-strong);font-size:10px;font-weight:650;letter-spacing:.18em;color:var(--terra);text-transform:uppercase}
+.note-top span:last-child{color:var(--faint);font-family:var(--display);letter-spacing:.08em}
+.note-title{margin:18px 0 16px;font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);line-height:1.45}
+.note-steps{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:13px}
+.note-steps li{display:flex;gap:11px;align-items:flex-start}
+.note-steps li>span{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:11px;color:var(--terra);margin-top:1px}
+.note-steps strong{display:block;font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.55;color:var(--ink)}
+.note-steps small{display:block;color:var(--muted);font-size:11.5px;line-height:1.65;margin-top:1px}
+.note-action{display:inline-flex;align-items:center;gap:7px;border:0;border-bottom:1px solid var(--terra);background:transparent;padding:0 0 4px;color:var(--terra-deep);font-size:12.5px;font-weight:650;letter-spacing:.02em}
+.note-action:hover{color:var(--forest)}
+.note-action svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.note-stamp{position:absolute;right:22px;bottom:19px;padding:7px 8px 6px;border:1px solid rgba(183,93,61,.5);color:rgba(183,93,61,.76);font-family:var(--display);font-size:9px;line-height:1.35;letter-spacing:.12em;text-align:center;transform:rotate(-7deg);border-radius:2px;background:rgba(255,253,248,.6)}
+.note-stamp span{font-size:8.5px;letter-spacing:.06em}
+
+#libraryView{max-width:1180px;width:100%;margin:0 auto;padding:0 44px}
+
+/* ---------- Shelf banner & library head ---------- */
+.shelf-banner{position:relative;margin:34px 0 6px;padding:30px 34px 30px 38px;border:1px solid var(--line);border-left:3px solid var(--terra);border-radius:3px;background:linear-gradient(100deg, rgba(255,253,248,.92), rgba(241,233,220,.75));overflow:hidden}
+.shelf-banner::after{content:attr(data-mark);position:absolute;right:24px;bottom:-22px;font-family:var(--display);font-size:118px;line-height:1;color:rgba(28,41,36,.055);pointer-events:none}
+.shelf-banner .kicker{margin:0 0 7px;color:var(--terra);font-size:10px;font-weight:650;letter-spacing:.2em}
+.shelf-banner h2{position:relative;z-index:1;margin:0 0 7px;font-family:var(--serif);font-size:clamp(23px,2.5vw,31px);line-height:1.45;font-weight:700;letter-spacing:-.01em}
+.shelf-banner p{position:relative;z-index:1;margin:0;max-width:780px;color:var(--ink-soft);font-size:13.5px;line-height:1.85}
+.shelf-banner .shelf-hint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-size:11px;letter-spacing:.04em}
+.shelf-banner .shelf-hint::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.shelf-banner.shelf-starter{border-left-color:var(--gold)}
+.shelf-banner.shelf-classic{border-left-color:var(--forest)}
+.shelf-banner.shelf-latest{border-left-color:var(--terra)}
+.shelf-banner.shelf-china{border-left-color:#8e4438}
+.library-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:28px 0 18px;flex-wrap:wrap}
+.library-title{margin:0;font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.results-count{margin-left:10px;font-size:11.5px;font-weight:500;color:var(--muted);font-family:var(--sans);letter-spacing:.02em}
+.filters{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.select-wrap{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);white-space:nowrap}
+.select-wrap select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:999px;background-color:rgba(255,253,248,.65);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23747b73' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding:6px 28px 6px 12px;font-size:11.5px;font-weight:550;color:var(--ink-soft);cursor:pointer;transition:border-color .18s,background-color .18s}
+.select-wrap select:hover{border-color:var(--line-strong);background-color:var(--card)}
+.active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.65);font-size:11px;color:var(--ink-soft)}
+.filter-chip b{font-weight:650;color:var(--ink)}
+.clear-filters{border:0;background:transparent;padding:4px 3px;color:var(--terra);font-size:11.5px;font-weight:600;border-bottom:1px solid rgba(183,93,61,.5);line-height:1.4}
+.clear-filters:hover{color:var(--forest)}
+
+/* ---------- Cards ---------- */
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:58px}
+.report-card{
+  display:flex;flex-direction:column;position:relative;padding:25px 27px 19px;background:var(--card);
+  border:1px solid var(--line);border-radius:3px;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.report-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 14px 34px rgba(24,37,31,.09)}
+.report-card:focus-within{border-color:var(--line-strong)}
+.report-card.is-read{background:linear-gradient(150deg,#fffdf8 0%,#f9f5eb 100%)}
+.report-card.is-read::after{content:"已读";position:absolute;right:20px;bottom:-1px;padding:2px 9px 3px;background:var(--sage);color:#fffdf8;font-size:10px;letter-spacing:.08em;border-radius:3px 3px 0 0}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px;min-height:24px}
+.card-kind-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind-tag{color:var(--terra-deep);font-size:10.5px;font-weight:650;letter-spacing:.12em}
+.level-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 3px;border-radius:2px;font-size:10px;font-weight:600;letter-spacing:.06em;line-height:1.4}
+.level-pill::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.level-1{color:#416b55;background:rgba(94,126,108,.11)}
+.level-2{color:#8a612c;background:rgba(202,160,100,.16)}
+.level-3{color:#934832;background:rgba(183,93,61,.11)}
+.card-date{font-family:var(--display);font-size:11.5px;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+.card-title{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:clamp(20px,1.9vw,24px);line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.card-title-btn{display:block;text-align:left;border:0;background:transparent;padding:0;font:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit}
+.card-title-btn:hover{color:var(--terra-deep)}
+.card-en{margin:0 0 6px;font-family:var(--display);font-size:11.5px;font-style:italic;line-height:1.5;letter-spacing:.01em;color:var(--muted)}
+.card-org{margin:0 0 13px;font-size:11.5px;color:var(--faint);letter-spacing:.01em}
+.card-hook{margin:0 0 19px;color:var(--ink-soft);font-size:13.5px;line-height:1.85;flex:1}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px}
+.topic-tag{padding:3px 8px;border:1px solid rgba(207,194,174,.7);border-radius:2px;color:var(--muted);font-size:10.5px;line-height:1.4;letter-spacing:.03em}
+.card-actions{display:flex;align-items:center;gap:17px;margin-left:auto}
+.read-more{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:0;color:var(--terra-deep);font-size:12.5px;font-weight:650;letter-spacing:.02em}
+.read-more:hover{color:var(--forest)}
+.read-more svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.read-more:hover svg{transform:translateX(3px)}
+.empty-state{padding:64px 24px 80px;text-align:center;border:1px dashed var(--line-strong);border-radius:3px;margin-bottom:56px;background:rgba(255,253,248,.45)}
+.empty-state .empty-mark{width:52px;height:52px;border:1px solid var(--line-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--terra);font-family:var(--serif);font-size:22px}
+.empty-state h3{margin:0 0 6px;font-family:var(--serif);font-size:22px}
+.empty-state p{margin:0 auto 18px;max-width:450px;color:var(--muted);font-size:13px}
+
+/* ---------- Method view ---------- */
+#methodView{max-width:1180px;width:100%;margin:0 auto;padding:0 44px}
+.method-hero{position:relative;overflow:hidden;margin:34px 0 0;padding:46px 48px 44px;border-radius:4px;background:var(--forest);color:var(--cream);background-image:radial-gradient(circle at 95% 0%,rgba(202,160,100,.2),transparent 34%),linear-gradient(135deg,#17342a 0%,#10261f 70%,#0c1d18 100%)}
+.method-hero::after{content:"METHOD";position:absolute;right:-10px;bottom:-31px;font-family:var(--display);font-size:160px;line-height:1;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.035);pointer-events:none}
+.method-hero .eyebrow{color:var(--gold);position:relative;z-index:1}
+.method-hero h1{position:relative;z-index:1;margin:0 0 15px;max-width:720px;font-family:var(--serif);font-size:clamp(30px,3.4vw,45px);line-height:1.35;font-weight:700;letter-spacing:-.01em;color:#fbf5e9}
+.method-hero p{position:relative;z-index:1;margin:0;max-width:800px;color:rgba(247,241,229,.74);font-size:14px;line-height:1.95}
+.method-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:26px;margin-top:25px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+.method-stats div{display:flex;align-items:baseline;gap:7px}
+.method-stats strong{font-family:var(--display);font-size:26px;font-weight:500;color:var(--gold);line-height:1}
+.method-stats span{font-size:11px;color:rgba(247,241,229,.6);letter-spacing:.04em}
+.method-subnav{position:sticky;top:68px;z-index:30;display:flex;gap:22px;align-items:center;overflow-x:auto;margin:0 -4px;padding:14px 4px 13px;background:rgba(245,240,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.method-subnav::-webkit-scrollbar{display:none}
+.method-subnav button{flex:0 0 auto;border:0;background:transparent;padding:3px 0 5px;position:relative;color:var(--muted);font-size:12px;font-weight:550;letter-spacing:.02em}
+.method-subnav button:hover,.method-subnav button.is-active{color:var(--ink)}
+.method-subnav button.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--terra)}
+.method-section{padding:47px 0 8px;scroll-margin-top:124px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.section-heading .eyebrow-sm{margin-bottom:7px}
+.section-heading h2{margin:0;font-family:var(--serif);font-size:clamp(25px,2.6vw,33px);line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.section-heading p{margin:0;max-width:430px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step-card{position:relative;display:flex;flex-direction:column;min-height:210px;padding:23px 24px 20px;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.step-card::after{content:attr(data-n);position:absolute;right:14px;top:2px;font-family:var(--display);font-size:68px;line-height:1;color:rgba(28,41,36,.06);font-weight:600;letter-spacing:-.04em}
+.step-card .step-no{display:inline-block;margin-bottom:17px;color:var(--terra);font-family:var(--display);font-size:13px;letter-spacing:.08em;font-weight:600}
+.step-card h3{margin:0 0 8px;font-family:var(--serif);font-size:21px;line-height:1.45;font-weight:700}
+.step-card p{margin:0 0 15px;color:var(--ink-soft);font-size:13px;line-height:1.82}
+.step-action{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line);color:var(--muted);font-size:11.5px;line-height:1.7}
+.step-action strong{color:var(--ink-soft);font-weight:600}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:4px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ladder-step{position:relative;padding:22px 16px 21px 0}
+.ladder-step:not(:last-child)::after{content:"→";position:absolute;right:10px;top:20px;color:var(--gold);font-size:14px;line-height:1.5}
+.ladder-step .ladder-no{display:flex;align-items:center;gap:7px;margin-bottom:11px;color:var(--terra);font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.05em}
+.ladder-step .ladder-no::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px rgba(183,93,61,.1)}
+.ladder-step h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;line-height:1.45;font-weight:700}
+.ladder-step p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.78}
+.channels-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.channel-card{padding:24px 24px 20px;background:var(--card);border:1px solid var(--line);border-radius:3px}
+.channel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.channel-head h3{margin:0;font-family:var(--serif);font-size:22px;line-height:1.4;font-weight:700}
+.channel-tag{flex:0 0 auto;padding:3px 8px;border:1px solid var(--line);border-radius:2px;color:var(--terra-deep);font-size:10px;letter-spacing:.06em;background:rgba(255,253,248,.6)}
+.channel-links{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.channel-links a{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 9px;border:1px solid rgba(207,194,174,.75);border-radius:2px;background:rgba(245,240,230,.45);color:var(--ink-soft);font-size:11.5px;font-weight:550;line-height:1.5;transition:border-color .18s,color .18s,background .18s}
+.channel-links a::after{content:"↗";font-size:10px;color:var(--terra);opacity:.75}
+.channel-links a:hover{border-color:var(--terra);color:var(--terra-deep);background:var(--card)}
+.channel-meta{display:grid;grid-template-columns:50px minmax(0,1fr);gap:5px 10px;margin:0;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7}
+.channel-meta dt{color:var(--faint);letter-spacing:.03em}
+.channel-meta dd{margin:0;color:var(--ink-soft)}
+.channel-caution{margin:12px 0 0;padding-left:10px;border-left:2px solid rgba(202,160,100,.6);color:var(--muted);font-size:11px;line-height:1.75}
+.calendar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calendar-item{display:flex;gap:16px;padding:15px 17px;background:rgba(255,253,248,.7);border:1px solid var(--line);border-radius:3px}
+.calendar-month{flex:0 0 auto;min-width:42px;color:var(--terra-deep);font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.5;white-space:nowrap}
+.calendar-items{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.calendar-items li{position:relative;padding-left:11px;color:var(--ink-soft);font-size:11.5px;line-height:1.72}
+.calendar-items li::before{content:"";position:absolute;left:0;top:.73em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.calendar-note{margin:14px 0 0;color:var(--faint);font-size:11px}
+.routes-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.route-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:20px;align-items:start;padding:18px 2px;border-bottom:1px solid var(--line)}
+.route-day{font-family:var(--display);font-size:17px;color:var(--terra);letter-spacing:.02em;line-height:1.7}
+.route-main h3{margin:0 0 3px;font-family:var(--serif);font-size:19px;line-height:1.45;font-weight:700}
+.route-main p{margin:0;color:var(--ink-soft);font-size:12.5px;line-height:1.8}
+.route-reports{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:265px}
+.route-reports button{border:1px solid var(--line);background:transparent;border-radius:2px;padding:4px 8px;color:var(--ink-soft);font-size:10.5px;line-height:1.5;transition:border-color .18s,color .18s}
+.route-reports button:hover{border-color:var(--terra);color:var(--terra-deep)}
+.pitfalls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pitfall-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 15px;padding:22px 23px;background:var(--card);border:1px solid var(--line);border-radius:3px}
+.pitfall-tag{font-family:var(--display);font-size:21px;color:var(--terra);line-height:1.4}
+.pitfall-card h3{margin:0 0 5px;font-family:var(--serif);font-size:19px;line-height:1.5;font-weight:700}
+.pitfall-card p{margin:0 0 9px;color:var(--ink-soft);font-size:12.5px;line-height:1.8}
+.pitfall-example{margin:0;padding:9px 11px;border-left:2px solid var(--gold);background:rgba(202,160,100,.08);color:var(--muted);font-size:11px;line-height:1.78}
+.pitfall-card:last-child:nth-child(odd){grid-column:1 / -1}
+.glossary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.glossary-card{padding:17px 18px 16px;background:rgba(255,253,248,.65);border:1px solid var(--line);border-radius:3px}
+.glossary-card h3{margin:0 0 1px;font-family:var(--serif);font-size:18px;line-height:1.45;font-weight:700}
+.glossary-en{margin:0 0 7px;color:var(--terra);font-family:var(--display);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.glossary-card p:last-child{margin:0;color:var(--ink-soft);font-size:11.5px;line-height:1.8}
+.audit-panel{position:relative;margin:4px 0 58px;padding:35px 38px 31px;border-radius:4px;color:var(--cream);background:var(--forest);background-image:radial-gradient(circle at 92% 4%,rgba(202,160,100,.18),transparent 32%),linear-gradient(140deg,#17332a,#0c1c17);overflow:hidden}
+.audit-panel::after{content:"VERIFIED";position:absolute;right:30px;top:30px;padding:6px 10px;border:1px solid rgba(202,160,100,.5);color:rgba(202,160,100,.8);font-family:var(--display);font-size:9.5px;letter-spacing:.16em;transform:rotate(5deg)}
+.audit-panel h2{margin:0 0 8px;font-family:var(--serif);font-size:28px;font-weight:700;color:#fbf5e9}
+.audit-panel p{color:rgba(247,241,229,.7);font-size:12.5px;line-height:1.85;max-width:830px}
+.audit-stats{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0;padding:17px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.audit-stats strong{display:block;font-family:var(--display);font-size:26px;font-weight:500;line-height:1.15;color:var(--gold)}
+.audit-stats span{display:block;font-size:10.5px;color:rgba(247,241,229,.55);letter-spacing:.06em;margin-top:3px}
+.audit-columns{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
+.audit-columns h3{margin:0 0 8px;font-size:11px;font-weight:650;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.audit-columns ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.audit-columns li{position:relative;padding-left:14px;color:rgba(247,241,229,.7);font-size:11.5px;line-height:1.75}
+.audit-columns li::before{content:"";position:absolute;left:0;top:.73em;width:4px;height:4px;border-radius:50%;background:rgba(202,160,100,.7)}
+.audit-foot{margin:22px 0 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);color:rgba(247,241,229,.46);font-size:10.5px;line-height:1.8}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end}
+.modal-backdrop{position:absolute;inset:0;background:rgba(9,20,16,.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadeIn .22s ease}
+.modal-panel{position:relative;display:flex;flex-direction:column;width:min(980px,94vw);height:100vh;background:var(--paper);background-image:radial-gradient(circle at 10% 0%,rgba(255,255,255,.7),transparent 30%),linear-gradient(145deg,#f8f4ec,#f1ebde);box-shadow:-24px 0 70px rgba(0,0,0,.25);animation:slideIn .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:.3}to{transform:translateX(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;padding:12px 30px;border-bottom:1px solid var(--line);background:rgba(245,240,230,.9);backdrop-filter:blur(14px);z-index:6}
+.modal-breadcrumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11.5px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal-breadcrumb span:first-child{color:var(--terra);font-weight:600}
+.modal-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.modal-close{width:34px;height:34px}
+.modal-scroll{overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.modal-hero{max-width:880px;margin:0 auto;padding:40px 56px 0}
+.modal-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid var(--line);border-radius:2px;background:rgba(255,253,248,.6);font-size:10.5px;line-height:1.5;color:var(--ink-soft);letter-spacing:.03em}
+.pill-shelf{color:var(--terra-deep);border-color:rgba(183,93,61,.3);background:rgba(183,93,61,.05)}
+.pill-verified{color:#416b55;border-color:rgba(94,126,108,.35);background:rgba(94,126,108,.07)}
+.pill-verified::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage)}
+.modal-hero h2{margin:0 0 9px;font-family:var(--serif);font-size:clamp(29px,3.2vw,42px);line-height:1.34;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.modal-en{margin:0 0 12px;font-family:var(--display);font-size:15px;font-style:italic;line-height:1.55;color:var(--muted)}
+.modal-byline{margin:0 0 21px;color:var(--faint);font-size:12px;line-height:1.7;letter-spacing:.01em}
+.modal-hook{margin:0 0 24px;padding:2px 0 2px 17px;border-left:2px solid var(--terra);font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.75;color:var(--ink)}
+.fact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 4px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:0 15px;border-right:1px solid var(--line)}
+.fact:first-child{padding-left:0}
+.fact:last-child{border-right:0;padding-right:0}
+.fact dt{color:var(--faint);font-size:10px;letter-spacing:.08em;margin-bottom:3px}
+.fact dd{margin:0;color:var(--ink-soft);font-size:11.5px;line-height:1.65}
+.modal-tabs{position:sticky;top:0;z-index:5;display:flex;gap:25px;max-width:880px;margin:24px auto 0;padding:0 56px;background:rgba(245,240,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.modal-tab{position:relative;border:0;background:transparent;padding:12px 0 11px;color:var(--muted);font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.02em}
+.modal-tab:hover{color:var(--ink)}
+.modal-tab.is-active{color:var(--ink)}
+.modal-tab.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--terra)}
+.modal-panel-content{max-width:880px;margin:0 auto;padding:27px 56px 58px}
+.memory-box{position:relative;margin:0 0 8px;padding:22px 25px 22px 26px;border:1px solid rgba(202,160,100,.55);background:linear-gradient(105deg,rgba(202,160,100,.11),rgba(255,253,248,.5));border-radius:2px}
+.memory-label{display:block;margin-bottom:6px;color:var(--terra-deep);font-size:9.5px;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.memory-box p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.75;font-weight:600;color:var(--ink)}
+.interp-section{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 15px;padding:27px 0 25px;border-bottom:1px solid var(--line)}
+.interp-section:last-child{border-bottom:0}
+.interp-num{padding-top:4px;font-family:var(--display);font-size:20px;line-height:1.3;color:var(--terra);letter-spacing:.02em}
+.interp-body h3{margin:0 0 11px;font-family:var(--serif);font-size:21px;line-height:1.45;font-weight:700;color:var(--ink)}
+.prose{color:var(--ink-soft);font-size:13.5px;line-height:1.9}
+.prose p{margin:0 0 11px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--ink);font-weight:650}
+.prose em{font-style:normal;border-bottom:1px dotted var(--line-strong);padding-bottom:1px}
+.prose ul,.prose ol{margin:4px 0 9px;padding:0;display:flex;flex-direction:column;gap:8px}
+.prose ul{list-style:none}
+.prose ul li{position:relative;padding-left:16px}
+.prose ul li::before{content:"";position:absolute;left:0;top:.84em;width:5px;height:5px;border-radius:50%;background:var(--terra);opacity:.8}
+.prose ol{list-style:none;counter-reset:item}
+.prose ol li{position:relative;padding-left:28px;counter-increment:item}
+.prose ol li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:.22em;color:var(--terra);font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.02em}
+.prose ul:last-child,.prose ol:last-child{margin-bottom:0}
+.original-top{margin:0 0 22px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.original-label{margin:0 0 8px;color:var(--terra-deep);font-size:9.5px;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.citation{margin:0;font-family:var(--display);font-size:15.5px;line-height:1.75;color:var(--ink);font-style:italic}
+.orig-quote{margin:0 0 22px;padding:20px 24px;border-left:3px solid var(--gold);background:rgba(202,160,100,.08)}
+.quote-en{margin:0 0 9px;font-family:var(--display);font-size:16.5px;line-height:1.7;color:var(--ink);font-style:italic}
+.quote-zh{margin:0;color:var(--muted);font-size:12.5px;line-height:1.8}
+.orig-block{margin:0 0 24px}
+.orig-block h3{margin:0 0 9px;font-family:var(--serif);font-size:19px;line-height:1.45;font-weight:700;color:var(--ink)}
+.orig-block>p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.9}
+.keypoints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.keypoints li{position:relative;padding-left:21px;color:var(--ink-soft);font-size:12.5px;line-height:1.85}
+.keypoints li::before{content:"✓";position:absolute;left:0;top:0;color:var(--sage);font-size:11px;font-weight:700}
+.source-list{display:flex;flex-direction:column;gap:9px}
+.source-card{display:flex;align-items:center;gap:12px;padding:13px 15px;background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:3px;transition:border-color .18s,background .18s,transform .18s}
+.source-card:hover{border-color:var(--terra);background:var(--card);transform:translateX(2px)}
+.source-kind{flex:0 0 auto;min-width:72px;text-align:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--ink-soft);line-height:1.5}
+.kind-pdf{color:var(--terra-deep);border-color:rgba(183,93,61,.32);background:rgba(183,93,61,.06)}
+.kind-archive{color:#80612f;border-color:rgba(156,108,49,.34);background:rgba(202,160,100,.12)}
+.kind-chinese{color:#416b55;border-color:rgba(94,126,108,.35);background:rgba(94,126,108,.08)}
+.kind-official{color:#406074;border-color:rgba(61,100,122,.3);background:rgba(61,100,122,.06)}
+.source-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.source-main strong{font-size:12.5px;color:var(--ink);font-weight:650;line-height:1.5;overflow:hidden;text-overflow:ellipsis}
+.source-main small{color:var(--muted);font-size:11px;line-height:1.65;margin-top:2px}
+.source-go{flex:0 0 auto;color:var(--terra);font-size:11px;font-weight:600;white-space:nowrap}
+.link-check-note{display:flex;align-items:center;gap:7px;margin-top:10px;color:var(--muted);font-size:10.5px;line-height:1.6}
+.link-check-note svg{width:12px;height:12px;stroke:var(--sage);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.original-copyright{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);color:var(--faint);font-size:10.5px;line-height:1.85}
+.related-block{margin-top:29px;padding-top:19px;border-top:1px solid var(--line)}
+.related-block h3{margin:0 0 10px;color:var(--faint);font-size:10px;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.related-list{display:flex;flex-wrap:wrap;gap:8px}
+.related-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:2px;background:rgba(255,253,248,.6);padding:7px 10px;text-align:left;font-size:11.5px;line-height:1.5;color:var(--ink-soft);transition:border-color .18s,color .18s,background .18s}
+.related-chip::after{content:"↗";color:var(--terra);font-size:10px}
+.related-chip:hover{border-color:var(--terra);color:var(--terra-deep);background:var(--card)}
+
+/* ---------- Footer ---------- */
+.site-footer{display:flex;justify-content:space-between;gap:34px;margin-top:auto;padding:28px 44px 32px;border-top:1px solid var(--line);color:var(--faint);font-size:11px;line-height:1.8}
+.site-footer strong{display:block;margin-bottom:3px;color:var(--ink-soft);font-family:var(--serif);font-size:15px;font-weight:700}
+.site-footer p{margin:0;max-width:650px}
+.footer-right{text-align:right;flex:0 0 auto}
+noscript{display:block;margin:30px;padding:20px;border:1px solid var(--terra);background:#fff8f0;color:#7f2d18}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .topbar{padding-left:32px;padding-right:32px}
+  .hero{padding-top:48px;padding-bottom:46px}
+  .channels-grid{gap:14px}
+  .channel-card{padding:21px 20px 18px}
+  .modal-panel{width:min(940px,96vw)}
+}
+@media (max-width:1024px){
+  .sidebar{transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);width:300px;box-shadow:16px 0 50px rgba(0,0,0,.22)}
+  .sidebar.is-open{transform:translateX(0)}
+  .sidebar-close{display:inline-flex}
+  .main{margin-left:0}
+  .menu-btn{display:inline-flex}
+  .topbar{padding-left:26px;padding-right:26px}
+  #libraryView{padding:0 26px}
+  #methodView{padding:0 26px}
+  .site-footer{padding-left:26px;padding-right:26px}
+  .hero{padding-left:2px;padding-right:2px}
+  .mobile-shelves{display:flex;gap:7px;overflow-x:auto;padding:12px 26px 10px;border-bottom:1px solid rgba(207,194,174,.5);background:rgba(245,240,230,.62);scrollbar-width:none}
+  .mobile-shelves::-webkit-scrollbar{display:none}
+  .mobile-shelf{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.55);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+  .mobile-shelf span{font-family:var(--display);font-size:10px;color:var(--faint)}
+  .mobile-shelf.is-active{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+  .mobile-shelf.is-active span{color:var(--gold)}
+  .method-subnav{top:68px}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:36px}
+  .hero-note{max-width:580px;margin:0 auto 10px;width:100%}
+  .cards-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .channels-grid{grid-template-columns:1fr}
+  .glossary-grid{grid-template-columns:1fr 1fr}
+  .calendar-grid{grid-template-columns:1fr 1fr}
+  .ladder{grid-template-columns:1fr 1fr;border-top:0;border-bottom:0}
+  .ladder-step{padding:16px 20px 16px 0;border-top:1px solid var(--line)}
+  .ladder-step:nth-child(n+5){border-bottom:1px solid var(--line)}
+  .ladder-step:not(:last-child)::after{display:none}
+  .route-item{grid-template-columns:68px minmax(0,1fr);gap:8px 16px}
+  .route-reports{grid-column:2;justify-content:flex-start;max-width:none}
+  .audit-columns{grid-template-columns:1fr;gap:22px}
+  .modal-hero{padding:32px 28px 0}
+  .modal-tabs{margin-top:21px;padding:0 28px}
+  .modal-panel-content{padding:24px 28px 48px}
+  .site-footer{flex-direction:column;gap:14px}
+  .footer-right{text-align:left}
+}
+@media (max-width:680px){
+  .topbar{flex-wrap:wrap;gap:10px;padding:11px 17px 12px;min-height:auto}
+  .topbar-left{flex:1;min-width:0}
+  .topbar-right{width:100%;gap:10px}
+  .searchbox{width:100%;flex:1;height:37px}
+  .verified-chip{display:none}
+  .mobile-shelves{padding-left:17px;padding-right:17px}
+  .hero{padding:35px 0 36px;gap:29px}
+  .hero-title{font-size:37px;line-height:1.23;margin-bottom:18px}
+  .hero-title em{white-space:normal}
+  .hero-lead{font-size:14px;line-height:1.9;margin-bottom:23px}
+  .hero-actions{margin-bottom:27px;gap:9px}
+  .btn{min-height:42px;padding:0 17px;font-size:12.5px}
+  .hero-stats{gap:15px 0}
+  .hero-stats>div{flex:1 1 42%;padding-right:14px;margin-right:0;border-right:0}
+  .hero-stats dd{font-size:25px}
+  .hero-note{padding:23px 21px 25px;box-shadow:7px 8px 0 -4px var(--paper-2),7px 8px 0 -3px var(--line)}
+  .hero-note::before{left:21px;right:21px}
+  .note-stamp{right:15px;bottom:15px;font-size:8px;padding:6px 7px 5px}
+  .note-title{font-size:19px}
+  .note-action{font-size:12px}
+  .shelf-banner{margin:20px 0 5px;padding:23px 21px 23px 23px}
+  .shelf-banner::after{font-size:82px;right:10px;bottom:-14px}
+  .shelf-banner h2{font-size:23px}
+  .shelf-banner p{font-size:12.5px}
+  .library-head{margin-top:22px;gap:14px}
+  .library-title{font-size:25px}
+  .filters{width:100%;gap:9px}
+  .select-wrap{flex:1 1 auto;justify-content:space-between}
+  .select-wrap select{flex:1}
+  .report-card{padding:21px 20px 17px}
+  .card-title{font-size:21px}
+  .card-hook{font-size:13px;line-height:1.8;margin-bottom:16px}
+  .card-bottom{align-items:flex-start;gap:11px}
+  .card-actions{margin-left:0;width:100%;padding-top:3px}
+  .read-more{margin-left:auto}
+  #libraryView{padding:0 17px}
+  #methodView{padding:0 17px}
+  .method-hero{margin-top:20px;padding:30px 23px 29px}
+  .method-hero h1{font-size:30px}
+  .method-hero p{font-size:13px;line-height:1.85}
+  .method-stats{gap:16px 26px;margin-top:20px;padding-top:17px}
+  .method-stats strong{font-size:24px}
+  .method-subnav{top:auto;position:static;margin-top:14px;padding-bottom:10px;gap:20px}
+  .method-section{padding-top:34px;scroll-margin-top:24px}
+  .section-heading{margin-bottom:17px;gap:9px}
+  .section-heading h2{font-size:25px}
+  .steps-grid{grid-template-columns:1fr;gap:11px}
+  .step-card{min-height:0;padding:20px 20px 17px}
+  .step-card h3{font-size:20px}
+  .ladder{grid-template-columns:1fr}
+  .ladder-step{padding:15px 0;border-top:1px solid var(--line)}
+  .ladder-step:nth-child(n+5){border-bottom:0}
+  .ladder-step:last-child{border-bottom:1px solid var(--line)}
+  .channel-card{padding:20px 18px 17px}
+  .channel-head h3{font-size:20px}
+  .calendar-grid,.glossary-grid,.pitfalls-grid{grid-template-columns:1fr}
+  .pitfall-card:last-child:nth-child(odd){grid-column:auto}
+  .route-item{grid-template-columns:1fr;gap:7px;padding:15px 0}
+  .route-day{font-size:15px}
+  .route-reports{grid-column:auto}
+  .audit-panel{margin-bottom:42px;padding:28px 21px 25px}
+  .audit-panel::after{display:none}
+  .audit-panel h2{font-size:24px}
+  .audit-stats{gap:18px 26px}
+  .site-footer{padding:24px 18px 28px}
+  .method-subnav{background:transparent;backdrop-filter:none}
+  .modal-panel{width:100vw}
+  .modal-topbar{padding:9px 15px;gap:8px;flex-wrap:wrap;min-height:56px}
+  .modal-breadcrumb{display:none}
+  .modal-actions{width:100%;justify-content:flex-end;gap:7px}
+  .btn-quiet{min-height:34px;padding:0 10px;font-size:11.5px}
+  .btn-sm{min-height:34px;padding:0 11px;font-size:11.5px}
+  .modal-hero{padding:26px 19px 0}
+  .modal-hero h2{font-size:28px;line-height:1.4}
+  .modal-en{font-size:13px}
+  .modal-hook{font-size:16px;padding-left:13px;margin-bottom:20px}
+  .fact-grid{grid-template-columns:1fr 1fr;gap:12px 0;padding:13px 0}
+  .fact{padding:0 11px}
+  .fact:nth-child(2n){border-right:0}
+  .fact:nth-child(2n+1){padding-left:0}
+  .fact dt{font-size:9.5px}
+  .fact dd{font-size:11px}
+  .modal-tabs{padding:0 19px;margin-top:0;gap:22px}
+  .modal-tab{font-size:15.5px;padding:11px 0 10px}
+  .modal-panel-content{padding:21px 19px 45px}
+  .interp-section{grid-template-columns:31px minmax(0,1fr);gap:0 8px;padding:23px 0 21px}
+  .interp-num{font-size:17px;padding-top:5px}
+  .interp-body h3{font-size:20px}
+  .prose{font-size:13px;line-height:1.86}
+  .memory-box{padding:18px 18px 18px 19px}
+  .memory-box p{font-size:17px;line-height:1.7}
+  .source-card{align-items:flex-start;flex-wrap:wrap;gap:8px 10px;padding:12px 12px}
+  .source-kind{min-width:0}
+  .source-main{flex:1 1 180px}
+  .source-go{margin-left:auto}
+  .related-chip{font-size:11px;padding:7px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<noscript>本知识库需要启用 JavaScript 才能使用搜索、筛选与报告解读；请启用后重新打开页面。</noscript>
+<div class="app-shell">
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <aside class="sidebar" id="sidebar" aria-label="知识库导航">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">析</span>
+      <div>
+        <p class="brand-kicker">THE BRIEF LIBRARY</p>
+        <h1 class="brand-title">商业分析<br>知识库</h1>
+      </div>
+      <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="关闭导航">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="brand-desc">原文档案 · 新人解读<br>一份可以慢慢读的商业分析地图</p>
+    <p class="nav-label">书架 · Shelves</p>
+    <nav class="nav-list" id="shelfNav" aria-label="报告分类"></nav>
+    <div class="sidebar-progress" aria-live="polite">
+      <div class="progress-head"><span>你的阅读进度</span><strong id="progressLabel">0 / 23</strong></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <p>点开报告后标记“已读”，进度只保存在本机浏览器。</p>
+    </div>
+    <div class="link-health">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <div><strong>原文链接已实测</strong><span id="linkHealthText">2026-12-27 · Chrome 逐条加载</span></div>
+    </div>
+    <p class="sidebar-foot">原文版权归原机构所有。<br>本知识库不存储付费全文，<br>只保存出处、链接与解读。</p>
+  </aside>
+
+  <main class="main" id="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <div class="crumbs" aria-label="当前位置">
+          <span id="crumbRoot">知识库</span>
+          <span class="crumb-sep">/</span>
+          <span id="crumbNow">全部报告</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <label class="searchbox" id="searchWrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索标题、机构或主题…" autocomplete="off" aria-label="搜索报告">
+          <kbd>/</kbd>
+        </label>
+        <span class="verified-chip" title="所有可点外链已在 2026-12-27 用 Chrome 逐条加载核验">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg>
+          链接已实测
+        </span>
+      </div>
+    </header>
+
+    <div class="mobile-shelves" id="mobileShelves" aria-label="书架切换"></div>
+
+    <section id="libraryView" aria-label="报告书架">
+      <div class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> EDITORIAL KNOWLEDGE BASE · 2026.12</p>
+          <h2 class="hero-title">读懂商业，<br><em>从读懂一份好报告开始。</em></h2>
+          <p class="hero-lead">23 份精选报告，按「入门必读 / 经典必读 / 最新必读 / 中国专题」重新编排。每篇都有原文档案、关键证据，以及写给新人的深度解读——不用先成为专家，也能读出自己的判断。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="startReadingBtn" type="button">
+              从入门必读开始
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="btn btn-ghost" id="openMethodBtn" type="button">
+              先看怎么读
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>精选报告</dt><dd id="statReports">23</dd></div>
+            <div><dt>经典骨架</dt><dd id="statClassic">07</dd></div>
+            <div><dt>最新样本</dt><dd id="statLatest">16</dd></div>
+            <div><dt>实测外链</dt><dd id="statLinks">63</dd></div>
+          </dl>
+        </div>
+        <aside class="hero-note" aria-label="今日阅读处方">
+          <div class="note-top"><span>阅读处方</span><span>NO. 01</span></div>
+          <p class="note-title">如果今天只有 30 分钟</p>
+          <ol class="note-steps">
+            <li><span>1</span><div><strong>先看《五力模型》</strong><small>知道一个行业为什么会赚钱</small></div></li>
+            <li><span>2</span><div><strong>再读《2026 企业 AI 现状》</strong><small>用 80% / 37% / 6% 校准 ROI 叙事</small></div></li>
+            <li><span>3</span><div><strong>最后翻《中国购物者 2026》</strong><small>量在涨、价在跌，AI 改写购物路径</small></div></li>
+          </ol>
+          <button class="note-action" id="readNoteFive" type="button">
+            从五力模型开始
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="note-stamp" aria-hidden="true">VERIFIED<br><span>2026.12.27</span></div>
+        </aside>
+      </div>
+
+      <div class="shelf-banner" id="shelfBanner" hidden></div>
+
+      <div class="library-head" id="libraryHead">
+        <div class="library-title-wrap">
+          <p class="eyebrow-sm" id="resultsKicker">THE LIBRARY</p>
+          <h2 class="library-title"><span id="resultsTitle">全部报告</span><span class="results-count" id="resultsCount" aria-live="polite"></span></h2>
+        </div>
+        <div class="filters" role="group" aria-label="筛选与排序">
+          <label class="select-wrap"><span>主题</span><select id="topicFilter" aria-label="按主题筛选"></select></label>
+          <label class="select-wrap"><span>难度</span><select id="levelFilter" aria-label="按难度筛选"><option value="all">全部难度</option><option value="1">入门</option><option value="2">进阶</option><option value="3">硬核</option></select></label>
+          <label class="select-wrap"><span>排序</span><select id="sortSelect" aria-label="排序方式"><option value="recommended">推荐顺序</option><option value="newest">最新发布</option><option value="easiest">难度由低到高</option></select></label>
+        </div>
+      </div>
+      <div class="active-filters" id="activeFilters" hidden></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-mark" aria-hidden="true">卷</div>
+        <h3>这一格还没有报告</h3>
+        <p>换一个关键词，或放宽主题与难度筛选。也可以回到「全部报告」重新发现。</p>
+        <button class="btn btn-primary btn-sm" id="emptyClearBtn" type="button">清除筛选</button>
+      </div>
+    </section>
+
+    <section id="methodView" aria-label="方法与渠道" hidden></section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>商业分析报告知识库</strong>
+        <p>原文版权归各机构所有；本知识库只保存出处、原文链接/存档、简短引文或忠实摘要与独立解读，不存储或转载付费全文。解读为学习用途，不构成投资建议。</p>
+      </div>
+      <div class="footer-right">
+        <p>原文链接核验：2026-12-27 · Chrome</p>
+        <p>为商业分析新人而做 · 可离线打开</p>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="modal" id="reportModal" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <article class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-topbar">
+      <div class="modal-breadcrumb"><span id="modalShelf">知识库</span><span>/</span><span id="modalKind">报告</span></div>
+      <div class="modal-actions">
+        <button class="btn btn-quiet" id="readToggleBtn" type="button" aria-pressed="false">标记已读</button>
+        <a class="btn btn-primary btn-sm" id="modalPrimaryLink" href="#" target="_blank" rel="noopener noreferrer">
+          打开原文
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5L5 19"/></svg>
+        </a>
+        <button class="icon-btn modal-close" id="modalCloseBtn" type="button" aria-label="关闭解读">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-scroll" id="modalScroll">
+      <header class="modal-hero">
+        <div class="modal-badges" id="modalBadges"></div>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-en" id="modalTitleEn"></p>
+        <p class="modal-byline" id="modalByline"></p>
+        <p class="modal-hook" id="modalHook"></p>
+        <dl class="fact-grid" id="modalFacts"></dl>
+      </header>
+      <div class="modal-tabs" role="tablist" aria-label="报告内容">
+        <button class="modal-tab is-active" id="tabInterpretation" type="button" role="tab" aria-selected="true" aria-controls="panelInterpretation" data-tab="interpretation">深度解读</button>
+        <button class="modal-tab" id="tabOriginal" type="button" role="tab" aria-selected="false" aria-controls="panelOriginal" data-tab="original">原文档案</button>
+      </div>
+      <div class="modal-panel-content">
+        <div id="panelInterpretation" role="tabpanel" aria-labelledby="tabInterpretation"></div>
+        <div id="panelOriginal" role="tabpanel" aria-labelledby="tabOriginal" hidden></div>
+        <div class="related-block" id="modalRelated"></div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script id="kb-data" type="application/json">{"meta":{"title":"商业分析报告知识库","tagline":"读懂商业，从读懂一份好报告开始。","asOf":"2026-12-27","edition":"2026.12","linkCheck":"Chrome 逐条实测","description":"23 份商业分析报告精选与新人深度解读，含原文档案、链接实测与阅读方法。"},"shelves":[{"id":"all","name":"全部报告","kicker":"THE LIBRARY","title":"23 份报告，一张从入门到实践的地图","desc":"从 7 篇经典骨架到 16 份 2025–2026 旗舰报告，按“入门必读 / 经典必读 / 最新必读 / 中国专题”重新编排。每篇都有原文档案与给新人的深度解读。"},{"id":"starter","name":"入门必读","kicker":"START HERE","title":"先读这 8 篇，建立看商业报告的基本盘","desc":"4 篇经典搭骨架，4 篇最新报告练手感：看行业利润、看战略取舍、看客户价值，再用 AI、消费与 CEO 调研练习读数据与读利益。","hint":"建议顺序：先经典，后最新"},{"id":"classic","name":"经典必读","kicker":"THE CANON","title":"7 篇经得起时间检验的“分析操作系统”","desc":"它们不提供最新数字，而是提供看行业、战略、客户价值、技术与长期格局的提问方式。经典值得反复读，但也要知道它们的边界。","hint":"读框架，不背结论"},{"id":"latest","name":"最新必读","kicker":"CURRENT SIGNALS","title":"16 份 2025–2026 旗舰报告，按发布季精选","desc":"覆盖 AI 的采用与回报、企业支出、资本与支付、消费与时尚、宏观与能源。每篇都标注数据口径，并把“报告里的数字”翻译成“你能用的判断”。","hint":"全部链接经 Chrome 实测"},{"id":"china","name":"中国专题","kicker":"CHINA FOCUS","title":"读懂中国：从快消量价到数字经济与 AI 原生","desc":"把中国消费、数字经济与智能原生转型放进同一张图，练会用中国数据回答中国问题——同时看清每个数字的口径与边界。","hint":"3 篇中国官方 / 联合调研"},{"id":"method","name":"方法与渠道","kicker":"HOW TO READ","title":"方法、渠道与链接核验","desc":"6 步读法、来源阶梯、渠道地图、发布季日历、避坑清单与新人术语；末尾附本次链接核验记录。"}],"reports":[{"id":"five-forces","rank":2,"dateSort":"2008-01-01","title":"The Five Competitive Forces That Shape Strategy","zhTitle":"五力模型：先看清行业怎么赚钱，再谈怎么赢","author":"Michael E. Porter","org":"Harvard Business Review","dateLabel":"2008 年 1 月（修订自 1979 年）","kind":"经典论文","shelves":["classic","starter"],"topics":["战略","行业分析"],"keywords":["五力","波特","行业结构","利润池","进入壁垒","议价权","Porter"],"difficulty":1,"access":"HBR 原文付费 · 可读存档","links":[{"label":"可读存档 · HBR 2008","url":"https://web.archive.org/web/20251222072323/https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy","kind":"archive","note":"HBR 官网当前处于维护页；这是 2025-12-22 的可读快照。","key":"five_forces_archive"}],"hook":"为什么有些行业长期赚钱，有些行业再努力也只能赚辛苦钱？波特说：先看行业结构，再看公司。","memory":"五力不是五个竞争对手，而是决定一个行业利润池大小与分配的五个结构变量。","facts":[["发布","2008 年 1 月（HBR）"],["方法","概念论文 · 产业组织视角"],["原文","付费；本页提供可读存档"],["适合","入门 · 行业/战略"]],"original":{"citation":"Porter, M. E. (2008). The Five Competitive Forces That Shape Strategy. Harvard Business Review, January 2008. 修订自 1979 年《How Competitive Forces Shape Strategy》。","summary":"波特用五种力量解释行业长期盈利能力：现有竞争者、潜在进入者、替代品、供应商与买方。文章不是让企业“打败所有竞争者”，而是先判断行业利润池的结构，再选择更有利的位置，或通过战略改变结构。","quoteEn":"Awareness of the five forces can help a company understand the structure of its industry and stake out a position that is more profitable and less vulnerable to attack.","quoteZh":"理解五力，能帮助企业看清行业结构，并占据更有利可图、也更难被攻击的位置。","keyPoints":["五种力量共同决定行业平均盈利水平；不能只盯现有竞争对手。","每种力量背后都有具体驱动因素：集中度、资本门槛、转换成本、规模经济、替代品性价比、退出壁垒等。","企业可以接受结构，也可以通过战略影响结构；重点是找到利润池和议价权。","2008 年版本回应了常见误读，并强调框架应随产业结构变化而更新。"]},"sections":{"question":"<p>为什么有的行业“傻子都能赚钱”，有的行业“再努力也赚不到钱”？波特想纠正一个流行误解：竞争不只是和同行抢份额，而是五种结构性力量一起决定行业利润。<\/p>","method":"<p>这是一篇<strong>概念论文<\/strong>，不是问卷调查。它从产业组织经济学的“结构影响行为、行为影响绩效”出发，把决定行业盈利能力的力量拆成五类，并为每一类列出驱动因素。你不必同意它的全部结论，但要学它如何把“竞争激烈”拆成可验证的结构变量。<\/p>","findings":"<ul><li><strong>现有竞争者：<\/strong>行业增速慢、固定成本高、产品同质化、退出壁垒高时，价格战和营销战更常见。<\/li><li><strong>新进入者：<\/strong>资本、渠道、品牌、牌照、规模与转换成本决定进入威胁；进入门槛低，超额利润就难守住。<\/li><li><strong>替代品：<\/strong>不是同行的“另一款产品”，而是解决同一需求的别的方式，例如用视频会议替代部分差旅。<\/li><li><strong>供方与买方：<\/strong>谁更集中、谁换供应商更容易、谁掌握关键投入或渠道，谁就拿走更多利润。<\/li><li>把这五个方向填成“利润池地图”，比给行业贴一个“竞争激烈”的标签有用得多。<\/li><\/ul>","advanced":"<p>把它和另外两个工具有意识地区分：<strong>PESTEL<\/strong> 看宏观环境（政策、经济、社会、技术等）；<strong>SWOT<\/strong> 是公司内外部条件清单；<strong>五力<\/strong>专门解释行业层面的利润分配。分析平台或生态型行业时，还要补上“互补者/网络效应”等视角——经典五力并未为平台竞争量身定制。更专业的用法是接上<strong>价值链<\/strong>：五力看行业利润池，价值链看你的活动组合如何切走其中一块。<\/p>","howto":"<ol><li>选一个你真正熟悉的行业，不要一次选十个。<\/li><li>对五力各写 1–2 个<strong>具体事实<\/strong>，而不是形容词：例如“行业前两名占 60% 份额”比“竞争很激烈”更有用。<\/li><li>问自己：如果你明天带一笔钱进入这个行业，最想利用或改变哪一力？<\/li><li>再问：哪一力正在变化？新技术、渠道、政策或消费者习惯会让利润池搬到哪里？<\/li><\/ol>","limits":"<ul><li>框架偏静态，适合分析已成形行业；对技术突变、平台双边市场、跨界生态的解释要补其他工具。<\/li><li>五力强不等于每个公司都不赚钱，五力弱也不保证新进入者成功；它解释行业平均盈利条件，不替代公司能力分析。<\/li><li>不要把五力写成“五个敌人”。供应商和买方也可能是伙伴，议价权取决于相对结构与转换成本。<\/li><li>文章写于 2008 年，但方法仍适用；具体行业判断必须用当期数据更新。<\/li><\/ul>"},"related":["what-is-strategy","growth-share","bain-pe-2026"]},{"id":"what-is-strategy","rank":1,"dateSort":"1996-11-01","title":"What Is Strategy?","zhTitle":"什么是战略：不是把同一件事做得更好","author":"Michael E. Porter","org":"Harvard Business Review","dateLabel":"1996 年 11–12 月（HBR）","kind":"经典论文","shelves":["classic","starter"],"topics":["战略"],"keywords":["战略","运营效率","定位","取舍","活动匹配","Porter","标杆管理"],"difficulty":1,"access":"HBR 原文付费 · 可读存档","links":[{"label":"可读存档 · HBR 1996","url":"https://web.archive.org/web/20251212122448/https://hbr.org/1996/11/what-is-strategy","kind":"archive","note":"HBR 官网当前处于维护页；这是 2025-12-12 的可读快照。","key":"what_is_strategy_archive"}],"hook":"“我们比对手更努力、更便宜、更快”——这也许只是运营效率，不一定是战略。","memory":"战略不是把同一件事做到极致，而是选择一套不同的活动，并明确不做什么。","facts":[["发布","1996 年 11–12 月（HBR）"],["方法","概念论文 + 企业实践归纳"],["原文","付费；本页提供可读存档"],["适合","入门 · 战略思维"]],"original":{"citation":"Porter, M. E. (1996). What Is Strategy? Harvard Business Review, November–December 1996.","summary":"波特区分了“运营效率”和“战略”：运营效率是把相同活动做得更好，战略则是选择不同的活动或不同的活动方式，形成独特定位。战略需要取舍，也需要各项活动相互匹配，否则优势容易被模仿。","quoteEn":"Operational effectiveness is not strategy.","quoteZh":"运营效率不是战略。","keyPoints":["运营效率是必要条件，但标杆管理与工具扩散会让竞争趋同。","战略定位来自三种来源：提供不同品类/服务组合、服务不同需求、用不同方式触达客户。","取舍意味着不服务某些客户、不做某些活动；没有取舍，定位就会模糊。","竞争优势来自活动系统之间的匹配与相互强化，而不只来自某一项能力。"]},"sections":{"question":"<p>为什么很多企业做精益、做数字化、学最佳实践，利润却还是越来越薄？波特要问的是：你是在同一张赛道上跑得更快，还是选择了一条不同的赛道并据此重排资源？<\/p>","method":"<p>这是一篇<strong>概念论文<\/strong>，通过企业实践与对比归纳出逻辑，不是统计检验。它先拆穿“运营效率=战略”的混淆，再提出战略定位、取舍与活动匹配三层含义。注意：这不是让你拒绝效率，而是提醒效率红利会被竞争抹平。<\/p>","findings":"<ul><li><strong>运营效率<\/strong>：用同样方法把质量、速度、成本做到更好。必要，但容易变成“大家都优秀，所以谁都不赚钱”。<\/li><li><strong>战略定位<\/strong>：选择不同的客户、需求或服务方式。比如不是“更便宜的咖啡”，而是“为赶时间的通勤者提供手机下单、到店即取的咖啡”。<\/li><li><strong>取舍<\/strong>：明确不做什么。既想高端体验又想最低价格，往往会让组织与客户都困惑。<\/li><li><strong>匹配<\/strong>：活动形成系统，例如宜家的自助式体验、平板包装、DIY 设计、门店动线与成本结构互相强化。单模仿某一件容易，复制整套系统很难。<\/li><\/ul>","advanced":"<p>把《什么是战略？》与《五力模型》并排读：<strong>五力<\/strong>解释行业利润池，<strong>战略<\/strong>解释你在池中站哪、为什么能守住。进一步追问：在数字平台和快速迭代行业，定位是否过时？更专业的回答是：<em>定位仍需要取舍，但需要配合动态能力与实验<\/em>。平台也要选择服务谁、不服务谁。另一个常见进阶是<strong>商业模式/活动系统<\/strong>视角：战略不是一段使命宣言，而是收入模式、成本结构、渠道与能力的一致性。<\/p>","howto":"<ol><li>拿一家你熟悉的公司，画两栏：左边写“它做得更好的地方”，右边写“它故意不做什么”。<\/li><li>看它的活动是否互相强化，还是彼此打架。<\/li><li>用一句话写定位：“我们为 ___（谁），在 ___（场景）解决 ___（需求），因为我们选择 ___（不同活动组合），并放弃 ___。”<\/li><li>如果这句话无法指出一个“放弃”，大概率还只是运营改善。<\/li><\/ol>","limits":"<ul><li>文章是规范性/概念性作品，不提供寻找定位的量化公式；也不能保证好战略一定成功。<\/li><li>在高速变化、强网络效应行业，静态定位容易被技术变化打断，需要动态调整；不要把“战略”理解成一成不变。<\/li><li>常见误读：把“差异化”当成口号或广告风格；真正的差异化要体现在活动与成本结构上。<\/li><li>HBR 原文付费；存档供阅读，引用请使用规范出处。<\/li><\/ul>"},"related":["five-forces","growth-share","elements-of-value"]},{"id":"growth-share","rank":3,"dateSort":"2014-06-04","title":"BCG Classics Revisited: The Growth Share Matrix","zhTitle":"增长—份额矩阵：把业务放进一张资源地图","author":"Martin Reeves, Sandy Moose, Thijs Venema","org":"Boston Consulting Group (BCG)","dateLabel":"2014-06-04（原矩阵 1970 年）","kind":"经典报告","shelves":["classic","starter"],"topics":["战略","业务组合"],"keywords":["BCG","增长份额矩阵","明星","现金牛","问题业务","瘦狗","资源配置"],"difficulty":1,"access":"BCG 官网免费阅读","links":[{"label":"BCG 官方原文","url":"https://www.bcg.com/publications/2014/growth-share-matrix-bcg-classics-revisited","kind":"official","note":"BCG 2014 年对增长—份额矩阵的 revisits 文章，含免费原文页。","key":"bcg_matrix"}],"hook":"如果一家公司有五条业务线，却用同一种方式爱它们，矩阵会提醒你：谁在供血，谁在吃钱，谁值得下注。","memory":"矩阵的价值不是给业务贴四张标签，而是逼你回答：现金从哪里来、该投到哪里、哪里该退出。","facts":[["发布","2014-06-04（BCG）"],["方法","框架回顾 + 管理实践"],["原文","BCG 官网免费阅读"],["适合","入门 · 公司战略"]],"original":{"citation":"Reeves, M., Moose, S., & Venema, T. (2014). BCG Classics Revisited: The Growth Share Matrix. Boston Consulting Group, June 4, 2014.","summary":"文章回顾 BCG 于 1970 年提出的增长—份额矩阵：用“市场增长率”和“相对市场份额”两个维度，把业务放进四类（明星、现金牛、问题业务、瘦狗），帮助多元化公司判断资源配置。2014 年的回顾讨论了这一框架在资本市场、多元化与技术变化之后的适用边界，把它从“贴标签”转为“管理实验与组合思考”的工具。","keyPoints":["两个维度：市场增长率（行业吸引力代理变量）× 相对市场份额（相对竞争地位代理变量）。","四类业务对应不同现金流特征与资源动作：投资、收获、选择性投入或退出。","相对份额通常按“自己份额 ÷ 最大对手份额”算，比只看绝对份额更能反映竞争位置。","BCG 自己在回顾中强调：矩阵是简化的思考工具，不能代替对业务单位经济、协同与不确定性的分析。"]},"sections":{"question":"<p>当你手里有多个业务时，预算、人才和管理注意力应怎么分？增长—份额矩阵用两个粗粒度变量，把“组合管理”这个抽象问题变成一张看得见的图。<\/p>","method":"<p>这是框架性文章，不是数据报告。它的底层逻辑是：<strong>经验曲线<\/strong>（份额更高可能成本更低、盈利更强）与<strong>现金流生命周期<\/strong>（成熟业务产生现金，高增长业务消耗现金）。2014 年 BCG 回看这一框架时，也讨论了它在今天为何容易误用。<\/p>","findings":"<ul><li><strong>明星（高增长、高相对份额）：<\/strong>通常是未来现金来源，但当下仍需要投入以维持份额。<\/li><li><strong>现金牛（低增长、高相对份额）：<\/strong>成熟、竞争地位稳，适合为其他业务提供现金，但也要防止被“榨干”而失去活力。<\/li><li><strong>问题业务（高增长、低相对份额）：<\/strong>每个都有故事，但资源有限；要选出真正有差异化路径的少数下注，否则应退出。<\/li><li><strong>瘦狗（低增长、低相对份额）：<\/strong>若没有重构、协同或特殊战略价值，应考虑收缩、出售或关闭。<\/li><\/ul><p>但“问题业务”不等于坏业务，“瘦狗”也不一定是垃圾：早期投入、战略期权、生态协同都可能让简单分类失效。<\/p>","advanced":"<p>更专业的读法是把矩阵放到战略工具箱里比较：<strong>BCG 矩阵<\/strong>用两个变量快速看组合；<strong>GE/麦肯锡矩阵<\/strong>用更多因素衡量行业吸引力与企业竞争力；<strong>安索夫矩阵<\/strong>看增长方向（市场/产品）；<strong>核心竞争力理论<\/strong>提醒你不要只看财务份额，而要看难以模仿的能力。BCG 2014 年回顾的真正贡献，是承认“框架是用于提问的，不是用于盖章的”。<\/p>","howto":"<ol><li>选一家有多条业务线的公司，列出每条业务的收入、增速与相对份额。<\/li><li>粗略画四象限，先不要纠结边界；写下每项业务“应该获得什么资源”。<\/li><li>问三个问题：现金牛有没有被过度抽取？问题业务是否太多？哪些业务之间存在真正的协同？<\/li><li>最后做一次“如果只能保留三个业务”的演练，检验你的资源配置逻辑。<\/li><\/ol>","limits":"<ul><li>两轴过于简化：增速不等于行业吸引力，相对份额也不等于盈利能力。<\/li><li>不适用于强协同、平台生态或需要长期战略投入的业务；不能机械用 10% 增速或 1.0 份额划线。<\/li><li>矩阵依赖定义清晰的市场边界；市场划错，四象限就全错。<\/li><li>2014 年版本已不是“原始版”，应读它的修订与反思；引用时不要把 1970 年的语境原封不动搬到 2026 年。<\/li><\/ul>"},"related":["what-is-strategy","five-forces","bcg-payments-2026"]},{"id":"elements-of-value","rank":4,"dateSort":"2016-09-01","title":"The Elements of Value","zhTitle":"价值要素：客户到底为什么愿意付钱","author":"Eric Almquist, John Senior, Nicolas Bloch","org":"Bain & Company / Harvard Business Review","dateLabel":"2016 年 9 月（HBR）","kind":"经典论文","shelves":["classic","starter"],"topics":["客户与增长","战略"],"keywords":["价值要素","Elements of Value","消费者","需求分层","支付意愿","Bain","马斯洛"],"difficulty":1,"access":"HBR 原文付费 · 可读存档 · 有中文转载","links":[{"label":"可读存档 · HBR 2016","url":"https://web.archive.org/web/20260105125952/https://hbr.org/2016/09/the-elements-of-value","kind":"archive","note":"HBR 官网当前处于维护页；这是 2026-01-05 的可读快照。","key":"elements_value_archive"},{"label":"贝恩中国转载（中文）","url":"https://www.bain.cn/news_info.php?id=1239","kind":"chinese","note":"贝恩中国转载的 HBR 中文版，完整介绍 30 种价值要素、四层分类与调研背景。","key":"elements_value_cn"}],"hook":"消费者说“我想要更多功能”，但真正让他们掏钱、复购、推荐的，可能只有其中两三个价值要素。","memory":"客户价值不是功能清单，而是若干基本“价值要素”的组合；先找对客户最在意的那几个，再谈全面。","facts":[["发布","2016 年 9 月（HBR）"],["样本","美国 1 万+消费者、约 50 家公司"],["原文","付费；存档可读，贝恩中国有中文版"],["适合","入门 · 客户与增长"]],"original":{"citation":"Almquist, E., Senior, J., & Bloch, N. (2016). The Elements of Value. Harvard Business Review, September 2016. Bain & Company 研究。","summary":"Bain 将消费者价值拆成 30 个“价值要素”，归入四层：功能、情感、改变生活、社会影响。研究通过对美国上万名消费者、近 50 家公司的评分，观察哪些价值要素与客户忠诚、推荐和收入增长相关。结论是：企业不必在所有要素上做到最好，而要找到对目标客群最关键的价值组合。","keyPoints":["30 个要素、四层金字塔：功能性是基础，情感、改变生活和社会影响可带来更深连接与溢价。","并非“层数越高越好”：对许多品类，质量、省时、省钱、降低风险等功能要素仍是购买前提。","不同客群对不同价值要素的排序不同，价值主张必须对应细分人群。","研究方法聚焦消费者感知与自报结果，不是严格的因果实验；Bain 后来也将其扩展到 B2B 场景。"]},"sections":{"question":"<p>为什么堆了很多功能的产品仍卖不动？为什么两个功能差不多的品牌，一个能收更高价、一个只能打折？Bain 想给“消费者价值”一套可比较、可诊断的语言。<\/p>","method":"<p>延续 Maslow 需求层次的思路，Bain 先把价值拆成 30 个基础要素，再让<strong>1 万多名美国消费者<\/strong>评价近 50 家他们过去半年买过的公司。研究者比较不同价值要素评分与<strong>客户忠诚、推荐意愿和收入增长<\/strong>之间的关系。中文转载版还提到研究合作方 Research Now。注意：这是感知与相关性研究，不是“加了某个要素就一定增长”的因果定律。<\/p>","findings":"<ul><li><strong>功能层：<\/strong>省时、省钱、质量、降低风险、组织信息、减少精力消耗等；它们是“入场券”，缺了会立刻被淘汰。<\/li><li><strong>情感层：<\/strong>减少焦虑、带来愉悦、归属感、被看见等；很多品牌溢价来自这里。<\/li><li><strong>改变生活层：<\/strong>自我实现、成长、回报社会等；适合健康、教育、运动、公益类产品。<\/li><li><strong>社会影响层：<\/strong>为更大的事情做贡献；在价值观消费中重要，但并非所有品类都适用。<\/li><li>例：一杯咖啡可以卖“提神”（功能）、“下午的小确幸”（情感）、“第三空间与身份”（社会/改变生活）。不同品牌选的是不同组合，而不是全都想要。<\/li><\/ul>","advanced":"<p>把它放进需求端的工具箱：<strong>JTBD（Jobs to Be Done）<\/strong>关心“用户雇你的产品完成什么任务”；<strong>Kano 模型<\/strong>区分基本需求、期望需求和兴奋需求；<strong>价值主张画布<\/strong>把客户任务、痛点、收益与你的产品服务对应起来。<strong>Elements of Value<\/strong>的独特之处，是把价值拆成相对可量表化的 30 个要素。与五力对读：五力解释行业利润池，价值要素解释你如何从客户那里创造并捕获价值。Bain 后续的 <em>B2B Elements of Value<\/em> 有 40 个要素，说明这套逻辑可以迁移，但不能把 B2C 结论直接套到 B2B。<\/p>","howto":"<ol><li>挑一个你常用的品牌或 App，从 30 个要素里圈出 3 个它真正交付的；再选 1 个它宣称但没做到的。<\/li><li>去读 20 条用户评论，看用户语言对应哪一层价值。<\/li><li>问：“如果拿掉这个要素，谁还会留下来？”找出真正影响付费/复购的要素。<\/li><li>最后检查你的细分客群：同一产品在不同人群中的价值排序可能完全不同。<\/li><\/ol>","limits":"<ul><li>样本以 2016 年美国消费者为主，中国与 B2B 场景需要重新验证；不要直接照搬排序。<\/li><li>自报评分与真实付费行为存在差距，相关不等于因果；品牌表现还受渠道、价格、竞争影响。<\/li><li>研究来自 Bain，兼具咨询思想领导力与营销属性；把它当研究框架，不当绝对定律。<\/li><li>不要把最高层当作“最高级”；在多数品类，功能价值才是基本盘。<\/li><\/ul>"},"related":["what-is-strategy","a16z-top100-7","bain-luxury-spring-2026"]},{"id":"mgi-iot","rank":9,"dateSort":"2015-06-01","title":"The Internet of Things: Mapping the Value Beyond the Hype","zhTitle":"物联网的真实价值：别被热度骗了","author":"James Manyika, Michael Chui 等","org":"McKinsey Global Institute","dateLabel":"2015 年 6 月 · 144 页","kind":"经典报告","shelves":["classic"],"topics":["技术/AI","行业分析"],"keywords":["物联网","IoT","麦肯锡","MGI","技术价值","互操作性","预测性维护"],"difficulty":2,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · MGI 2015","url":"https://www.mckinsey.com/~/media/mckinsey/industries/technology%20media%20and%20telecommunications/high%20tech/our%20insights/the%20internet%20of%20things%20the%20value%20of%20digitizing%20the%20physical%20world/unlocking_the_potential_of_the_internet_of_things_full_report.pdf","kind":"pdf","note":"McKinsey 官网 PDF 直链，144 页完整报告。","key":"mgi_iot_pdf"}],"hook":"新技术最容易被高估的是热度，最容易被低估的是它接入真实流程后省下的成本、减少的浪费和创造的新体验。","memory":"潜在经济影响 ≠ 市场规模；要算清 IoT 的价值，必须看场景、采用条件与互操作性。","facts":[["发布","2015 年 6 月（MGI）"],["篇幅","144 页完整报告"],["方法","九大物理场景价值估算"],["原文","官方 PDF 免费"]],"original":{"citation":"Manyika, J., Chui, M., Bisson, P., Woetzel, J., Dobbs, R., Bughin, J., & Aharon, D. (2015). The Internet of Things: Mapping the Value Beyond the Hype. McKinsey Global Institute, June 2015.","summary":"MGI 把物联网放进九类物理环境（如工厂、城市、零售、健康、物流、汽车、家庭、办公室等），估算其到 2025 年可能带来的潜在经济影响为每年 3.9 万亿–11.1 万亿美元，并强调互操作性是释放价值的关键条件之一。报告同时指出，最大价值更多来自企业/行业场景的效率改善，而不是把传感器简单连上网。","quoteEn":"The hype may actually understate the full potential of the Internet of Things.","quoteZh":"热度可能反而低估了物联网的全部潜力。","keyPoints":["估算的是潜在经济影响/价值池，不是厂商收入，也不是已经实现的利润。","九大场景的价值分布高度不均；价值最大的是工厂、城市、健康、物流等效率/成本敏感领域。","要实现价值，需要设备互联互通、数据共享、流程再设计和新的能力，而不只是安装传感器。","报告提示要区分不同类型的 IoT 应用与采用节奏，避免把“万物互联”当成一个同质市场。"]},"sections":{"question":"<p>2015 年前后，IoT 是商业媒体最热的技术词之一。MGI 想问：剥离炒作后，物联网到底在哪些场景创造真实价值？价值有多大、被谁拿到、需要什么条件？<\/p>","method":"<p>这是一份<strong>基于公开案例、专家访谈与自下而上/自上而下建模<\/strong>的研究报告，不是传感器销量统计。研究先划出九类物理应用环境，估计每类场景中 IoT 能带来的成本节约、效率提升与新增价值，再汇总为潜在经济影响区间。读这类报告时，要把“潜在经济影响”与“市场规模”严格区分：前者包括消费者剩余、企业成本节省等，后者只是供应商收入。<\/p>","findings":"<ul><li>到 2025 年的潜在经济影响估计约为 <strong>3.9 万亿–11.1 万亿美元/年<\/strong>——区间很宽，本身说明不确定性很大。<\/li><li>价值集中在能够<strong>提高设备利用率、减少停机、优化库存与物流、改善健康/安全<\/strong>的场景，而不是“给每件东西装芯片”。<\/li><li><strong>互操作性<\/strong>是释放价值的关键条件之一；设备、数据与系统彼此割裂，价值会大打折扣。<\/li><li>报告在十年后的今天仍值得读，不是因为它预测准了某个数字，而是因为它示范了“技术 → 用例 → 经济价值 → 采用条件”的分析路径。<\/li><\/ul>","advanced":"<p>把这份报告当成“技术价值量化”的模板，并追问四个问题：<strong>①价值归谁？<\/strong>是消费者剩余、企业利润，还是供应商收入？<strong>②基准是什么？<\/strong>没有 IoT 时，企业会怎样维护设备、管理库存？<strong>③互补资产是什么？<\/strong>传感器只是开始，还需要数据平台、分析能力、流程与组织变革。<strong>④时间与采用门槛是什么？<\/strong>能否标准化、谁付前期投入？<\/p><p>和 2026 年 Deloitte《Tech Trends》的“AI goes physical”对读，你会发现十年后的故事换了技术名，但条件没变：价值仍来自物理场景、流程重构与生态协作。<\/p>","howto":"<ol><li>从九大场景里挑 2 个与你所在行业最相关的，只读对应章节。<\/li><li>找一张关键图表，问：“这个价值是成本节省、收入增长，还是消费者剩余？”<\/li><li>写下实现价值所需的最少 3 个互补条件。<\/li><li>最后做一个小练习：如果联网成本下降一半，你所在行业的哪个环节会先被改造？<\/li><\/ol>","limits":"<ul><li>2015 年的预测期是到 2025 年，今天应把它当作历史性的“方法样本”，而不是当前市场规模数据。<\/li><li>数万亿美元是“潜在经济影响”，不是任何公司可触达的 TAM；真正实现需要多年，且分布极不均衡。<\/li><li>咨询机构报告有自身方法论与客户视角；具体数字依赖采用率、成本下降等假设，需看敏感性。<\/li><li>不要用“技术很热”替代“谁付钱、付多少、为什么现在买”的商业分析。<\/li><\/ul>"},"related":["mgi-ai-frontier","tech-trends-2026","state-of-ai-2026"]},{"id":"mgi-ai-frontier","rank":10,"dateSort":"2018-04-01","title":"Notes from the AI Frontier: Insights from Hundreds of Use Cases","zhTitle":"AI 价值从哪里来：先看用例，再看模型","author":"McKinsey Global Institute","org":"McKinsey Global Institute","dateLabel":"2018 年 · 讨论稿","kind":"经典报告","shelves":["classic"],"topics":["技术/AI","行业分析"],"keywords":["AI","人工智能","麦肯锡","MGI","用例","use case","深度学习","技术价值"],"difficulty":2,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · MGI 2018","url":"https://www.mckinsey.com/~/media/mckinsey/featured%20insights/artificial%20intelligence/notes%20from%20the%20ai%20frontier%20applications%20and%20value%20of%20deep%20learning/notes-from-the-ai-frontier-insights-from-hundreds-of-use-cases-discussion-paper.pdf","kind":"pdf","note":"McKinsey 官网 PDF 直链，讨论稿原文。","key":"mgi_ai_frontier_pdf"}],"hook":"在 2018 年，MGI 没有从“哪个算法最先进”出发，而是从“几百个用例里，AI 在哪些地方真的有用”出发。","memory":"AI 的价值来自用例、数据与流程的结合；模型只是能力供给，不是商业结果。","facts":[["发布","2018 年（MGI 讨论稿）"],["方法","数百个 AI 用例归纳"],["主题","AI 在行业与职能中的应用价值"],["原文","官方 PDF 免费"]],"original":{"citation":"McKinsey Global Institute (2018). Notes from the AI Frontier: Insights from Hundreds of Use Cases. Discussion paper.","summary":"这份讨论稿汇总了数百个 AI 用例，把 AI 技术映射到不同行业与业务职能，讨论其潜在价值、应用类型与落地条件。它不把 AI 当作单一产业，而是拆成具体任务（如预测、分类、检测、优化、自然语言处理）与具体业务场景。","keyPoints":["研究方法是从用例出发：先看业务问题，再匹配 AI 能力。","价值高度集中在部分行业与职能；数据可得性、误判代价与流程嵌入程度决定落地难度。","AI 通常不是独立产品，而是嵌入现有流程、软件与决策环节的“使能技术”。","报告属于讨论稿，重点是框架与用例图谱，而不是精确的市场预测。"]},"sections":{"question":"<p>2018 年，企业都在问“我们要不要上 AI？”但 MGI 换了个问法：“在哪些具体业务任务上，AI 比现有方法更好或更便宜？”这个问题至今没有过时。<\/p>","method":"<p>这是一份<strong>用例驱动的讨论稿<\/strong>。研究团队收集数百个 AI 应用案例，按行业、职能、技术类型与价值驱动因素分类，再评估潜在价值和采用障碍。它不是严谨的随机对照试验，也不是市场调研公司式的规模问卷；更像一张“AI 应用地图”。<\/p>","findings":"<ul><li>AI 的价值不是均匀分布的：某些行业/职能（如营销、供应链预测、风控、制造质检、客服）更容易找到高价值用例。<\/li><li>很多高价值用例并不是“替代人”，而是<strong>增强判断<\/strong>：预测需求、识别异常、推荐方案、自动处理结构化任务。<\/li><li>真正的瓶颈常在数据、集成、流程与人才，而不是算法本身；一个准确率 90% 的模型，如果误判代价高、没人知道怎么用，也难产生价值。<\/li><li>八年后回看，生成式 AI 让“语言/内容/代码”用例爆发，但“流程重设计 + 数据 + 治理”的落地逻辑没变。<\/li><\/ul>","advanced":"<p>可以把这份报告与 2026 年 McKinsey《State of AI》和 Stanford HAI《AI Index》连成一条线：2018 年问“价值可能在哪里”，2026 年问“为什么采用率上去了、利润却没同步上去”。答案往往落在<strong>互补资产与组织流程<\/strong>——这正是技术采用研究里的经典主题：技术只有和技能、流程、数据、组织设计一起变化，才会形成生产率提升。也可以把它与“技术采用生命周期”对读：早期愿景与真正的主流采用之间，往往隔着多年基础设施与能力建设。<\/p>","howto":"<ol><li>不要通读全部用例；先选你所在的一个行业 + 一个职能。<\/li><li>从对应页面挑 2 个用例，写清：任务是什么、AI 输出什么、谁使用、错误成本多大。<\/li><li>再问数据是否已经存在、是否及时、质量如何；没有数据，用例就只是想象。<\/li><li>最后与 2026 年报告对照：当年看好的用例，今天是被验证了，还是换了形式继续试点？<\/li><\/ol>","limits":"<ul><li>2018 年的技术语境以传统机器学习和深度学习为主，尚未纳入 2022 年后大语言模型/生成式 AI 的新变化；别把旧用例清单当作 2026 年的全景。<\/li><li>报告提供的是潜在价值与定性判断，不是准确的市场规模预测；许多用例的价值依赖于采用条件。<\/li><li>咨询机构研究可能受客户组合与可视案例影响，存在选择性偏差。<\/li><li>AI 价值评估要算总成本：数据治理、集成、人工审核、合规与失败风险都要计。<\/li><\/ul>"},"related":["state-of-ai-2026","ai-index-2026","caict-ai-native-2026"]},{"id":"pwc-world-2050","rank":11,"dateSort":"2017-02-01","title":"The World in 2050: The Long View","zhTitle":"2050 年的世界经济：学的是假设，不是排名","author":"PwC","org":"PwC","dateLabel":"2017 年 2 月 · 72 页","kind":"经典报告","shelves":["classic"],"topics":["宏观","战略"],"keywords":["PwC","2050","长期预测","GDP","新兴市场","人口","生产率","情景思维"],"difficulty":2,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · PwC 2017","url":"https://www.pwc.com/gx/en/world-2050/assets/pwc-the-world-in-2050-full-report-feb-2017.pdf","kind":"pdf","note":"PwC 官网 72 页报告 PDF。","key":"pwc_world_2050_pdf"}],"hook":"长期预测不是算命。它最有价值的地方，是逼你把“未来会怎样”拆成人口、资本、生产率等可讨论的假设。","memory":"读 2050 报告，不要只记谁排第一；要问：换了哪个假设，结论会翻转？","facts":[["发布","2017 年 2 月（PwC）"],["篇幅","72 页"],["方法","长期增长核算与情景推演"],["原文","官方 PDF 免费"]],"original":{"citation":"PwC (2017). The World in 2050: The Long View – How will the global economic order change by 2050? February 2017.","summary":"报告以长期增长核算为基础，结合人口、资本投资、生产率与制度等因素，推演主要经济体到 2050 年的相对规模变化。其核心价值不是精确预测某国 GDP，而是展示：长期格局高度依赖人口、投资、生产率与政策假设；新兴经济体在全球经济中的权重可能明显上升，但结果不是命中注定的。","keyPoints":["长期预测基于增长核算框架：产出取决于劳动力、资本与生产率等变量。","不同汇率/购买力平价口径会改变排名，总量大不等于人均富。","人口结构、投资率、教育/生产率与制度质量是关键假设，改变假设会显著改变结果。","对企业的用途是长期情景与市场进入思考，而不是直接拿排名做投资决策。"]},"sections":{"question":"<p>到 2050 年，世界经济重心会怎样移动？哪些市场值得长期布局？PwC 用一套代际尺度的情景，让企业把“长期”从口号变成可以讨论的假设。<\/p>","method":"<p>这是<strong>基于增长核算的长期情景研究<\/strong>，而非民调或短期预测。它从劳动人口、资本积累、生产率增长等变量出发，对多个经济体做几十年期的推演。读这类报告，方法比结果重要：先看它假设了什么，再看结论对哪些假设最敏感。<\/p>","findings":"<ul><li>按该报告基准情景，新兴经济体在全球经济中的相对分量上升，部分新兴大国的排名明显前移；发达经济体仍很重要，但份额与排序可能变化。<\/li><li><strong>总量与人均<\/strong>要分开看：GDP 总量大不等于人均收入高，也不等于企业容易赚钱。<\/li><li><strong>PPP 与市场汇率<\/strong>会改变比较结果；名义美元与本地购买力不能混用。<\/li><li>真正的商业含义在于：人口结构、城市化、消费能力、资本回报和制度差异如何改变行业需求与进入策略。<\/li><\/ul>","advanced":"<p>把 PwC 的 2050 情景与更多近期/高频预测放在一张时间轴上：World Bank GEP（未来 1–2 年）、IMF WEO（年度更新）、PwC 2050（几十年尺度）。时间尺度不同，假设也不同。长期模型往往未充分内生化技术突变、地缘冲突、气候与制度变化；所以读报告时可以做<strong>敏感性分析<\/strong>：如果生产率下降 1 个百分点、如果人口见顶更早，结论会怎样？这类练习比背下“2050 年 GDP 排名”专业得多。<\/p>","howto":"<ol><li>先读摘要与排名表，再翻到方法部分，找出 3 个关键假设。<\/li><li>挑其中两个，自己把它们调低（如生产率、劳动人口），看排名/结论是否变化。<\/li><li>把 GDP 总量换成更贴近商业的问题：人均收入、城市化率、消费结构、行业渗透率。<\/li><li>最后问：这份 2017 年的报告，哪些判断已经被 2020 年代的事实重新定价？<\/li><\/ol>","limits":"<ul><li>报告发布于 2017 年，基准数据与假设早于疫情、地缘冲突、AI 与贸易格局变化；不能直接当作 2026 年预测。<\/li><li>几十年期预测误差很大，报告的数字应理解为“给定假设下的条件结果”。<\/li><li>国家总量不等于企业机会；制度、准入、竞争与消费者行为同样关键。<\/li><li>使用 PPP 或市场汇率各有用途，跨表比较时必须口径一致。<\/li><\/ul>"},"related":["world-bank-gep-2026","iea-weo-2026","five-forces"]},{"id":"state-of-ai-2026","rank":5,"dateSort":"2026-08-15","title":"The State of AI in 2026: On the Road to ROI","zhTitle":"2026 企业 AI 现状：个人都在提效，利润为什么还没跟上？","author":"McKinsey / QuantumBlack","org":"McKinsey & Company","dateLabel":"2026 年 8 月","kind":"年度调查","shelves":["latest","starter"],"topics":["技术/AI","战略"],"keywords":["AI","ROI","EBIT","agent","智能体","麦肯锡","采用率","生产力","企业转型"],"difficulty":1,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · McKinsey 2026","url":"https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/the-state-of-ai-in-2026-on-the-road-to-roi-aug-2026.pdf","kind":"pdf","note":"McKinsey / QuantumBlack 官网 PDF 直链。","key":"mck_state_ai_2026_pdf"}],"hook":"80% 的人说 AI 提升了自己的生产力，但只有 37% 的企业看到 AI 对 EBIT 的贡献——中间隔着什么？","memory":"AI 的采用率已经不是重点；把个人提效变成流程、组织和 P&L 的结果，才是 2026 年的分水岭。","facts":[["发布","2026 年 8 月（McKinsey）"],["样本","1,719 名受访者，2026-05-04 至 06-08"],["原文","官方 PDF 免费"],["适合","入门 · 企业 AI 与战略"]],"original":{"citation":"Tinkoff, D., Van der Veken, L., & Chui, M., with Balakrishnan, T. (2026). The State of AI in 2026: On the Road to ROI. McKinsey & Company / QuantumBlack, August 2026.","summary":"这份年度全球调研追踪企业 AI 的使用、组织规模化、agent、成本与财务影响。2026 版的核心发现是：AI 的使用范围继续扩大，个人生产率改善明显，但企业级财务回报的扩散仍然有限；高绩效者占比依然很小。报告同时显示，AI 相关运营成本开始约束使用，部分企业因 agentic coding 工具而决定自建、不再采购某些软件。","keyPoints":["调研 1,719 名受访者，覆盖不同层级、地区与行业；调查时间 2026-05-04 至 2026-06-08。","37% 的受访者认为 AI 对组织 EBIT 有至少部分正向贡献，与上年基本持平；约 6% 的高绩效者把至少 5% 的 EBIT 归因于 AI 且认为影响显著。","80% 说 AI 提升了自己的生产力，50% 说帮助做出更好决策。","44% 表示 AI 正在全企业范围推广（上年 38%）；约 20% 表示 AI 运营成本已限制使用；近三分之一（32%）曾决定不采购至少一个软件产品/功能，因为可用 agentic coding 自建。","大型企业采用 agent 更快：营收超 10 亿美元的组织中 40% 在推广 AI agents（上年 27%）；小型组织持平于 22%。"]},"sections":{"question":"<p>如果 AI 真像宣传中那样颠覆一切，为什么很多公司用了聊天机器人、买了工具、做了试点，利润表却没明显变化？McKinsey 想用年度追踪数据回答：价值到底在哪些层面发生？谁把“个人提效”变成了“企业回报”？<\/p>","method":"<p>这是<strong>企业自报的在线调研<\/strong>，不是会计审计，也不是随机对照实验。样本 1,719 人、时间跨度 2026 年 5 月初到 6 月初，覆盖不同规模与地区，但受访者构成、自选偏差、所在行业权重都会影响数字。它的长处是<em>连续性<\/em>——同一组核心问题问了很多年，可以用来观察趋势；短处是它测的是<strong>受访者判断<\/strong>，不是财报里的已实现利润。<\/p>","findings":"<ul><li><strong>“用 AI”已经普遍，但“赚到钱”仍然集中：<\/strong>37% 的 EBIT 贡献与约 6% 的高绩效者说明，多数公司还在“有使用、没利润”的中间地带。<\/li><li><strong>个人提效 ≠ 组织提效：<\/strong>员工省下的时间如果不进入流程重设计、定价、销量或成本削减，就可能停在“感觉更快”。<\/li><li><strong>规模化与成本同时出现：<\/strong>企业级推广从 38% 升到 44%；同时约 20% 说算力/token/运营成本已经限制 AI 使用，AI 不是“零边际成本”。<\/li><li><strong>Make vs Buy 开始被改写：<\/strong>32% 曾因 agentic coding 能自建而放弃采购至少一个软件产品——这对 SaaS 商业模式是结构性信号。<\/li><li><strong>大企业先把 agent 推起来：<\/strong>大企业 40% 在推广 agent，小企业 22%；技术采用常常先在数据、治理与预算更充足的组织发生。<\/li><\/ul>","advanced":"<p>把它当作“互补资产”理论的现场证据：技术本身容易买，难复制的是流程、数据、组织设计与治理。高绩效者与普通企业的差别，通常不在“用不用模型”，而在是否<strong>围绕 AI 重新设计工作流、让业务负责人拥有结果、调整考核与预算<\/strong>。与 AI Index 对读：能力和采用在加速，但财务扩散慢；与 Menlo 对读：支出在飙升，但支出方是否能拿到回报，是下一阶段的生死题。做投资/战略分析时，应把“AI 支出”和“AI 收益”分别建表，并关注 EBIT 归因口径。<\/p>","howto":"<ol><li>先记住三个数：<strong>80%（个人） / 37%（组织 EBIT） / 6%（高绩效者）<\/strong>。<\/li><li>读报告里关于高绩效者与 EBIT 的关键图表，看他们有什么共同动作，而不是只看总平均数。<\/li><li>问你的公司/团队属于哪类：有使用、在推广、只有成本、还是能归因到 EBIT？<\/li><li>设计一个最小验证：选一个流程，同时记录时间、质量、成本、收入四项指标，跑 4–6 周，再决定是否规模化。<\/li><\/ol>","limits":"<ul><li>自报调查：37% 指的是“至少部分”EBIT 贡献，含义很宽泛；企业可能把与 AI 无关的改善也部分归因。<\/li><li>样本偏向对调查有兴趣的企业；行业/地区分布会影响平均值，不能当某个具体公司的基准。<\/li><li>一年内的 EBIT 还受宏观、成本周期与会计政策影响，不能把相关当因果。<\/li><li>快速变化领域，2026 年 8 月的数字到年底已可能变化；引用时写清调查期。<\/li><\/ul>"},"related":["ai-index-2026","menlo-2026","caict-ai-native-2026","mgi-ai-frontier"]},{"id":"ai-index-2026","rank":12,"dateSort":"2026-04-15","title":"The 2026 AI Index Report","zhTitle":"2026 AI Index：用一张年度体检表，校准 AI 的“快”与“慢”","author":"Stanford HAI","org":"Stanford Institute for Human-Centered AI","dateLabel":"2026 年 4 月（第 9 年）","kind":"数据基准","shelves":["latest"],"topics":["技术/AI","数据素养"],"keywords":["AI Index","Stanford","HAI","基准","benchmark","SWE-bench","采用率","投资","治理"],"difficulty":2,"access":"免费报告 · 官方中文版 · 公开数据","links":[{"label":"官方报告页 · Stanford HAI","url":"https://hai.stanford.edu/ai-index/2026-ai-index-report","kind":"official","note":"Stanford HAI 2026 AI Index 官方报告页，可下载报告与公开数据。","key":"ai_index_2026"},{"label":"官方中文版 PDF","url":"https://hai.stanford.edu/assets/files/hai-ai-index-2026-chinese-version-082226.pdf","kind":"pdf","note":"Stanford HAI 发布的 2026 AI Index 官方中文版 PDF。","key":"ai_index_2026_cn_pdf"}],"hook":"有人说 AI 被吹过头了，有人说 AGI 要来了。AI Index 不负责站队，它负责把“能力、采用、投资、政策、公众态度”分开放到一张表上。","memory":"AI 能力在加速、采用在扩散，但治理与评估没有同步；能力指标不能直接翻译成企业利润。","facts":[["发布","2026 年 4 月（Stanford HAI）"],["结构","9 个章节，覆盖技术、经济、政策与社会"],["原文","官网免费；有官方中文版 PDF"],["适合","进阶 · AI 数据素养"]],"original":{"citation":"Stanford Institute for Human-Centered AI (2026). The 2026 AI Index Report. Stanford University, April 2026.","summary":"AI Index 连续第 9 年追踪 AI 的技术性能、研发、投资、采用、政策、教育、医疗、公众意见与负责任 AI。2026 版把多项指标放在同一套年度框架下：能力继续提升，行业产出大多数前沿模型，企业与个人采用扩大，但评估、治理与透明度面临压力；美中头部模型性能差距已经收窄。各章节数据来源不同，截止日也不统一。","keyPoints":["2025 年行业机构产出 90% 以上“值得关注的前沿模型”；AI 能力并非平台期，部分基准一年内快速攀升。","SWE-bench Verified 软件工程基准从 60% 升至接近 100%（一年内）；组织采用率达 88%，约 4/5 的大学生使用生成式 AI。","美中头部模型性能差距基本弥合：截至 2026 年 3 月，头部模型领先幅度约 2.7%。","透明度、评估与治理滞后于能力与采用；报告强调独立、可追溯数据的重要性。","正式发布提供官方中文版与公开数据；不同图表的数据期不同，引用时必须注明章节和数据截止时间。"]},"sections":{"question":"<p>AI 究竟发展得多快？谁在用、谁在投、哪些行业受益、风险有没有跟上？当厂商、咨询公司和媒体各说各话时，有没有一套相对可追溯的公共基准？<\/p>","method":"<p>AI Index 不是单一调查，而是<strong>跨机构指标汇编 + 年度数据更新<\/strong>：技术能力用 benchmark 和评测，投资用融资/资本开支数据，采用用企业调查，政策与公众意见用多国数据。优势是覆盖广、口径公开、可以查原始来源；短板是不同章节来自不同机构，数据质量、样本与截止日差异很大。<\/p>","findings":"<ul><li><strong>能力：<\/strong>没有“停滞”迹象。编程、推理、多模态等任务上，前沿模型继续逼近或超过人类基准；但 benchmark 高分 ≠ 在真实工作中可靠、便宜或可盈利。<\/li><li><strong>采用：<\/strong>扩散很快——组织采用率 88%、大学生使用比例高；但“组织里有人用”与“全流程改造”是两回事。<\/li><li><strong>竞争：<\/strong>美国与中国模型差距缩小，行业机构成为前沿模型主要来源，AI 竞争同时是算力、数据、人才与分发渠道的竞争。<\/li><li><strong>慢变量：<\/strong>评估、治理、透明度、责任与公众信任没有以同样速度跟上；这既是风险，也是产品/制度创新的机会。<\/li><\/ul>","advanced":"<p>专业读者应区分<strong>能力基准、采用率、财务回报、社会影响<\/strong>四层指标。用 AI Index 回答“技术能做什么”；用 McKinsey State of AI / Menlo / a16z 回答“谁在用、花多少钱、谁赚到钱”；再用监管与治理指标回答“风险与规则是否匹配”。Benchmark 本身也有争议：测试集污染、任务与真实工作差距、实验室自报、缺少成本/延迟/安全约束。AI Index 的价值是给你一张带出处的“年度地图”，不是替你做投资决策。<\/p>","howto":"<ol><li>先读 Top Takeaways，再打开目录，只挑 1 个与你行业相关的章节。<\/li><li>每看到一个数字，写下三件事：数据来源、统计对象（个人/企业/国家）、截止时间。<\/li><li>把“能力”和“企业采用/收益”分表记，不要混在一起做结论。<\/li><li>需要中文阅读时，直接下载官方中文版；引用仍建议核对英文原表与脚注。<\/li><\/ol>","limits":"<ul><li>不是同行评议论文，部分数据来自厂商、调查或媒体；使用前要回到各章节原始来源。<\/li><li>部分指标只到 2026 年初，不是 12 月的实时快照；2026 年 4 月发布意味着全年数据尚未完整。<\/li><li>Benchmark 得分不等于商业价值；企业采用率不等于深度使用或利润。<\/li><li>“中美差距 2.7%”只是特定模型与特定指标，不能代表所有能力或产业生态。<\/li><\/ul>"},"related":["state-of-ai-2026","menlo-2026","tech-trends-2026"]},{"id":"menlo-2026","rank":16,"dateSort":"2026-11-03","title":"2026: The State of Enterprise AI","zhTitle":"企业 AI 的钱去了哪里：支出暴增之后，谁在赚钱？","author":"Tim Tully, Joff Redfern, Deedy Das, Derek Xiao","org":"Menlo Ventures","dateLabel":"2026-11-03","kind":"行业报告","shelves":["latest"],"topics":["技术/AI","投资/PE"],"keywords":["Menlo","企业 AI","支出","agents","Anthropic","OpenAI","coding","chatbot","SaaS"],"difficulty":2,"access":"免费网页 + PDF","links":[{"label":"官方报告页 · Menlo Ventures","url":"https://menlovc.com/2026-the-state-of-enterprise-ai","kind":"official","note":"Menlo Ventures 2026 企业 AI 现状报告；页面含 PDF 入口。","key":"menlo_2026"}],"hook":"企业 AI 部署支出一年从约 330 亿美元冲到约 1,770 亿美元；但这不是全行业的利润——钱正在高度流向模型层和少数应用场景。","memory":"AI 支出不是“均匀涨潮”：编程与聊天机器人拿走大头，前沿实验室拿走多数模型层收入，剩下的才是创业公司要抢的空间。","facts":[["发布","2026-11-03（Menlo Ventures）"],["主题","企业 AI 部署支出、应用市场与模型份额"],["原文","免费网页 + PDF"],["适合","进阶 · AI 商业化与 VC 视角"]],"original":{"citation":"Tully, T., Redfern, J., Das, D., & Xiao, D. (2026). 2026: The State of Enterprise AI. Menlo Ventures, November 3, 2026.","summary":"Menlo Ventures 的年度企业 AI 报告追踪部署支出、应用层收入、模型厂商份额与 agent 使用。报告估算企业 AI 部署支出到 2026 年 9 月达到约 1,770 亿美元（上年约 330 亿），其中 55% 来自净新增预算；编程与聊天机器人占应用市场约 76%；前沿实验室获得约 69% 部署支出。报告认为 agent 正在改变使用与计价单位。","quoteEn":"Enterprise AI deployment spend scaled to $177B by September 2026, up from $33B last year.","quoteZh":"企业 AI 部署支出到 2026 年 9 月升至 1,770 亿美元，上年为 330 亿美元。","keyPoints":["企业 AI 部署支出约 1,770 亿美元（2026 年 9 月），较上年约 330 亿增长约 5.4 倍。","55% 的 AI 支出来自净新增预算，说明部分企业在扩大预算，而不只是从旧软件/人力预算中挪钱。","编程（340 亿美元）与聊天机器人（250 亿美元）占 773 亿美元应用市场的 76%。","前沿实验室拿走 69% 的部署支出（上年 50%）；Anthropic 的企业 API 份额从 40% 升至 55%。","agent 带来“按完成工作计费”的可能性；研究结合 OpenRouter 使用数据与自身测算。"]},"sections":{"question":"<p>企业到底在 AI 上花了多少钱？这些钱是新蛋糕，还是从旧软件和人力预算里挪过来的？模型厂商、应用公司、云与创业公司，谁拿到了最大份额？<\/p>","method":"<p>这是<strong>VC 机构的年度估算型报告<\/strong>，不是官方统计。它结合企业调研、OpenRouter 等平台用量数据、公开价格与自身模型，推算部署支出与厂商份额。注意口径：这里的“企业 AI 部署支出”包括模型 API、token 与应用支出等，不等于所有 AI 相关 IT 支出，更不等于 AI 带来的 GDP 增量。<\/p>","findings":"<ul><li><strong>总量：<\/strong>从上年约 330 亿到 2026 年 9 月约 1,770 亿美元，且 55% 来自净新增预算——至少部分需求不是零和替代旧软件。<\/li><li><strong>钱在哪：<\/strong>编程（340 亿）和聊天机器人（250 亿）占应用市场 76%。原因很实际：代码有清晰反馈闭环、能验证对错，适合 agent；聊天机器人则覆盖广。<\/li><li><strong>谁赚钱：<\/strong>前沿实验室拿 69% 的部署支出；应用公司虽然数量多，但收入高度集中在能完成高价值任务的场景。<\/li><li><strong>新计价：<\/strong>当 agent 代替“按人头卖席位”，未来收入可能按工作结果/用量计价，软件公司的单位经济和估值逻辑都会变。<\/li><\/ul>","advanced":"<p>把它对照 McKinsey State of AI：Menlo 说明“钱花得很快”，McKinsey 说明“很多企业还没看到 EBIT 回报”。两者并不矛盾：支出发生在先，收益实现要在流程、组织与竞争传导之后。读 VC 报告要特别小心<strong>样本与利益<\/strong>：Menlo 投资 AI 公司，OpenRouter 的流量代表开发者/初创偏好，不能代表传统大企业。专业分析时，把这份报告当“钱流地图”，再到上市公司财报、云厂商收入、模型 API 价格与续费率里寻找<strong>收入确认与留存<\/strong>的证据。<\/p>","howto":"<ol><li>先记三个数：<strong>1,770 亿美元、55%、76%<\/strong>，分别代表规模、增量性质、应用集中度。<\/li><li>问一个行业问题：这些钱替代了哪些旧支出（软件、外包、客服、研发人力）？如果替代发生，谁的收入会缩水？<\/li><li>把报告里的应用收入与上市公司财报/创业公司 ARR 交叉核对；注意 ARR ≠ 收入 ≠ 利润。<\/li><li>用“模型层 69% vs 应用层分散”判断你在产业链上的议价位置。<\/li><\/ol>","limits":"<ul><li>VC 自报估算，未经审计；口径包含哪些项、如何处理折扣/预付/对内支出，需读报告方法。<\/li><li>OpenRouter 数据偏开发者/初创，不代表所有企业；55% 净新增预算来自调查，样本与加权方式影响结论。<\/li><li>AI 支出增长快，但单位价格可能快速下降，收入与用量不一定同比例增长。<\/li><li>不要在投资决策中把 1,770 亿美元当“可寻址市场”或“行业收入”；它不是独立第三方统计。<\/li><\/ul>"},"related":["state-of-ai-2026","ai-index-2026","a16z-top100-7"]},{"id":"tech-trends-2026","rank":15,"dateSort":"2025-12-10","title":"Tech Trends 2026","zhTitle":"Tech Trends 2026：AI 走出屏幕，进入物理世界与组织深处","author":"Kelly Raskovich 等（Deloitte Insights）","org":"Deloitte","dateLabel":"2025 年 12 月（第 17 个年度）","kind":"年度报告","shelves":["latest"],"topics":["技术/AI","组织与转型"],"keywords":["Tech Trends","Deloitte","德勤","物理 AI","机器人","agentic","推理经济","网络安全","AI 原生组织"],"difficulty":2,"access":"免费摘要 · 完整 PDF 可能需注册","links":[{"label":"官方报告页 · Deloitte Insights","url":"https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends.html","kind":"official","note":"Deloitte《Tech Trends 2026》官方页面。","key":"deloitte_tech_2026"}],"hook":"技术趋势不是一份“未来科技清单”，而是给 CIO/CTO 的未来 18–24 个月选择题：架构怎么改、组织怎么搭、风险怎么管。","memory":"AI 不再只是屏幕里的工具：它进入机器人、进入工作流、进入算力账单，也进入安全攻击面。","facts":[["发布","2025 年 12 月（Tech Trends 2026，第 17 年）"],["方法","专家研判 + 客户实践 + 调研"],["原文","官方摘要免费；完整 PDF 可能注册"],["适合","进阶 · 技术与组织战略"]],"original":{"citation":"Raskovich, K., et al. (2025). Tech Trends 2026. Deloitte Insights, December 2025. 17th annual edition.","summary":"Deloitte 第 17 个年度技术趋势报告，围绕五条相互关联的趋势：AI 走向物理世界（与机器人、自动驾驶等融合）；agent 的现实检验；推理经济下的 AI 基础设施重构；面向 AI 原生的技术组织再造；AI 在网络安全中的攻防两用。报告认为技术正在从“实验”走向“工程化与规模化”，组织与运营模式的调整比单点工具更重要。","quoteEn":"Only 11% of organizations have agents in production, despite 38% piloting them.","quoteZh":"只有 11% 的组织有生产环境中的 agent，尽管 38% 正在试点。","keyPoints":["AI goes physical：智能正进入机器人、工厂、仓库等物理场景。","Agentic reality check：只有 11% 的组织有生产环境 agent，38% 在试点，规模化仍早。","AI infrastructure reckoning：算力策略从云优先转向混合与推理经济，成本/延迟/弹性成为核心决策。","Great rebuild：技术组织正在从“管理人”转向“编排人 + agent 团队”。","AI dilemma：AI 同时扩大攻击面与防御能力，安全必须嵌入设计。"]},"sections":{"question":"<p>未来 18–24 个月，哪些技术会真正改变企业的运营方式？AI 从演示走向生产，难点到底在模型、算力，还是组织和流程？<\/p>","method":"<p>Deloitte 的年度技术趋势研究基于<strong>对客户、技术专家与生态的访谈/调研<\/strong>，更像“行业实践观察与预判”，不是统计年鉴。它不试图精确预测市场规模，而是把技术、基础设施、组织与风险放在同一张图上，帮助企业判断“未来 1–2 年要做什么准备”。<\/p>","findings":"<ul><li><strong>AI goes physical：<\/strong>AI 与机器人、自动化设备、自动驾驶结合，开始在仓库、工厂、物流等真实场景工作——比“会聊天的机器人”更深刻的变化发生在物理操作层。<\/li><li><strong>Agent 的现实检验：<\/strong>“38% 在试点、11% 有生产”提醒你，agent 的难点在可靠性、权限、评估与流程集成，不在 demo。<\/li><li><strong>推理经济：<\/strong>推理阶段的算力、成本、延迟成为 AI 产品单位经济的核心；基础设施不再是后台成本，而是竞争战略。<\/li><li><strong>组织的重建：<\/strong>当 agent 承担任务，团队结构、绩效、管理幅度与岗位设计都要改；只买工具不改组织，很难拿到回报。<\/li><li><strong>安全：<\/strong>AI 能帮助防御，也能降低攻击门槛；安全必须前置到设计、数据与第三方生态。<\/li><\/ul>","advanced":"<p>把这份报告当作技术战略的“问题清单”，而不是“标准答案”。五条趋势分别对应五个决策：<strong>物理世界<\/strong>（机器人/传感器/运营）、<strong>流程<\/strong>（agent 的权限与评估）、<strong>基础设施<\/strong>（云/本地/边缘与推理成本）、<strong>组织<\/strong>（AI 原生运营模式）、<strong>风险<\/strong>（安全与治理）。与 MIT 风格的“技术采用要看互补资产”以及 McKinsey 的“个人提效不等于企业利润”对读，你会看到同一主题在不同层面的表达：AI 落地是系统工程。<\/p>","howto":"<ol><li>用五条趋势各写一句：“它改变哪个成本、收入或风险？”<\/li><li>挑与你所在行业最相关的一条，找一个真实落地案例（不是新闻稿）。<\/li><li>做一个小自检：我们是在“试点 agent”的 38%，还是已有“生产 agent”的 11%？<\/li><li>想清楚一个“反脆弱”问题：AI 出错或被攻击时，最坏损失是什么？谁负责？<\/li><\/ol>","limits":"<ul><li>报告发布于 2025 年 12 月，讨论的是 2026 年；到 2026 年底，部分趋势已变化，应结合最新实践。<\/li><li>11%/38% 等数字来自 Deloitte 自身调研/观察，样本口径需查原文，不能当全行业精确比例。<\/li><li>Deloitte 既是观察者也是技术服务提供商，趋势叙述可能引导客户采购相关服务。<\/li><li>不要把趋势当作可投资清单；技术采用的时间、赢家与利润分配仍高度不确定。<\/li><\/ul>"},"related":["state-of-ai-2026","caict-ai-native-2026","mgi-iot"]},{"id":"caict-ai-native-2026","rank":22,"dateSort":"2026-10-14","title":"智能原生（AI Native）研究报告（1.0）（2026年）：企业智能原生转型框架与实践","zhTitle":"智能原生 1.0：AI 不是给旧流程装一个外挂","author":"中国信息通信研究院人工智能研究所","org":"中国信息通信研究院（CAICT）","dateLabel":"2026 年 10 月","kind":"中国官方研究","shelves":["latest","china"],"topics":["技术/AI","中国","组织与转型"],"keywords":["中国信通院","CAICT","AI Native","智能原生","企业转型","能力框架","智能体","人工智能+"],"difficulty":2,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · 中国信通院","url":"https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261022558735347833.pdf","kind":"pdf","note":"中国信通院《智能原生（AI Native）研究报告（1.0）（2026年）》官方 PDF。","key":"caict_ai_native_pdf"}],"hook":"很多企业把 AI 接到旧流程上，只得到“更快的旧公司”。这份报告问的是：如果 AI 是核心生产力，企业的流程、组织与价值创造方式该怎样重写？","memory":"智能原生不是多用几个模型，而是从战略、组织、数据到业务与安全的一次系统性重构。","facts":[["发布","2026 年 10 月（中国信通院人工智能研究所）"],["性质","阶段性研究 / 企业转型框架，约 50 页"],["原文","官方 PDF 免费"],["适合","进阶 · 中国企业 AI 转型"]],"original":{"citation":"中国信息通信研究院人工智能研究所（2026年10月）。《智能原生（AI Native）研究报告（1.0）（2026年）——企业智能原生转型框架与实践》。","summary":"报告界定“智能原生”的概念与核心特征，从个人、企业、行业、社会四个层面分析实践进展，并提出企业转型的六维能力框架：战略与文化、组织与治理、技术与平台、数据与知识、业务与应用、安全与可控；同时给出从场景识别到前线部署的七项行动建议。报告认为，多数企业仍把 AI 叠加在既有流程上，真正的组织级价值需要围绕 AI 重构工作方式。","quoteZh":"当前，智能原生仍处于从概念确立走向实践起步的初期阶段。","keyPoints":["报告开篇引用 McKinsey 2026：约八成受访者认可个人提效，但仅 37% 看到企业级财务收益；原因在于组织与流程没有重构。","智能原生 ≠ 给旧流程加 AI 工具，而是把 AI 作为流程、决策、组织与价值创造的核心能力来设计。","六维能力：战略与文化、组织与治理、技术与平台、数据与知识、业务与应用、安全与可控。","七项行动从场景识别延伸到前线部署，强调业务牵引、数据/知识治理与安全可控。","报告属于 1.0 阶段性研究、公开资料整理与调研，不是因果检验或市场统计。"]},"sections":{"question":"<p>企业 AI 转型最常见的失败，不是模型不够强，而是“把 AI 塞进旧流程”：开个账号、写写文案、做个小助手，组织与 P&L 没变。中国信通院想给“智能原生”一个可操作的定义与转型框架。<\/p>","method":"<p>这是<strong>概念研究 + 公开资料整理 + 企业调研<\/strong>形成的框架报告，不是计量实证。它先澄清智能原生与互联网原生、云原生的区别，再从个人→企业→行业→社会四个层次组织观察，最后落到企业转型的六维能力与七项行动。读它要带着“这是路线图，不是疗效证明”的意识。<\/p>","findings":"<ul><li><strong>从“工具”到“运行方式”：<\/strong>早期数字化是把线下流程搬到线上；智能原生则要让 AI/agent 参与判断、执行与协作，重新设计流程与岗位。<\/li><li><strong>六维能力不是六个部门：<\/strong>战略/文化决定做什么、不做什么；组织/治理决定谁负责、如何考核；技术/数据是底座；业务/应用是价值出口；安全/可控是边界。<\/li><li><strong>从场景识别到前线部署：<\/strong>报告强调不要只做总部概念验证，要让一线业务用起来，并在真实流程中迭代。<\/li><li><strong>中国语境：<\/strong>政策从“人工智能+”到“智能经济”提供方向与场景优势，但企业仍受数据质量、组织惯性、人才与治理约束。<\/li><\/ul>","advanced":"<p>把这份报告与 McKinsey《State of AI 2026》、Deloitte《Tech Trends 2026》并读：三家从不同市场出发，却指向同一条结论——<strong>流程重设计与组织重构是 AI 回报的瓶颈<\/strong>。专业读者要再追问三步：① 六维能力如何对应可量化的成熟度指标（不是口号）；② 转型的 ROI 用什么衡量（EBIT、周期、质量、收入、风险）；③ 谁来承担改造的短期成本。只有把框架变成“问题—指标—责任人—实验”，它才会从 PPT 变成管理工具。<\/p>","howto":"<ol><li>把六维框架当体检表，为你熟悉的一家组织逐项打 1–5 分，并写一条证据。<\/li><li>找出最短的那一维：是数据/知识不可用，还是没人对结果负责？<\/li><li>选一个具体流程，画“改造前/改造后”的人机协作图。<\/li><li>设置一个 4–6 周的小实验，至少用两个指标验证（效率 + 质量/风险）。<\/li><\/ol>","limits":"<ul><li>报告是 1.0 版阶段性成果，处于概念确立到实践起步阶段；大量案例仍是早期探索。<\/li><li>框架完整性不等于因果有效性，不能保证按六维做了就成功。<\/li><li>报告由研究机构发布，有政策倡导与产业引导属性；引用具体数字时回到它引用的原始来源。<\/li><li>企业 AI 转型还受行业监管、数据可得性、成本与组织文化影响；不要把“智能原生”当新瓶装旧酒的万能标签。<\/li><\/ul>"},"related":["state-of-ai-2026","tech-trends-2026","caict-digital-economy-2025","menlo-2026"]},{"id":"a16z-top100-7","rank":8,"dateSort":"2026-10-05","title":"The Top 100 Gen AI Consumer Apps — 7th Edition","zhTitle":"消费级 AI 第 7 版：谁被用、谁付费、谁还在牌桌上？","author":"Olivia Moore 等","org":"Andreessen Horowitz (a16z)","dateLabel":"2026 年 10 月","kind":"行业榜单/报告","shelves":["latest","starter"],"topics":["技术/AI","消费/零售"],"keywords":["a16z","消费 AI","Top 100","ChatGPT","付费","订阅","流量","消费者支出","应用榜"],"difficulty":1,"access":"官方网页 · 免费","links":[{"label":"官方报告页 · a16z","url":"https://a16z.com/100-gen-ai-apps-7/","kind":"official","note":"Andreessen Horowitz 第 7 版 Top 100 Gen AI Consumer Apps。","key":"a16z_top100_7"}],"hook":"看消费级 AI，不要只问“谁最火”，还要问“谁在收钱、向谁收、收得深不深”。","memory":"用得多不等于付得多；AI 正在从独立聊天应用嵌入所有主流产品。","facts":[["发布","2026 年 10 月（第 7 版）"],["方法","流量/活跃排名 + 美国消费者银行卡支出数据"],["原文","a16z 官方网页免费"],["适合","入门 · 消费 AI 与产品"]],"original":{"citation":"Moore, O., et al. (2026). The Top 100 Gen AI Consumer Apps — 7th Edition. Andreessen Horowitz, October 2026.","summary":"a16z 连续第七版消费级 AI 应用榜单，按网页月访问量和移动月活跃用户对消费 AI 产品排名；第 7 版首次加入基于美国消费者银行卡数据的使用支出观察。报告发现消费 AI 的独立应用格局趋于头部集中（仅 11 个产品首次入榜，为七版以来最少），同时 AI 正越来越多地嵌入主流消费产品中；付费仍集中在少数用户和应用上。","quoteEn":"Just 11 products make their first-ever appearance in this edition.","quoteZh":"本版仅有 11 个产品首次上榜。","keyPoints":["榜单基于网页流量（Similarweb 等）与移动月活（Sensor Tower 等）估算，不是企业财报收入。","第 7 版加入美国消费者银行卡支出维度，试图回答“谁真的在付费”。","仅 11 个产品首次上榜，是七版中新品最少的一次，显示独立 AI 应用竞争格局开始集中。","很多“AI 应用”并非独立 App，而是嵌入现有产品（如办公、设计、搜索、社交）的 AI 功能，因此只看独立 App 榜会低估 AI 的实际渗透。"]},"sections":{"question":"<p>消费级 AI 到底谁在用？谁最受欢迎？谁真正收到消费者的钱？如果只看下载量或访问量，会不会错过“付费深度”与“嵌入式 AI”这两条暗线？<\/p>","method":"<p>这是<strong>基于第三方估算数据的行业榜单<\/strong>：网页访问量、移动月活、App Store 排名等来自 Similarweb、Sensor Tower 等；第 7 版又加入美国消费者银行卡支出数据（如 YipitData）观察订阅与消费。它适合看趋势与相对位置，不是全球所有用户的完整普查，也不等于公司真实收入。<\/p>","findings":"<ul><li><strong>流量榜：<\/strong>ChatGPT 等通用助手仍占据头部；但很多增长来自内嵌 AI 的主流产品（设计、办公、社交、搜索），AI 正从“一个 App”变成“所有 App 的默认功能”。<\/li><li><strong>收入/支出榜：<\/strong>消费 AI 的付费高度集中在少数用户与少数产品；下载量与访问量高，不代表付费深。<\/li><li><strong>新品减少：<\/strong>仅 11 个产品首次上榜，说明渠道、模型与品牌正在向头部集中，新进入者需要找到细分场景或新的分发方式。<\/li><li><strong>全球差异：<\/strong>不同地区的用户偏好、支付能力与分发平台不同；美国卡数据只是局部视角。<\/li><\/ul>","advanced":"<p>做商业分析时，把“关注度指标”（流量/MAU/下载）、“变现指标”（付费率/ARPU/留存/毛利）和“价值捕获”分开看。消费 AI 的产业链是：模型/算力 → 应用产品 → 分发渠道（应用商店、浏览器、操作系统、社交平台）→ 用户。a16z 是 AI 投资者，榜单能提供发现线索，但其统计口径与投资偏好需注意。可以和 Menlo 的企业 AI 支出报告对读：企业端“钱在模型层”，消费端“流量在通用助手、付费在少数高价值场景”，两端都在向“谁掌握工作流与分发”集中。<\/p>","howto":"<ol><li>打开榜单，分别看“网页/移动榜”和“支出榜”，圈出同时上榜的产品。<\/li><li>对一款产品问三件事：谁付费？为什么付费？竞争者在哪一层（模型/应用/分发）？<\/li><li>把“AI 功能嵌入”考虑进来：某款传统 App 加了 AI，可能不在独立榜上，但用户规模更大。<\/li><li>把榜单当作“发现线索”，做投资/竞争分析时要回到财报、融资金额和留存数据。<\/li><\/ol>","limits":"<ul><li>第三方流量/月活是估算：Similarweb/Sensor Tower 的误差、统计范围差异较大；同一产品在不同榜单位置可能不同。<\/li><li>银行卡支出只覆盖美国部分消费者，不能代表全球收入；订阅收入与支出数据也会有滞后。<\/li><li>榜单按“消费级”定义，B2B、企业内嵌工具、API 流量不在同一视野。<\/li><li>a16z 是 AI 领域投资人，存在组合公司曝光与生态偏向；不要把它当独立市场审计。<\/li><\/ul>"},"related":["menlo-2026","elements-of-value","state-of-ai-2026"]},{"id":"bain-pe-2026","rank":18,"dateSort":"2026-02-23","title":"Global Private Equity Report 2026: Powering Forward in a New Era","zhTitle":"私募股权 2026：便宜的钱退潮后，回报从哪里来？","author":"Bain & Company","org":"Bain & Company","dateLabel":"2026 年 2–3 月（英文版 2 月；中文官方稿 3 月 5 日）","kind":"年度行业报告","shelves":["latest"],"topics":["投资/PE","资本周期"],"keywords":["私募股权","PE","Bain","贝恩","12 is the new 5","EBITDA","并购","退出","干火药","价值创造"],"difficulty":2,"access":"贝恩中国官方稿 · 免费（英文原站当前需人机验证）","links":[{"label":"贝恩中国官方稿（中文）","url":"https://www.bain.cn/news_info.php?id=2112","kind":"chinese","note":"Bain 全球站对人机验证；这是贝恩中国发布的《2026年全球私募股权市场报告》官方中文稿。","key":"bain_pe_cn"}],"hook":"交易和退出金额都反弹了，但募资、分配与回报仍不轻松；过去靠便宜钱和倍数扩张赚钱的公式，已经换了。","memory":"“12 is the new 5”：低利率时代每年 5% 的 EBITDA 增长或许就够了，现在可能要做到约 10%–12%，而且还得靠运营真本事。","facts":[["发布","2026 年 2–3 月（Bain）"],["样本","2025 年交易数据 + 2026 展望"],["原文","贝恩中国官方中文稿免费"],["适合","进阶 · PE / 并购 / 资本周期"]],"original":{"citation":"Bain & Company (2026). Global Private Equity Report 2026: Powering Forward in a New Era. February 2026. 中文官方稿见贝恩中国。","summary":"Bain 第 17 年发布全球私募股权报告。2025 年 PE 并购交易额与退出额大幅反弹，但复苏并不均衡：超大型交易主导、募资与向 LP 的分配仍偏弱，行业呈 K 型复苏。报告用“12 is the new 5”概括回报公式的变化：过去低利率与估值扩张能贡献不少回报，如今需要更快的 EBITDA 增长与运营价值创造。","quoteEn":"12 is the new 5.","quoteZh":"12 成为新的 5。","keyPoints":["2025 年 PE 并购交易额增长约 44% 至 904 亿美元，退出额增长约 47% 至 717 亿美元，均处于历史次高水平（第二高），但主要由大型交易推动。","复苏是 K 型的：头部机构/大型交易更活跃，募资与向 LP 的现金分配仍面临压力。","“12 is the new 5”：在 2010 年代的低利率黄金期，典型交易可能只需约 5% 的年 EBITDA 增长即可实现目标回报；现在大致需要 10%–12%，持有期也拉长到约 7 年（各方对报告数字的概括，具体口径见报告）。","价值创造从财务工程（杠杆、倍数扩张）转向运营改善、收入增长、定价、采购、人才与 AI 等系统性能力建设。","报告对 PE 行业既是数据基准，也是一份行动倡议：赢家需要“建系统，不是喊口号”。"]},"sections":{"question":"<p>高利率、紧募资和退出难之后，私募股权还能不能赚钱？如果“买得便宜、加杠杆、等倍数涨”的老公式不灵了，新的回报从哪里来？<\/p>","method":"<p>这是 Bain 的年度 PE 行业报告，结合交易数据库（如 Dealogic、PitchBook、StepStone 等）、公开市场数据与对 GP/LP 的观察，回顾 2025 年并展望 2026 年。它是行业全景与观点，不是学术因果研究；数据口径、估值方法与样本覆盖会影响具体数字。<\/p>","findings":"<ul><li><strong>反弹但不均衡：<\/strong>2025 年交易与退出额回升到历史高位，但集中在少数大额交易，募资端仍“磨人”，LP 现金分配偏低。<\/li><li><strong>回报公式变了：<\/strong>利率抬升、债务变贵、倍数扩张空间压缩；如果 Buyout 以相似的买入/退出倍数和杠杆做交易，EBITDA 增长就必须承担更多回报。<\/li><li><strong>“12 is the new 5”：<\/strong>不是说所有基金都必须做到 12%，而是强调过去 5% 年增长就能交卷的环境已过去，运营改善成为主战场。<\/li><li><strong>谁受益：<\/strong>能把定价、采购、销售效率、数字化/AI 与人才升级做成“系统”的基金/企业，更有机会；只会做 financial engineering 的玩家会被淘汰。<\/li><\/ul>","advanced":"<p>把 PE 回报拆成四个来源：<strong>EBITDA 增长、进入/退出倍数变化、杠杆与债务成本、分红/资本结构<\/strong>。在低利率时代，后三项常贡献可观；现在更依赖第一项。专业读者可与 BCG《Global Payments Report 2026》并读：两者都在说“增长故事要拿出经营证据”。也可与 McKinsey State of AI 对照：AI 被寄望于运营改善，但真正提高 EBITDA 需要流程与组织落地，而非仅买工具。若你在大公司战略/并购部门，这份报告也能帮你理解 PE 买家为何越来越看重“价值创造计划”和 Day-1 执行。<\/p>","howto":"<ol><li>先看报告摘要和关键图表：交易/退出金额、募资、分配、平均持有期。<\/li><li>把“12 is the new 5”翻译成自己的话：回报来自哪里？风险是什么？<\/li><li>找一家你熟悉的被投企业或上市公司，写 3 个能在 12 个月内改善 EBITDA 的运营动作。<\/li><li>最后反问：如果倍数不涨、利率不降，这笔投资还成立吗？<\/li><\/ol>","limits":"<ul><li>报告由 Bain 发布，Bain 为 PE 机构提供咨询；其“价值创造”叙事与自身业务利益一致，应带着批判阅读。<\/li><li>数据基于 2025 年交易/退出与 2026 年展望，不是实时季度数据；“12 is new 5”是概括性经验，不是所有交易的统一门槛。<\/li><li>交易金额受少数 mega deals 影响大；平均值不能代表中位数或你的细分赛道。<\/li><li>不要将“PE 反弹”外推为“融资容易”：LP 分配、募资与退出质量仍存在分化。<\/li><\/ul>"},"related":["bcg-payments-2026","pwc-world-2050","state-of-ai-2026"]},{"id":"bcg-payments-2026","rank":17,"dateSort":"2026-09-23","title":"Global Payments Report 2026: The Burden of Proof","zhTitle":"2026 全球支付报告：规模还在长，为什么估值先“杀”下来了？","author":"BCG 研究团队","org":"Boston Consulting Group (BCG)","dateLabel":"2026 年 9 月（第一章 09-23；完整报告 9 月）","kind":"年度行业报告","shelves":["latest"],"topics":["支付/金融","战略","行业分析"],"keywords":["支付","payments","BCG","估值","EV/EBITDA","金融科技","商户","收单","agentic commerce","区块链"],"difficulty":2,"access":"官方章节页 + 完整 PDF · 免费","links":[{"label":"官方章节页 · BCG","url":"https://www.bcg.com/publications/2026/global-payments-market-outlook-2030","kind":"official","note":"BCG《Global Payments Report 2026》第一章官方页面。","key":"bcg_payments_2026"},{"label":"官方完整 PDF · BCG","url":"https://web-assets.bcg.com/7d/aa/7f1a1af046c38f28f7466e08bb0b/2026-global-payments-report-sep-2026.pdf","kind":"pdf","note":"BCG 官方托管的完整报告 PDF。","key":"bcg_payments_2026_pdf"}],"hook":"一个到 2030 年仍有 2.6 万亿美元收入的行业，为什么投资者不再愿意为“规模”付高倍数？答案藏在增长质量里。","memory":"支付公司的估值从“谁长得快”转向“谁有定价权、产品差异、运营杠杆和高价值资金流”。","facts":[["发布","2026 年 9 月（BCG）"],["主题","全球支付收入/估值/商户/交易银行"],["原文","官方章节页 + PDF 免费"],["适合","进阶 · 支付/金融科技"]],"original":{"citation":"BCG (2026). Global Payments Report 2026: The Burden of Proof. Boston Consulting Group, September 2026.","summary":"BCG 年度全球支付报告指出：全球支付收入预计到 2030 年达到 2.6 万亿美元，但增速将从过去十年的约 8% 放缓至约 5%。许多支付公司的股东回报落后于标普，估值倍数显著压缩。报告分四部分讨论行业增长、估值重置、商户收单与交易银行的 agentic 未来。核心判断是：规模本身不再足够，企业需要证明定价权、产品创新、运营杠杆，以及在高价值资金流、数据和 AI 上的优势。","quoteEn":"Global payments revenues will reach $2.6 trillion by 2030, but growth will slow to just 5% annually, well below the 8% rate the industry enjoyed for the past decade.","quoteZh":"全球支付收入到 2030 年将达 2.6 万亿美元，但年增速将放缓至 5%，远低于过去十年的 8%。","keyPoints":["全球支付收入到 2030 年预计 2.6 万亿美元，但年增速放缓至约 5%（前十年约 8%）。","估值重置：2022 年以来支付公司倍数大幅下滑；即使一家公司年增 20%、EBITDA 利润率 50%，也可能只值 12 倍远期 EV/EBITDA。","投资者不再自动奖励规模，除非规模能转化为产品优势、运营杠杆与高价值资金流中的位置。","下一周期机会集中在定价权、产品创新、数据与 AI 的结合，以及收单、流动性、合规、数字资产与真实交易流的连接。","报告分四章，涵盖支付公司估值、商户、交易银行与 agentic treasury，适合按角色选读。"]},"sections":{"question":"<p>支付是一个仍在增长、现金流看似很好的行业，为什么许多上市支付公司的估值却大幅缩水？增长放缓后，什么样的公司还值得溢价？<\/p>","method":"<p>BCG 的年度研究结合市场数据、收入池模型、上市公司估值与企业访谈/调研（报告各章节有不同数据来源）。它不是一次纯学术实证，而是管理咨询视角的行业全景 + 前瞻判断。阅读时把<strong>收入池预测<\/strong>与<strong>公司竞争战略<\/strong>分开：板块有增长，不等于每家公司都能赚到钱。<\/p>","findings":"<ul><li><strong>增长降速：<\/strong>支付收入未来五年仍会增长，但年增速从约 8% 降到约 5%——增长放缓意味着“水涨船高”的时代结束。<\/li><li><strong>估值重置：<\/strong>由于利率上升、增长预期下降和竞争加剧，投资者大幅下调支付公司倍数；报告用“20% 增长、50% EBITDA 利润率仍可能只有 12x EV/EBITDA”直观展示估值逻辑之变。<\/li><li><strong>规模不再自动等于护城河：<\/strong>当支付越来越同质化，定价权、产品差异化、运营杠杆与高价值场景（跨境、B2B、资金管理、合规等）决定利润与估值。<\/li><li><strong>新战场：<\/strong>商户端需要把支付变成可盈利的服务；交易银行与司库将被 AI agent 进一步自动化。<\/li><\/ul>","advanced":"<p>支付的底层商业模型可拆为：<strong>收入 ≈ 交易规模 × 费率（take rate）<\/strong>，再减去网络/合规/技术/获客成本。高增长公司过去享有高倍数，是因为投资者假设增长会带来规模效应；现在市场更关注<strong>增长的质量与久期<\/strong>：增长是否需要高补贴？利润能否转成自由现金流？监管/利率是否压低费率？<\/p><p>与 Bain PE 报告对读：资本都在从“增长故事”转向“利润与运营证据”。另外，agentic commerce（AI 代理替用户完成支付/采购）可能改变支付分发入口：若代理掌握了选择权，支付方和商户的议价权会被重排。<\/p>","howto":"<ol><li>先读第一章“增长放缓 + 估值重置”，再按你的角色选商户/交易银行章节。<\/li><li>记住四个估值变量：增长、利润率、资本强度/现金流、风险（监管/利率）。<\/li><li>选一家支付公司，把它的收入拆成“交易量 × 费率 × 增值服务占比”，看增长来自哪里。<\/li><li>问一个反事实问题：如果费率下降 10%，它的利润和估值还能撑住吗？<\/li><\/ol>","limits":"<ul><li>2030 年 2.6 万亿美元及 5% 增速是预测，依赖利率、监管、跨境贸易与技术采用假设，可能被现实修正。<\/li><li>BCG 为支付公司/金融机构提供咨询，报告的问题设定与建议带有行业客户视角。<\/li><li>“20% 增长、50% 利润率仍是 12 倍”是说明市场定价逻辑的例子，不代表所有公司或未来必然估值。<\/li><li>支付板块异质性很高：收单、发卡、跨境、B2B 支付、基础设施的商业模型与周期不同。<\/li><\/ul>"},"related":["bain-pe-2026","state-of-ai-2026","five-forces"]},{"id":"china-shopper-2026","rank":6,"dateSort":"2026-12-10","title":"China Shopper Report 2026, Vol. 2: Navigating China’s New Retail and AI Realities","zhTitle":"中国购物者 2026：量在涨、价在跌，AI 正在改写购物路径","author":"Bain & Company × Worldpanel by Numerator","org":"Bain & Company / Worldpanel by Numerator","dateLabel":"2026 年 12 月","kind":"中国消费调查","shelves":["latest","starter","china"],"topics":["消费/零售","中国","技术/AI"],"keywords":["中国购物者","快消","FMCG","消费平替","量价","电商","O2O","零食量贩","生成式 AI","贝恩"],"difficulty":1,"access":"贝恩中国官方稿 + 中文 PDF · 免费","links":[{"label":"贝恩中国官方稿（中文）","url":"https://www.bain.cn/news_info.php?id=2221","kind":"chinese","note":"贝恩中国发布的《2026年中国购物者报告，系列二》官方中文稿。","key":"bain_china_shopper_cn"},{"label":"官方中文 PDF","url":"https://www.bain.cn/pdfs/202612090837248635.pdf","kind":"pdf","note":"贝恩中国托管的报告中文 PDF。","key":"bain_china_shopper_pdf"}],"hook":"“消费降级”太粗糙了。更准确的说法是：量还在增长，价格在跌，渠道和决策路径在重排。","memory":"看消费，先把“销售额”拆成“销量 × 平均售价”，再看渠道与决策入口；GenAI 正在成为新的货架。","facts":[["发布","2026 年 12 月（第 15 年）"],["数据","2026 年前三季度；中国城镇快消品"],["样本","4 大赛道、27 个子品类"],["原文","贝恩中国官方稿 + PDF 免费"]],"original":{"citation":"Bain & Company & Worldpanel by Numerator (2026). China Shopper Report 2026, Vol. 2: Navigating China’s New Retail and AI Realities. December 2026. 中文官方稿：《2026年中国购物者报告，系列二》。","summary":"这是 Bain 与 Worldpanel by Numerator 连续第 15 年追踪中国城镇快消品购物者的系列报告第二册。2026 年前三季度，中国城镇快消品销量增长 1.5%，但平均售价下降 1.4%，销售额仅微增 0.1%；价格降幅从一季度的 -2.5% 收窄至三季度的 -0.2%。电商与专业店（含零食量贩）继续抢占传统线下渠道，生成式 AI 开始改变消费者做购买决策的方式。","quoteZh":"2026年前三季度，中国城镇快速消费品销量增长1.5%，但平均售价下降1.4%，导致销售额仅实现0.1%的微增。","keyPoints":["范围：包装食品、饮料、个人护理、家庭护理四大赛道、27 个子品类；中国城镇快消品。","2026 年前三季度：销量 +1.5%、平均售价 -1.4%、销售额 +0.1%。","价格压力边际缓和：平均售价同比降幅从 Q1 的 -2.5% 收窄至 Q3 的 -0.2%。","渠道：电商与专业店（含零食量贩）领涨，传统线下继续失去份额；O2O 与零售格局持续演变。","生成式 AI 正在进入消费者比较、推荐与购买决策；零售商也在用 AI 改变服务方式。","企业面临“成本上升、零售价停滞、提价空间有限”的新常态，需要靠差异化产品与运营效率实现盈利增长。"]},"sections":{"question":"<p>中国消费者到底在降级、升级，还是变得更会挑？为什么很多品牌看到“销量还行”，收入和利润却起不来？AI 又在怎样改变买东西这件事？<\/p>","method":"<p>这不是社交媒体调查，而是基于<strong>零售监测/消费者面板<\/strong>的连续追踪：Bain 与 Worldpanel by Numerator 用四大赛道、27 个快消子品类、城镇家庭购买数据，拆解销量、价格、渠道与购物者行为。它的强项是可量化、可跨期比较；边界是只覆盖城镇快消品，不含服务消费、耐用品与大部分电商非快消。<\/p>","findings":"<ul><li><strong>先做一道乘法题：<\/strong>销售额 = 销量 × 平均售价。2026 年前三季度销量 +1.5%，但均价 -1.4%，两者几乎抵消，只留下 +0.1%。只看“销量涨了”会误判。<\/li><li><strong>价格战边际降温，但没结束：<\/strong>均价降幅从 Q1 的 -2.5% 收窄到 Q3 的 -0.2%，说明“消费平替”压力有所缓和，但企业仍缺提价空间。<\/li><li><strong>渠道在迁移：<\/strong>电商与专业店（含零食量贩）抢走传统线下份额；这改变的不只是“在哪卖”，还有价格带、选品、供应链与品牌曝光。<\/li><li><strong>AI 成为新入口：<\/strong>消费者开始用生成式 AI 做比较、推荐、决策辅助；如果 AI 回答“买哪个”，品牌的搜索优化/内容/口碑/产品信息结构都要重做。<\/li><\/ul>","advanced":"<p>把“量价拆分”再往下拆：价格下降可能是<strong>品类结构变化<\/strong>（卖得便宜的商品占比上升）、<strong>促销加深<\/strong>，或<strong>同品降价<\/strong>，三者含义不同。渠道变化也不能只看 GMV：新兴渠道可能带来增量用户，却拉低毛利与品牌溢价。GenAI 带来的“algorithmic shelf”可联系到 a16z 消费 AI 榜与五力模型：如果 AI 助手成为购买决策的守门人，品牌与消费者的直接关系会被平台/模型重新中介，议价权从品牌转向“分发与推荐入口”。<\/p>","howto":"<ol><li>先看中文官方稿的 4 个核心数据：销量、均价、销售额、渠道变化。<\/li><li>选一个你熟悉的品类，问：量、价、渠道、AI 决策哪一项变化最大？<\/li><li>用“销售额 = 销量 × 均价 × 渠道份额”做一张三行拆解表。<\/li><li>找国家统计局社零或一家上市消费公司财报做交叉核对；如果方向不一致，先查口径，不急着下结论。<\/li><\/ol>","limits":"<ul><li>仅覆盖中国城镇快消品；不代表性广、餐饮、服务消费、耐用品与农村市场。<\/li><li>“平均售价”受品类/渠道组合变化影响，不等于同款商品统一降价。<\/li><li>数据截止 2026 年前三季度；全年数据与第四季度促销季（双 11 等）可能改变趋势。<\/li><li>由 Bain 与数据公司联合发布，服务消费品客户；注意报告对品牌/零售商的行动建议与自身咨询业务的关系。<\/li><\/ul>"},"related":["elements-of-value","state-of-fashion-2027","bain-luxury-spring-2026","a16z-top100-7"]},{"id":"state-of-fashion-2027","rank":19,"dateSort":"2026-11-30","title":"The State of Fashion 2027: Designing the Next Wave of Growth","zhTitle":"2027 时尚业：低增长不是终点，而是重新设计增长方式","author":"The Business of Fashion × McKinsey & Company","org":"The Business of Fashion (BoF) / McKinsey & Company","dateLabel":"2026 年 11 月底 / 12 月初","kind":"年度行业展望","shelves":["latest"],"topics":["消费/零售","时尚/品牌","战略"],"keywords":["时尚","fashion","State of Fashion","BoF","麦肯锡","AI 品牌","中国品牌","出海","奢侈","新客群"],"difficulty":2,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · BoF × McKinsey","url":"https://www.mckinsey.com/~/media/mckinsey/industries/retail/our%20insights/state%20of%20fashion%202027/sof2027-pdf.pdf","kind":"pdf","note":"McKinsey 官网托管的《The State of Fashion 2027》PDF 直链。","key":"sof_2027_pdf"}],"hook":"当市场只增长低个位数时，赢家不再靠“开店 + 流量”，而是靠更清晰的目标客群、更强的品牌与产品主张——以及更低的试错成本。","memory":"低增长行业里，增长来自抢对的人、做出不同的产品，并用 AI 降低进入与试错门槛；没有清晰客群的品牌会被挤出。","facts":[["发布","2026 年 11 月底 / 12 月初（BoF × McKinsey）"],["主题","2027 年全球时尚业十大趋势"],["原文","官方 PDF 免费"],["适合","进阶 · 消费/品牌/时尚"]],"original":{"citation":"The Business of Fashion & McKinsey & Company (2026). The State of Fashion 2027: Designing the Next Wave of Growth. November/December 2026.","summary":"BoF 与 McKinsey 的年度时尚业报告（2027 版）。报告描绘的 2027 年图景是：增长温和、消费者更挑剔、竞争更拥挤；AI 让新品牌能以更低成本、更快速度出现，雄心勃勃的中国品牌正在走向国际。能够跑赢的公司，往往有清晰的目标客群和鲜明、有说服力的品牌与产品主张。报告围绕宏观经济、消费者变化、品牌/零售模式与供应链等维度给出十大趋势。","keyPoints":["2027 年行业基调：增长温和、消费者更谨慎，品牌需要重新设计增长方式而非等周期回暖。","竞争加剧：AI 工具让新品牌/新产品的进入门槛下降；中国品牌国际化成为重要变量。","赢家特征：清晰定义的目标客群、差异化的品牌与产品主张；在低增长中也能创造需求。","报告覆盖全球时尚、奢侈品、零售与供应链；上一版《State of Fashion 2026》的主题是“规则改变”（关税、AI 购物者、转售、健康等）。","2027 版是展望与战略建议，不是对 2027 年业绩的确定预测。"]},"sections":{"question":"<p>时尚业增速放缓、消费者更挑剔、新品牌不断冒出来时，成熟品牌靠什么守住份额？新进入者又靠什么撬开缺口？这份年度报告试图给 2027 年画一张“竞争地形图”。<\/p>","method":"<p>BoF × McKinsey 的年度系列结合<strong>高管调研、专家访谈、行业数据与消费者观察<\/strong>，提炼出未来一年的关键趋势。它不是单一的统计年报，而是“趋势判断 + 案例 + 建议”。2027 版发布在 2026 年 11 月底/12 月初，读者要区分：哪些是已发生的事实，哪些是对 2027 的预测。<\/p>","findings":"<ul><li><strong>低增长常态：<\/strong>行业不再普遍享受“水涨船高”；增长更多来自份额争夺、品类创新与地理扩张。<\/li><li><strong>AI 降低进入门槛：<\/strong>小品牌可以用 AI 做设计、内容、投放与客服，从 0 到 1 更快、更便宜；但这同时让市场更拥挤、注意力更分散。<\/li><li><strong>中国品牌国际化：<\/strong>从供应链效率走向品牌、设计与全球渠道，成为成熟品牌不能忽视的新竞争者。<\/li><li><strong>消费者更挑剔：<\/strong>他们愿意为真正符合自身价值观、场景与身份的产品付钱；泛化品牌更难。<\/li><li><strong>赢家公式：<\/strong>明确的目标客群 + 独特品牌/产品主张 + 更快的反馈与迭代。<\/li><\/ul>","advanced":"<p>把这份报告放进更大的消费框架：它与 Bain 的奢侈品春季更新都指向“体验、意义、谨慎消费”；与 China Shopper 2026 对读，能看到中国消费者“量在、价跌、更会挑”的共性。对品牌的战略含义是：当 AI 让供给更容易，<strong>稀缺性从“能做出来”转向“被选择”<\/strong>——品牌变成注意力与信任的压缩器。专业读者还要追问：AI 生成内容是否稀释品牌差异化？新品牌获客成本真的下降了吗？中国品牌出海如何面对关税、渠道与本地化挑战？这些是报告趋势之下的因果问题。<\/p>","howto":"<ol><li>先读 PDF 的摘要与十大趋势，挑 2 个与你行业相关的。<\/li><li>用“目标客群—价值主张—渠道—成本结构”四格，检查一家你熟悉的品牌。<\/li><li>思考 AI 让它哪一步变便宜了？哪一步反而更难（同质化、信任、获客）？<\/li><li>把 2027 版与 2026 版主题对照：哪些是被延续的趋势，哪些是新出现的？<\/li><\/ol>","limits":"<ul><li>行业展望，不是已实现结果；2027 年的增长、关税、汇率与消费情绪都可能变化。<\/li><li>报告由 BoF 与 McKinsey 发布，主要基于时尚业高管视角，样本偏大型品牌/成熟企业。<\/li><li>“AI 降低进入门槛”不等于新品牌更容易成功：分发、供应链与信任仍是门槛。<\/li><li>时尚业特定，不要把其结论直接套用于其他可选消费。<\/li><\/ul>"},"related":["china-shopper-2026","bain-luxury-spring-2026","elements-of-value"]},{"id":"world-bank-gep-2026","rank":14,"dateSort":"2026-06-11","title":"Global Economic Prospects, June 2026: Navigating a Cloudy Outlook","zhTitle":"世界经济 2026：增长降到 2.5%，别把宏观预测当背景板","author":"World Bank","org":"World Bank","dateLabel":"2026 年 6 月","kind":"宏观展望","shelves":["latest"],"topics":["宏观","风险"],"keywords":["世界银行","World Bank","GEP","Global Economic Prospects","全球增长","新兴市场","EMDE","能源冲击","债务","AI"],"difficulty":2,"access":"官方页面 · 免费","links":[{"label":"官方报告页 · World Bank","url":"https://www.worldbank.org/en/publication/global-economic-prospects","kind":"official","note":"World Bank《Global Economic Prospects》官方页面（2026 年 6 月版）。","key":"world_bank_gep"}],"hook":"2026 年全球增长预计只有 2.5%。宏观不是“背景板”：它决定利率、汇率、能源成本和你的客户敢不敢花钱。","memory":"在能源冲击与债务上升的世界里，总量增长放缓，但不同国家受影响的方式不同；读宏观要读分化和传导机制。","facts":[["发布","2026 年 6 月（World Bank）"],["主题","全球与区域增长预测、风险与政策"],["原文","官方页面免费"],["适合","进阶 · 宏观/市场进入"]],"original":{"citation":"World Bank (2026). Global Economic Prospects, June 2026: Navigating a Cloudy Outlook. Washington, DC: World Bank.","summary":"世界银行半年度《全球经济展望》的 2026 年 6 月版以“多云的前景”为标题：中东冲突推动能源价格上升，全球增长预计在 2026 年放缓至 2.5%，新兴市场和发展中经济体（EMDEs）面临疫情以来最弱的人均收入增长。风险偏向下行，包括冲突升级、商品市场扰动与地缘政治压力；更广泛的 AI 采用是潜在上行因素之一。报告也强调能源与粮食安全、通胀、财政可持续、就业与债务管理。","quoteEn":"As the Middle East conflict drives sharp energy price increases, global growth is projected to slow to 2.5 percent in 2026, with emerging market and developing economies (EMDEs) facing the weakest per capita income growth since the pandemic.","quoteZh":"中东冲突推动能源价格大幅上涨，全球增长预计在 2026 年放缓至 2.5%，新兴市场和发展中经济体面临疫情以来最弱的人均收入增长。","keyPoints":["全球增长：2026 年预计放缓至 2.5%。","增长放缓的背景包括中东冲突推动能源价格上涨，以及更广泛的地缘政治与贸易压力。","新兴市场和发展中经济体（EMDEs）的人均收入增长预计为疫情以来最弱；债务上升推高融资成本。","风险偏向下行：冲突升级、商品价格扰动、地缘政治压力；上行因素包括更广泛的 AI 采用与能源供给恢复。","政策重点：保障能源与粮食安全、控制通胀、财政可持续、就业与债务管理。"]},"sections":{"question":"<p>2026 年全球经济到底是在复苏、放缓，还是分化？对一家准备出海、融资或定价的企业来说，宏观预测该怎么用，而不是看过就忘？<\/p>","method":"<p>世界银行 GEP 是<strong>半年度全球宏观预测<\/strong>，整合各国/地区增长、通胀、贸易、商品价格与金融条件模型。它给出基准情景与风险讨论，不是确定预言。数据来源包括各国统计、国际机构与模型估算；地区预测可能因假设不同而与 IMF WEO、BIS 等有差异。<\/p>","findings":"<ul><li><strong>总量：<\/strong>全球增长预计从 2025 年的较高水平放缓到 2026 年的 2.5%；增长放缓不是“某国的问题”，而是能源冲击、贸易摩擦与不确定性的叠加。<\/li><li><strong>结构：<\/strong>能源进口国、债务高企的新兴市场承压更大；EMDE 的人均收入增长弱，意味着消费升级与减贫进程可能放缓。<\/li><li><strong>双向风险：<\/strong>下行包括冲突扩大、商品价格飙升、地缘政治；上行包括能源供给恢复、贸易改善与更广泛的 AI 采用。<\/li><li><strong>政策与融资：<\/strong>通胀、财政可持续与债务成本是 2026 年的关键词；高债务经济体的借贷成本上升会压缩投资与财政空间。<\/li><\/ul>","advanced":"<p>读宏观报告要抓<strong>传导链<\/strong>：能源价格 → 通胀与贸易条件 → 央行利率/汇率 → 企业成本与折现率 → 消费者可支配收入 → 你的销量/毛利/回款。对以能源进口为主的新兴市场，贸易条件恶化可能同时带来通胀与增长压力；对能源出口国，短期收入上升但长期依赖加剧。AI 被列为上行因素之一，但要问：AI 资本开支是否集中在少数国家/大企业？它能否转化为广泛生产率？与世界银行/BIS 等对读时，注意预测日期、覆盖范围与政策假设。<\/p>","howto":"<ol><li>先看全球增长、EMDE 人均收入与风险两部分。<\/li><li>画一条与你业务相关的传导链：能源/利率/汇率 → 成本/价格/需求 → 利润/现金流。<\/li><li>把“2.5%”换成情景：如果增长 2%、如果能源再涨 20%，你的业务哪个变量先破？<\/li><li>最后列出 3 个需要每季度跟踪的先行指标（如油价、美元、目标市场 PMI）。<\/li><\/ol>","limits":"<ul><li>这是 2026 年 6 月的预测，不是已实现数据；地缘冲突、政策与能源价格变化会快速改写。<\/li><li>全球总量掩盖国家差异：同一个 2.5% 对不同国家、行业、企业的含义完全不同。<\/li><li>世界银行有发展政策视角，关注 EMDE；对发达市场或特定行业的细节不如专门机构。<\/li><li>不要用单一宏观预测替代行业/公司分析；它应作为假设输入与压力测试的起点。<\/li><\/ul>"},"related":["iea-weo-2026","pwc-world-2050","bain-pe-2026"]},{"id":"iea-weo-2026","rank":13,"dateSort":"2026-11-19","title":"World Energy Outlook 2026","zhTitle":"全球能源展望 2026：在冲击中看情景，不要在情景里找一个数字","author":"International Energy Agency (IEA)","org":"International Energy Agency","dateLabel":"2026-11-19","kind":"年度情景报告","shelves":["latest"],"topics":["能源","宏观","风险"],"keywords":["IEA","WEO","World Energy Outlook","能源","石油","天然气","电力","太阳能","能源安全","净零","情景","CPS","STEPS","NZE"],"difficulty":3,"access":"官网摘要/部分内容免费；完整报告与数据以 IEA 条款为准","links":[{"label":"官方报告页 · IEA","url":"https://www.iea.org/reports/world-energy-outlook-2026","kind":"official","note":"IEA《World Energy Outlook 2026》官方页面。","key":"iea_weo_2026"}],"hook":"能源是所有行业的隐性资产负债表。这份报告的价值不是猜明年油价，而是把不同政策与供给假设下的未来，摆在同一张桌上。","memory":"WEO 不是“预测世界将怎样”，而是“如果政策/技术/供给这样走，会发生什么”；读情景，不读单一结论。","facts":[["发布","2026-11-19（IEA）"],["方法","多情景能源系统建模：CPS / STEPS / NZE"],["框架","能源安全、可负担性、排放与投资"],["原文","官网摘要免费；完整报告/数据受条款约束"]],"original":{"citation":"International Energy Agency (2026). World Energy Outlook 2026. IEA, Paris, 19 November 2026.","summary":"IEA 年度旗舰《世界能源展望 2026》使用最新能源数据与详细模型，在“非同寻常的不确定性”下分析能源行业可能路径。报告以当前政策情景（CPS）、既定政策情景（STEPS）与净零排放情景（NZE）等框架，考察 2026 年能源供应冲击如何影响能源安全、可负担性、政策偏好、燃料与技术组合，以及投资与排放路径。","quoteEn":"The World Energy Outlook 2026 (WEO-2026) draws on the latest energy data across all fuels and technologies, together with detailed modelling and analysis, to provide insights into potential pathways for the energy sector at a moment of extraordinary uncertainty.","quoteZh":"《世界能源展望 2026》基于各类燃料与技术的最新数据及详细建模分析，在高度不确定的时刻为能源行业的潜在路径提供洞见。","keyPoints":["三大情景：CPS（当前政策延续）、STEPS（既定政策/目标）、NZE（2050 净零路径），分别回答不同政策与技术假设下的结果。","2026 版的重要背景是能源供给冲击与地缘政治：危机是否改变政策偏好、风险认知与燃料/技术组合。","核心权衡：能源安全、可负担性、减排与投资；不同情景下油气、电力、可再生能源、核能等角色不同。","WEO 是情景分析工具，不是对某一年油价或某条技术路线的单点预测；应读假设、敏感性与政策含义。"]},"sections":{"question":"<p>能源转型会不会因为能源安全、通胀与地缘冲突而放缓？油气还值不值得投？电力、可再生能源、核能、关键矿产各会扮演什么角色？IEA 用多情景把这些争论变成可比较的条件判断。<\/p>","method":"<p>WEO 是<strong>能源系统建模与情景分析<\/strong>：把人口、经济活动、政策、技术成本、资源供给与贸易等假设输入模型，推算不同情景下的能源需求、供给、投资、价格与排放。它不是单一“权威预测”，而是用一套一致的框架比较政策选择。2026 版特别把一次重大的能源供给冲击纳入背景。<\/p>","findings":"<ul><li><strong>不确定性是主线：<\/strong>2026 年的供给冲击提醒我们，能源系统虽有一定韧性，但地缘政治可迅速改变价格、贸易流向与政策优先级。<\/li><li><strong>安全与转型不矛盾：<\/strong>不同情景都显示，能源安全、可负担性与减排之间的权衡会长期存在；危机可能让政策更重视可靠性、储备与多元化。<\/li><li><strong>电力与终端用能：<\/strong>电气化、AI 数据中心、交通与工业用能结构变化，是连接能源与产业研究的核心变量。<\/li><li><strong>投资含义：<\/strong>不同情景对油气、可再生能源、电网储能与关键矿产的资本开支需求不同；读报告要找“哪些投资在多个情景下都成立”。<\/li><\/ul>","advanced":"<p>用“<strong>情景思维三问<\/strong>”读 WEO：① 这个情景假设了什么政策、技术和价格？② 哪些结论对假设最敏感？③ 如果现实介于 STEPS 和 NZE 之间，企业该提前准备什么？能源是宏观、AI、制造与地缘政治的交汇点：AI 的算力需求最终变成电力需求，电力投资又受电网、许可与利率约束。与 World Bank GEP、PwC 2050 对读：短期宏观冲击、几十年能源转型与更长期经济格局，是不同时间尺度的三层假设，不能混成一个“未来”。<\/p>","howto":"<ol><li>先读官网摘要，了解 2026 年的核心扰动与三种情景。<\/li><li>挑一个与你行业有关的图表，记下其假设、单位与时间跨度。<\/li><li>写三行：“如果油价高/中/低，我的成本、定价、投资分别怎么变？”<\/li><li>找一份与 IEA 不同的机构能源展望，比较同一问题上的假设差异；差异本身比结论更有信息。<\/li><\/ol>","limits":"<ul><li>情景不是预测；WEO 的输出高度依赖政策、技术成本、经济增长与地缘政治假设，模型也会随新数据调整。<\/li><li>IEA 成员以主要能源消费国为主，有其制度视角与政策重点。<\/li><li>报告体量巨大、数据密集；没有模型基础的新读者容易把某个情景数字当成事实。<\/li><li>完整数据与部分报告需付费/注册；不要以二手摘要替代对原始假设的核对。<\/li><\/ul>"},"related":["world-bank-gep-2026","tech-trends-2026","pwc-world-2050"]},{"id":"pwc-ceo-survey-2026","rank":7,"dateSort":"2026-01-19","title":"PwC 2026 Global CEO Survey (29th)","zhTitle":"CEO 们到底在担心什么？一份比新闻更早的信心体温计","author":"PwC","org":"PwC","dateLabel":"2026-01-19（第 29 次）","kind":"全球调查","shelves":["latest","starter"],"topics":["战略","宏观","组织与转型"],"keywords":["CEO","PwC","普华永道","CEO Survey","信心","AI 收益","地缘政治","关税","网络安全","转型"],"difficulty":1,"access":"官方新闻稿 · 免费（完整报告可能需注册）","links":[{"label":"官方新闻稿 · PwC","url":"https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html","kind":"official","note":"PwC 第 29 次全球 CEO 调研官方新闻稿。","key":"pwc_ceo_2026"}],"hook":"CEO 的信心不预测未来，但它透露企业准备怎么花钱、怎么押注 AI、怎么应对关税与地缘政治。","memory":"仅 30% CEO 对收入增长有信心、12% 看到 AI 同时降本增收——企业的“体感”比宏观数据更冷。","facts":[["发布","2026-01-19（PwC）"],["样本","95 个国家和地区的 4,454 名 CEO"],["原文","官方新闻稿免费；完整报告可能需注册"],["适合","入门 · 商业环境与领导力"]],"original":{"citation":"PwC (2026). PwC 2026 Global CEO Survey. 29th Annual Global CEO Survey, January 19, 2026.","summary":"PwC 第 29 次全球 CEO 调研覆盖 95 个国家和地区的 4,454 名 CEO。结果显示，CEO 对公司未来 12 个月收入增长的信心降至五年低点：仅 30% 表示有信心（2025 年为 38%，2022 年为 56%）。AI 回报不均：只有 12% 的 CEO 表示 AI 已同时带来成本与收入收益；42% 把技术变革速度列为最关心的问题。地缘政治、关税与网络风险也加重了不确定性。","quoteEn":"Only three-in-ten (30%) CEOs say they are confident about revenue growth over the next 12 months—down from 38% in 2025 and 56% in 2022.","quoteZh":"仅有十分之三（30%）的 CEO 对未来 12 个月的收入增长有信心，低于 2025 年的 38% 和 2022 年的 56%。","keyPoints":["样本：4,454 名 CEO，覆盖 95 个国家和地区。","只有 30% 的 CEO 对未来 12 个月收入增长有信心，低于 2025 年的 38% 与 2022 年的 56%。","仅 12% 表示 AI 同时带来了成本与收入收益；技术变革速度是 42% CEO 最关心的问题。","其他压力：地缘政治、关税、网络安全；企业转型速度是否足够是核心焦虑。","投资流向：美国仍是全球投资首选目的地；对印度的投资兴趣同比翻倍（据新闻稿）。"]},"sections":{"question":"<p>身处一线的 CEO 们，对 2026 年增长有多大信心？他们最怕什么？AI 到底有没有带来“真金白银”？这份调查把高管体感变成了可追踪的数据。<\/p>","method":"<p>PwC 的年度 CEO 自报调查，样本 4,454 名 CEO、覆盖 95 个国家和地区。它捕捉的是<strong>主观信心与优先事项<\/strong>，不是企业实际业绩；受访 CEO 的行业/规模分布、调查时点与问题措辞都会影响结果。把它当“温度计”，不是“预言机”。<\/p>","findings":"<ul><li><strong>信心降温：<\/strong>只有 30% CEO 对收入增长有信心，比 2022 年几乎腰斩；这与地缘政治、关税、网络风险和 AI 回报不确定有关。<\/li><li><strong>AI 的“温度差”：<\/strong>大多数企业都在谈 AI，但只有 12% 的 CEO 表示 AI 同时带来了成本和收入收益；与 McKinsey 的 37% EBIT 贡献/6% 高绩效者互相印证——价值兑现比采用慢。<\/li><li><strong>技术速度成为头号焦虑：<\/strong>42% CEO 把技术变革速度列为最关心的问题。这既是威胁（被颠覆），也是组织压力（转型太慢）。<\/li><li><strong>资本去哪：<\/strong>美国仍是首选投资地，印度吸引力上升；企业在地缘不确定性中重新评估供应链与市场。<\/li><\/ul>","advanced":"<p>这张表最大的分析价值是<strong>三角验证<\/strong>：CEO 信心（PwC） + 企业 AI 回报（McKinsey） + 宏观基线（World Bank GEP）。如果 CEO 信心低但宏观预测不算崩，说明企业可能在防备的不是“衰退”，而是不确定性本身——关税、网络攻击、技术被颠覆。专业读者可把它与资本开支、招聘计划、并购公告交叉验证；如果 CEO 说谨慎但资本开支仍强，可能意味着分化：大企业/科技加码，中小企业收缩。还要注意“AI 同时带来成本与收入收益”的措辞较严：很多企业可能只有成本节省，或只有收入增长，未必两者兼得。<\/p>","howto":"<ol><li>记住三个数：<strong>30%<\/strong>（收入信心）、<strong>12%<\/strong>（AI 同时降本增收）、<strong>42%<\/strong>（最担心技术速度）。<\/li><li>读新闻稿中的其他问题：地缘、关税、网络、投资目的地。<\/li><li>用一句话写：“如果我的客户是这类 CEO，他们 2026 年会延后什么、加码什么？”<\/li><li>和 McKinsey State of AI、World Bank GEP 对照，看看高管体感与宏观/企业数据是否一致。<\/li><\/ol>","limits":"<ul><li>自报调查：信心不等于实际收入；回答可能受提问时点（2026 年 1 月）与近期新闻影响。<\/li><li>CEO 样本偏向大型企业/特定地区，不能代表中小企业或所有管理者。<\/li><li>“AI 同时带来成本与收入收益”是严格口径；12% 不代表 AI 只对 12% 企业有价值，但足见“两端都兑现”的稀缺。<\/li><li>PwC 本身为企业提供转型咨询；调查结果与其“加速转型”的建议一致，引用时注意。<\/li><\/ul>"},"related":["state-of-ai-2026","world-bank-gep-2026","wef-global-risks-2026"]},{"id":"wef-global-risks-2026","rank":21,"dateSort":"2026-01-14","title":"The Global Risks Report 2026 (21st Edition)","zhTitle":"2026 全球风险报告：别把风险当新闻，把它当成本与情景","author":"World Economic Forum","org":"World Economic Forum (WEF)","dateLabel":"2026-01-14（第 21 版）","kind":"年度风险报告","shelves":["latest"],"topics":["宏观","风险","战略"],"keywords":["WEF","世界经济论坛","全球风险","Global Risks","地缘政治","竞争时代","风险清单","情景分析","韧性"],"difficulty":2,"access":"官方页面 / PDF · 免费","links":[{"label":"官方报告页 · WEF","url":"https://www.weforum.org/publications/global-risks-report-2026/","kind":"official","note":"WEF《Global Risks Report 2026》官方页面。","key":"wef_global_risks_2026"}],"hook":"风险报告不是“末日清单”，而是提醒你：哪些看似遥远的风险，正在变成企业的成本、断供与资本开支。","memory":"风险是相互关联的；把全球风险转成企业风险，必须经过“传导链”和“先行指标”，而不是照抄排行榜。","facts":[["发布","2026-01-14（WEF，第 21 版）"],["样本","1,300+ 位全球专家与决策者"],["框架","2026 / 2028 / 2036 三个时间尺度"],["原文","官方页面 / PDF 免费"]],"original":{"citation":"World Economic Forum (2026). The Global Risks Report 2026. 21st Edition, January 14, 2026.","summary":"第 21 版《全球风险报告》基于全球风险认知调查（GRPS），收集 1,300 多位专家对当前、短期（至 2028 年）与长期（至 2036 年）风险的判断。报告以 2026 年版的“竞争时代”为背景，分析地缘政治竞争、经济、技术、社会与环境风险如何相互关联，以及这些风险对政府、企业与社会的含义。","keyPoints":["方法：全球风险认知调查（GRPS），1,300+ 位受访者，覆盖商界、政府、学界与公民社会等。","三个时间尺度：2026 年（即时）、至 2028 年（短中期）、至 2036 年（长期）；短期危机与长期结构性风险并不相同。","2026 版主线：进入“竞争时代”（The Age of Competition）；据 WEF 中文摘要，约 50% 受访者预计未来两年“动荡/风暴”，57% 对十年展望更悲观。","风险不是孤立：地缘政治、经济、技术、环境与社会风险会相互放大，产生“复合风险”。","对企业的用途：建立风险清单、情景与压力测试，而非简单照抄风险排名。"]},"sections":{"question":"<p>未来两年和十年，世界最该担心什么？这些全球风险如何传导到企业成本、供应链、资本与人才？当“风险”成为日常新闻，战略上该怎么排序？<\/p>","method":"<p>WEF 用的是<strong>专家感知调查<\/strong>：让 1,300 多位来自商界、政府、学界与公民社会的受访者，对一系列全球风险在两个时间尺度上打分并排序。它不是对发生概率的精确统计，也不是客观损失数据库；它反映的是<strong>决策者当下的风险感知<\/strong>。报告还用网络分析等方法看风险之间的相互关联。<\/p>","findings":"<ul><li><strong>短期 vs 长期：<\/strong>短期更关注地缘政治、经济与社会稳定；长期更关注环境、技术与结构性风险。2026 版的主线是“竞争时代”——合作规则变弱、地缘经济冲突上升。<\/li><li><strong>情绪更悲观：<\/strong>据 WEF 中文页摘要，约 50% 受访者预计未来两年全球前景“动荡或风暴”，十年尺度升至 57%。这不是概率，而是专家情绪。<\/li><li><strong>风险相互放大：<\/strong>例如地缘冲突推高能源/粮食价格，进而影响通胀、利率、财政与社会稳定；技术（含 AI）既能提高生产率，也带来网络安全、信息与治理风险。<\/li><li><strong>对企业的关键：<\/strong>不要试图列出一张“所有风险”的清单；要找出对自身现金流/供应链/合规影响最大、且可跟踪的 2–3 个风险。<\/li><\/ul>","advanced":"<p>把全球风险变成企业分析，需要做三步：<strong>① 传导链<\/strong>：事件 → 中间变量（能源价格、关税、网络中断、利率） → 对你的收入/成本/现金流；<strong>② 概率与影响矩阵<\/strong>：不是只看“严重性”，还要看准备度与恢复时间；<strong>③ 先行指标<\/strong>：如航运指数、关键矿产出口限制、网络保险保费、政策听证等。与 World Bank GEP 对读：GEP 给你基准增长与风险情景，WEF 帮你补足非经济风险的广度；与 McKinsey State of AI 对读：AI 既被视为生产率上行，也带来治理与安全风险。<\/p>","howto":"<ol><li>读报告的关键发现与风险排名，但只选与你行业最相关的 2 个。<\/li><li>为每个风险画一条传导链，写到对收入/成本/现金流的影响。<\/li><li>找 1 个可每周/每月观察的先行指标；没有指标的风险，很难管理。<\/li><li>最后问：如果这个风险同时发生，我们的应急资金、供应链替代与责任人是谁？<\/li><\/ol>","limits":"<ul><li>专家感知 ≠ 客观概率：受访者构成、近期新闻与问题措辞会影响排名；不能当精算依据。<\/li><li>发布于 2026-01-14；此后发生的事件可能改变风险认知与排名。<\/li><li>WEF 是多利益相关方平台，风险议题设置具有议程与倡导性。<\/li><li>全球风险到企业风险的转化需要本地数据；不要用全球排名替代自身的风险敞口评估。<\/li><\/ul>"},"related":["world-bank-gep-2026","pwc-ceo-survey-2026","iea-weo-2026"]},{"id":"bain-luxury-spring-2026","rank":20,"dateSort":"2026-07-14","title":"贝恩《2026年全球奢侈品市场研究》春季更新","zhTitle":"奢侈品 2026 春季更新：从卖商品，到经营体验与意义","author":"Bain & Company × Fondazione Altagamma","org":"Bain & Company / Fondazione Altagamma","dateLabel":"2026-07-14","kind":"行业更新","shelves":["latest"],"topics":["消费/零售","时尚/品牌"],"keywords":["奢侈品","luxury","贝恩","Altagamma","体验","个人奢侈品","中国","AI","消费降级","高端消费"],"difficulty":2,"access":"贝恩中国官方稿 · 免费","links":[{"label":"贝恩中国官方稿（中文）","url":"https://www.bain.cn/news_info.php?id=2150","kind":"chinese","note":"贝恩中国发布的《2026年全球奢侈品市场研究》春季更新官方稿。","key":"bain_luxury_spring_2026"}],"hook":"奢侈品行业最重要的变化，不是“买不买包”，而是消费者把预算从“拥有”转向“体验”，并重新问：什么值得我花这个钱？","memory":"高端消费没有简单消失：它在从商品转向体验、从炫耀转向意义；品牌需要重新证明自己的价值。","facts":[["发布","2026-07-14（Bain × Altagamma）"],["口径","2026 春季更新；个人奢侈品与整体奢侈品不同"],["原文","贝恩中国官方稿免费"],["适合","进阶 · 高端消费与品牌"]],"original":{"citation":"Bain & Company & Fondazione Altagamma (2026). Bain-Altagamma Luxury Goods Worldwide Market Study — Spring 2026 Update. July 14, 2026. 贝恩中国官方稿：《贝恩公司发布〈2026年全球奢侈品市场研究〉春季更新》。","summary":"贝恩与意大利奢侈品行业协会 Altagamma 的 2026 春季更新显示：全球奢侈品市场逐步趋稳，体验型消费增速继续超过实物商品；2026 年个人奢侈品消费预计增长 2%–4%，达到 3,650 亿–3,730 亿欧元。区域与品类分化显著，中国市场处于谨慎复苏；AI 正深度嵌入消费者决策全过程，改变发现、比较与购买路径。","keyPoints":["体验型消费增速继续超过实物商品；消费者的预算与注意力向体验、健康、旅行与自我奖赏迁移。","2026 年个人奢侈品消费预计增长 2%–4%，达 3,650 亿–3,730 亿欧元（春季更新口径）。","区域分化：中国市场谨慎复苏，消费者偏好加速迁移；不同区域/品类的表现差异扩大。","AI 深度嵌入消费者决策：从发现、比较到购买，品牌必须在“算法与内容”中获得可见性。","这是春季更新，不是秋季/全年最终报告；整体奢侈品 vs 个人奢侈品的统计口径不同。"]},"sections":{"question":"<p>“消费降级”之下，高端消费是不是不行了？为什么有些奢侈品/高端体验仍在增长？消费者的钱到底流向了哪里，品牌又该怎么重新证明价值？<\/p>","method":"<p>Bain 与 Altagamma 的年度奢侈品研究，基于市场数据、品牌/零售商访谈与消费者洞察；本次是<strong>2026 年春季更新<\/strong>，在年中修正全年判断，而不是秋季完整版。注意区分：<strong>整体奢侈品消费<\/strong>（含豪华汽车、酒店、游艇、私人飞机等体验与高价商品）与<strong>个人奢侈品<\/strong>（包、服装、珠宝、腕表、美妆等）不是一个口径。<\/p>","findings":"<ul><li><strong>不是简单的“不花钱”：<\/strong>消费者在重新分配预算——体验、健康、旅行、自我奖赏继续抢占实物商品份额。<\/li><li><strong>个人奢侈品温和增长：<\/strong>预计 2026 年增长 2%–4% 至 3,650–3,730 亿欧元；相比疫情后的高速增长，行业进入更正常的低个位数增长阶段。<\/li><li><strong>中国谨慎复苏：<\/strong>消费者偏好快速迁移、更加理性；品牌不能再假设“中国市场自动高增长”。<\/li><li><strong>AI 进入决策链：<\/strong>消费者用 AI/搜索/社交内容发现与比较，品牌面对的是“被算法推荐或被忽略”的新货架。<\/li><li><strong>品牌价值需要重证：<\/strong>当涨价不再自动被接受，品牌必须通过产品、体验、服务与文化意义说明“为什么值”。<\/li><\/ul>","advanced":"<p>奢侈品的定价权来自<strong>稀缺性 + 社会身份/文化意义 + 体验<\/strong>；当消费更谨慎，品牌容易先失去“中间层”消费者，而顶级客群仍相对稳。可以把它看作高端消费的领先指标：从“炫耀式拥有”转向“体验 + 自我价值”，与 BoF×McKinsey《State of Fashion 2027》的“低增长、挑剔消费者、品牌意义”同向。AI 的深层影响在分发：如果 AI 助手替你筛选“值得买”，品牌必须同时经营产品力、数据可见性与直接客户关系。读这类行业组织联合报告时，要记住 Altagamma 代表意大利奢侈品企业，报告带有行业倡导与品牌视角。<\/p>","howto":"<ol><li>先区分“整体奢侈品”与“个人奢侈品”两个口径，别把 1.5 万亿与 3,650 亿混在一起。<\/li><li>读官方稿里的 4 个变化：体验、个人奢侈品增速、区域（中国）、AI。<\/li><li>选一个你熟悉的品牌，问：它卖的是功能、身份、体验还是文化意义？消费者为什么现在买/不买？<\/li><li>对比《State of Fashion 2027》与《China Shopper 2026》，找三个共同趋势。<\/li><\/ol>","limits":"<ul><li>这是春季更新，后续秋季/全年数据可能修正；预测受汇率、旅游、地缘政治与消费者信心影响。<\/li><li>由 Bain 与行业组织 Altagamma 联合发布，存在行业与咨询公司的立场；不是独立学术研究。<\/li><li>“个人奢侈品”与“整体奢侈品”口径常被混用；引用数字时务必写清楚。<\/li><li>对中国市场只能说明“谨慎复苏/偏好迁移”，不宜外推成所有中国消费者的行为。<\/li><\/ul>"},"related":["state-of-fashion-2027","china-shopper-2026","elements-of-value"]},{"id":"caict-digital-economy-2025","rank":23,"dateSort":"2026-03-23","title":"中国数字经济发展研究报告（2025年）","zhTitle":"中国数字经济 59.2 万亿：先搞懂“分母”再谈机会","author":"中国信息通信研究院","org":"中国信息通信研究院（CAICT）","dateLabel":"2026 年 3 月（数据年份 2024）","kind":"中国官方研究","shelves":["latest","china"],"topics":["中国","数字经济","宏观"],"keywords":["数字经济","中国信通院","CAICT","59.2万亿","数字产业化","产业数字化","GDP","市场规模"],"difficulty":2,"access":"官方 PDF · 免费","links":[{"label":"官方 PDF · 中国信通院","url":"https://www.caict.ac.cn/kxyj/qwfb/bps/202603/P020260323736507370748.pdf","kind":"pdf","note":"中国信通院《中国数字经济发展研究报告（2025年）》官方 PDF。","key":"caict_digital_economy_pdf"}],"hook":"很多商业计划书写“中国数字经济 50 万亿，我们只要 0.1%”。先读懂这份报告，你才知道这个分母是什么、不是是什么。","memory":"数字经济规模是宏观统计口径，不是你的可服务市场；拿它当分母之前，先看定义、年份和算法。","facts":[["发布","2026 年 3 月（中国信通院）"],["数据","2024 年；连续第 11 年发布"],["原文","官方 PDF 免费"],["适合","进阶 · 中国宏观/市场测算"]],"original":{"citation":"中国信息通信研究院（2026年3月）。《中国数字经济发展研究报告（2025年）》。","summary":"中国信通院连续第 11 年发布数字经济年度报告。按信通院口径，2024 年中国数字经济规模达到 59.2 万亿元，同比名义增长 9.69%，占 GDP 比重 43.8%。报告沿用它自建的数字经济测算框架，对数字经济的规模、结构与趋势进行分析，为中国数字经济提供一套统一的规模口径。","keyPoints":["数据年份：2024 年；发布时间：2026 年 3 月；报告名《中国数字经济发展研究报告（2025年）》。","2024 年中国数字经济规模 59.2 万亿元，同比名义增长 9.69%，占 GDP 的 43.8%（信通院口径）。","连续第 11 年发布，适合看长期趋势，但跨年度/跨机构比较要注意口径变化。","“数字经济规模” ≠ “数字化支出市场” ≠ “你所在细分赛道的可服务市场（TAM）”。"]},"sections":{"question":"<p>中国数字经济到底有多大？增速还快吗？更重要的是：这个数字对做行业研究、创业或投资的人有什么用——能不能直接用它算市场机会？<\/p>","method":"<p>中国信通院自建数字经济测算框架，基于公开统计与行业数据估算数字经济规模及其占 GDP 比重。它是一份<strong>官方智库的年度研究报告<\/strong>，不是国家统计局的官方 GDP 核算，也不是企业级收入调查。由于数字经济定义宽（覆盖数字技术产业与各行业数字化部分），不同机构（信通院、中国信息通信研究院与国际组织、商业数据库）数字不可直接相加或比较。<\/p>","findings":"<ul><li><strong>规模与增速：<\/strong>按信通院口径，2024 年数字经济规模 59.2 万亿元，同比名义增长 9.69%，高于同期名义 GDP 增速，占 GDP 43.8%。<\/li><li><strong>增长引擎：<\/strong>数字经济已成为中国经济的重要组成部分；但“占比高”不等于“企业数字化都赚钱”，也不等于“数字产业就是全部”。<\/li><li><strong>连续第 11 年：<\/strong>连贯的时间序列是它的价值，适合看趋势与政策脉络；但遇到口径变化要谨慎。<\/li><li><strong>商业含义：<\/strong>它更像一个“背景分母”——帮助你在宏观层面说明数字化的重要性，而不是直接推导某个细分赛道的规模。<\/li><\/ul>","advanced":"<p>用 TAM 思维看这份报告：<strong>数字经济规模<\/strong>（宏观增加值/产出型概念） → <strong>数字化支出<\/strong>（企业/政府 IT 与转型预算） → <strong>你的细分市场 TAM<\/strong>（具体软件/服务/产品可触达收入） → <strong>SAM/SOM<\/strong>（可达与服务市场）。每一层都要重新测算，不能把 59.2 万亿元乘一个小比例就得出创业公司可及市场。专业读者还应问：这个词是“增加值”还是“营收”？数字化部分是否重复计算？名义增速与 CPI 的关系？与 CAICT《智能原生》报告对读，可以看到从“数字化规模”到“AI 原生产业”的统计与政策视角都在演进。<\/p>","howto":"<ol><li>先翻方法/定义，确认“数字经济”的口径与构成；再看 59.2 万亿、9.69%、43.8% 三个数字。<\/li><li>把这三个数字抄在纸上，然后另起一行写“我的细分市场是什么”，不要直接在这一行上乘百分比。<\/li><li>用国家统计局 GDP 数据计算 59.2 / 43.8% 对应的 GDP 基数，检查自己对“占比”的理解。<\/li><li>和另一份机构（如国际组织或咨询公司）数字对比时，先列口径差异，再比较趋势。<\/li><\/ol>","limits":"<ul><li>信通院自建口径，不是 SNA 官方统计；不要与国际组织或其他机构数字直接横比。<\/li><li>报告发布于 2026 年 3 月，数据为 2024 年，有滞后；不要当 2026 年的实时规模。<\/li><li>宏观规模不能推导具体行业/企业机会；需要自下而上的 TAM/SAM/SOM。<\/li><li>官方智库报告有政策倡导与叙事目标，注意其“数字经济重要性”的框架对结论的影响。<\/li><\/ul>"},"related":["caict-ai-native-2026","china-shopper-2026","pwc-world-2050"]}],"method":{"hero":{"eyebrow":"METHOD · 方法与渠道","title":"读报告的方法，比报告清单更值钱","lead":"拿到一份 100 页的 PDF 不等于拥有知识。真正可迁移的能力，是快速判断：它在回答什么、证据有多硬、谁有立场、这对我的决定意味着什么。下面这套方法，适用于今天知识库里的每一份报告，也适用于你未来遇到的任何一份。"},"steps":[{"n":"01","title":"先写问题，不先找报告","desc":"没有决策问题，报告就只是信息消费。先写一句“我需要决定什么”，再写三个未知。","action":"例：我们要不要进入东南亚咖啡市场？未知：单店模型、供应链、当地竞争。"},{"n":"02","title":"先看三个日期","desc":"发布日、数据日、预测年不是一回事。报告名里的年份经常是“预测年”，不是“已实现”。","action":"例：《State of Fashion 2027》在 2026 年发；《Tech Trends 2026》在 2025 年 12 月发。"},{"n":"03","title":"翻方法与样本，再信结论","desc":"问：样本是谁、多少人、何时、如何加权、是自报还是审计数据？没有方法披露，就把结论降级为观点。","action":"例：McKinsey State of AI 2026 是 1,719 人自报调查，不是 1,719 家公司的审计利润。"},{"n":"04","title":"拆“论点—证据—假设”","desc":"每个结论后面找支撑它的图表或案例；再写下它最脆弱的一个假设。","action":"例：BCG 支付报告预测 2030 年 2.6 万亿美元，依赖费率、交易量与增长假设。"},{"n":"05","title":"找反证与利益","desc":"谁写的、谁付钱、谁会因结论受益？再用官方统计、年报或另一机构数据做交叉验证。","action":"例：VC 报告看钱流，咨询报告看框架；两者都要用上市公司/官方数据校验。"},{"n":"06","title":"写一页决策备忘","desc":"把阅读变成输出：问题、证据、结论、反证、行动。写不出来，说明还没读懂。","action":"模板：因为【证据】，我认为【结论】；如果【反证/先行指标】出现，就改为【行动 B】。"}],"ladder":[{"n":"01","title":"社区线索","desc":"小红书、Reddit、公众号、LinkedIn：发现报告名、热词和从业者争论。只当线索，不当证据。"},{"n":"02","title":"机构官方入口","desc":"官网 Insights / Newsroom / Publications：核对标题、作者、发布日、许可与原文。"},{"n":"03","title":"原文 PDF 或可读存档","desc":"先读摘要、方法与核心图表。付费墙内的全文引用要谨慎；本库给出原文链接与存档。"},{"n":"04","title":"一手披露与数据","desc":"年报/招股书/财报电话会、政府统计、行业协会、海关、论文。这是校验结论的硬地面。"},{"n":"05","title":"独立交叉验证","desc":"换一家机构、换一种方法、换一组样本。找“不同的解释”，而不是只找支持自己的材料。"},{"n":"06","title":"一页决策备忘","desc":"把你的判断和反证写下来，附上数据日期与来源。离开报告后仍能使用的，才是你的知识。"}],"channels":[{"id":"ch-strategy","name":"战略与综合咨询","tag":"搭框架","links":[{"label":"McKinsey Insights","url":"https://www.mckinsey.com/featured-insights","kind":"directory","note":"McKinsey 观点与报告入口。","key":"mckinsey_insights"},{"label":"BCG Publications","url":"https://www.bcg.com/publications","kind":"directory","note":"BCG 报告与洞见入口。","key":"bcg_publications"},{"label":"贝恩中国","url":"https://www.bain.cn/","kind":"directory","note":"贝恩中国官网；可读中文新闻稿与报告解读。","key":"bain_cn_home"}],"rhythm":"持续文章 + 年度旗舰（多在 Q4–Q1）","cost":"摘要与不少报告免费；部分完整 PDF 需留邮箱","use":"行业/竞争框架、年度议题、标杆实践","caution":"同时是获客内容。读方法、样本与利益关系，不把咨询报告当独立学术证据；Bain 全球站在本环境触发人机验证，这里改用贝恩中国。"},{"id":"ch-ai","name":"AI 与技术趋势","tag":"看变化","links":[{"label":"Stanford HAI AI Index","url":"https://hai.stanford.edu/ai-index","kind":"directory","note":"AI Index 系列主页。","key":"stanford_ai_index_home"},{"label":"Menlo Ventures Reports","url":"https://menlovc.com/reports/","kind":"directory","note":"Menlo Ventures 报告列表。","key":"menlo_reports"},{"label":"官方报告页 · a16z","url":"https://a16z.com/100-gen-ai-apps-7/","kind":"official","note":"Andreessen Horowitz 第 7 版 Top 100 Gen AI Consumer Apps。","key":"a16z_top100_7"},{"label":"CB Insights Tech Trends 2026","url":"https://www.cbinsights.com/research/report/top-tech-trends-2026/","kind":"directory","note":"CB Insights 2026 技术趋势报告页。","key":"cbinsights_tech_2026"},{"label":"官方报告页 · Deloitte Insights","url":"https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends.html","kind":"official","note":"Deloitte《Tech Trends 2026》官方页面。","key":"deloitte_tech_2026"}],"rhythm":"年度 / 半年度 / 季度；技术趋势多为年末发布","cost":"报告页与部分 PDF 免费；Gartner/Forrester 等核心报告付费","use":"能力基准、企业支出、消费 AI、技术趋势","caution":"VC、咨询、投资人各有立场；流量、月活、银行卡支出、企业自报不是同一种“收入”。Gartner 官网在本环境触发验证，未列直链。"},{"id":"ch-capital","name":"资本与投资","tag":"看钱流","links":[{"label":"贝恩中国官方稿（中文）","url":"https://www.bain.cn/news_info.php?id=2112","kind":"chinese","note":"Bain 全球站对人机验证；这是贝恩中国发布的《2026年全球私募股权市场报告》官方中文稿。","key":"bain_pe_cn"},{"label":"Goldman Sachs 2026 Outlooks","url":"https://www.goldmansachs.com/insights/outlooks/2026-outlooks","kind":"directory","note":"Goldman Sachs 2026 展望集合页。","key":"gs_outlooks_2026"},{"label":"Morgan Stanley Ideas","url":"https://www.morganstanley.com/ideas","kind":"directory","note":"Morgan Stanley 研究观点入口。","key":"ms_ideas"},{"label":"BlackRock BII 2026 Outlook","url":"https://www.blackrock.com/us/individual/literature/whitepaper/bii-global-outlook-2026.pdf","kind":"pdf","note":"BlackRock Investment Institute 2026 全球展望 PDF。","key":"blackrock_bii_2026_pdf"},{"label":"KKR Outlook","url":"https://www.kkr.com/insights/outlook","kind":"directory","note":"KKR 展望页面（当前为 2027 展望）。","key":"kkr_outlook"},{"label":"Crunchbase News","url":"https://news.crunchbase.com/","kind":"directory","note":"Crunchbase 创投与私募市场数据新闻。","key":"crunchbase_news"}],"rhythm":"年度展望集中在 Q4–Q1；PE 报告多在 2 月；交易数据持续","cost":"公开摘要与部分 PDF 免费；专业数据库昂贵","use":"估值、资本周期、并购/退出、资产配置","caution":"卖方、资管与数据商都有商业利益；PitchBook 等数据库在本环境触发验证，未列直链；不要只看结论，追踪其估值假设。"},{"id":"ch-consumer","name":"消费、零售与奢侈品","tag":"看需求","links":[{"label":"贝恩中国官方稿（中文）","url":"https://www.bain.cn/news_info.php?id=2221","kind":"chinese","note":"贝恩中国发布的《2026年中国购物者报告，系列二》官方中文稿。","key":"bain_china_shopper_cn"},{"label":"官方 PDF · BoF × McKinsey","url":"https://www.mckinsey.com/~/media/mckinsey/industries/retail/our%20insights/state%20of%20fashion%202027/sof2027-pdf.pdf","kind":"pdf","note":"McKinsey 官网托管的《The State of Fashion 2027》PDF 直链。","key":"sof_2027_pdf"},{"label":"贝恩中国官方稿（中文）","url":"https://www.bain.cn/news_info.php?id=2150","kind":"chinese","note":"贝恩中国发布的《2026年全球奢侈品市场研究》春季更新官方稿。","key":"bain_luxury_spring_2026"},{"label":"NIQ Consumer Outlook 2026","url":"https://nielseniq.com/global/en/insights/report/2025/consumer-outlook-guide-to-2026/","kind":"directory","note":"NIQ 2026 消费者展望。","key":"niq_consumer_2026"},{"label":"Euromonitor 2026 趋势","url":"https://www.euromonitor.com/article/what-are-the-top-consumer-trends-in-2026","kind":"directory","note":"Euromonitor 2026 全球消费者趋势文章。","key":"euromonitor_trends_2026"},{"label":"NRF 2026 零售趋势","url":"https://nrf.com/blog/10-trends-and-predictions-for-retail-in-2026","kind":"directory","note":"美国零售联合会 2026 零售趋势与预测。","key":"nrf_2026"}],"rhythm":"年度 + 半年度 + 季度/月度面板","cost":"摘要多数免费；底层面板/数据常需付费或注册","use":"需求分层、量价、渠道、品牌与体验趋势","caution":"样本覆盖范围决定外推边界：中国城镇快消品、全球奢侈品、美国消费者不是同一个总体；联合行业组织发布的报告有倡导性。"},{"id":"ch-macro","name":"宏观、能源与风险","tag":"设基线","links":[{"label":"官方报告页 · World Bank","url":"https://www.worldbank.org/en/publication/global-economic-prospects","kind":"official","note":"World Bank《Global Economic Prospects》官方页面（2026 年 6 月版）。","key":"world_bank_gep"},{"label":"BIS Annual Economic Report 2026","url":"https://www.bis.org/publications/aer-2026","kind":"directory","note":"国际清算银行 2026 年度经济报告。","key":"bis_aer_2026"},{"label":"官方报告页 · IEA","url":"https://www.iea.org/reports/world-energy-outlook-2026","kind":"official","note":"IEA《World Energy Outlook 2026》官方页面。","key":"iea_weo_2026"},{"label":"官方报告页 · WEF","url":"https://www.weforum.org/publications/global-risks-report-2026/","kind":"official","note":"WEF《Global Risks Report 2026》官方页面。","key":"wef_global_risks_2026"}],"rhythm":"GEP 1/6 月；BIS 6 月；IEA 11 月；WEF 1 月","cost":"多数摘要/报告页免费；深度数据或完整报告可能付费","use":"增长/通胀基线、金融稳定、能源情景、风险清单","caution":"预测会修订，情景不是预测。IMF WEO 官网页在本环境返回 Access Denied，未列直链。"},{"id":"ch-china","name":"中国市场与数据","tag":"找分母","links":[{"label":"国家统计局最新发布","url":"https://www.stats.gov.cn/sj/zxfbhjd/","kind":"directory","note":"国家统计局最新发布与解读聚合页。","key":"stats_gov_cn"},{"label":"中金点睛","url":"https://www.research.cicc.com/zh_CN/home","kind":"directory","note":"中金公司研究平台；部分内容需机构账号。","key":"cicc_research"},{"label":"中信证券研究","url":"https://research.citics.com/","kind":"directory","note":"中信证券研究平台；部分内容需登录。","key":"citics_research"},{"label":"CNNIC","url":"https://www.cnnic.net.cn/","kind":"directory","note":"中国互联网络信息中心；互联网发展统计报告官方来源。","key":"cnnic"},{"label":"QuestMobile","url":"https://www.questmobile.com.cn/","kind":"directory","note":"移动互联网研究与数据报告入口。","key":"questmobile"},{"label":"艾瑞咨询","url":"https://www.iresearch.com.cn/","kind":"directory","note":"艾瑞咨询官网。","key":"iresearch"},{"label":"易观分析","url":"https://www.analysys.cn/","kind":"directory","note":"易观分析官网。","key":"analysys"}],"rhythm":"官方数据按月/季/年；商业研究持续更新","cost":"官方数据免费；券商/商业平台多需登录或付费","use":"中国宏观、行业规模、互联网/App 数据、政策","caution":"先看口径和数据年份；不要把商业机构估算当官方统计。中国信通院报告使用正文 PDF 直链，频道页在本环境会返回 412 校验。"},{"id":"ch-primary","name":"一手披露与学术","tag":"找硬证据","links":[{"label":"SEC EDGAR 全文检索","url":"https://www.sec.gov/edgar/search/","kind":"directory","note":"美国上市公司披露全文检索（10-K、S-1 等）。","key":"sec_edgar"},{"label":"HKEXnews","url":"https://www.hkexnews.hk/","kind":"directory","note":"香港交易所披露易。","key":"hkexnews"},{"label":"巨潮资讯网","url":"http://www.cninfo.com.cn/","kind":"directory","note":"中国上市公司公告披露平台。","key":"cninfo"},{"label":"NBER Working Papers","url":"https://www.nber.org/papers","kind":"directory","note":"美国国家经济研究局工作论文。","key":"nber"},{"label":"arXiv q-fin","url":"https://arxiv.org/list/q-fin/recent","kind":"directory","note":"arXiv 定量金融最新论文。","key":"arxiv_qfin"},{"label":"IDEAS/RePEc","url":"https://ideas.repec.org/","kind":"directory","note":"经济学研究论文索引。","key":"repec"}],"rhythm":"公告/财报持续；工作论文持续","cost":"免费为主；部分期刊/数据库付费","use":"公司原始披露、财务与行业结构、因果证据、方法学","caution":"公司/承销商有选择性披露；工作论文未经同行评议。SSRN 在本环境连接被重置，未列链接。"},{"id":"ch-index","name":"研报索引与社区","tag":"只做发现","links":[{"label":"发现报告","url":"https://www.fxbaogao.com/","kind":"directory","note":"中文研报聚合平台；免费额度/会员以站内为准。","key":"fxbaogao"},{"label":"慧博投研","url":"https://www.hibor.com.cn/","kind":"directory","note":"中文研报数据平台；部分服务需付费。","key":"hibor"},{"label":"东方财富研报中心","url":"https://data.eastmoney.com/report/","kind":"directory","note":"券商研报聚合页。","key":"eastmoney_reports"},{"label":"萝卜投研","url":"https://robo.datayes.com/","kind":"directory","note":"中文投研与研报平台；部分功能需登录。","key":"robo_datayes"},{"label":"199IT","url":"http://www.199it.com/","kind":"directory","note":"互联网数据资讯与报告聚合网站。","key":"199it"},{"label":"r/consulting · 行业研究方法","url":"https://www.reddit.com/r/consulting/comments/ckm63u/how_do_you_approach_industry_research/","kind":"community","note":"社区讨论帖；评论中关于一手材料的建议已在归档中核验。","key":"reddit_approach"},{"label":"r/consulting · 市场研究来源讨论","url":"https://www.reddit.com/r/consulting/comments/1i78rut/what_do_you_think_of_these_market_research_sources/","kind":"community","note":"社区讨论帖；含对“研究作坊”的个人经历，低赞、非共识。","key":"reddit_sources"},{"label":"r/consulting · Grand View 可靠性讨论","url":"https://www.reddit.com/r/consulting/comments/117asax/how_reliable_is_grand_view_research/","kind":"community","note":"社区讨论帖；评论为个人观点，不构成对厂商的质量定论。","key":"reddit_grandview"}],"rhythm":"持续；免费额度、会员、单篇付费混合","cost":"多数只做索引或摘要；完整报告可能收费","use":"发现线索、中文二手摘要、从业者讨论","caution":"只当索引：核对原机构/官方日期/原文。不要买个人代找或未授权打包；社区帖子只是样本，不是共识。小红书笔记链接因登录/过期未列，可凭标题与作者站内搜索。"}],"calendar":[{"month":"1 月","items":["WEF Global Risks Report（2026-01-14）","PwC Global CEO Survey（2026-01-19）"]},{"month":"2 月","items":["Bain Global Private Equity Report（2026 年 2 月英文版，中文稿 3 月 5 日）"]},{"month":"3 月","items":["中国信通院《中国数字经济发展研究报告（2025年）》（2026-03）"]},{"month":"4 月","items":["Stanford HAI AI Index（2026 年 4 月）","IMF WEO 春季版（官网在本环境不可达，未列直链）"]},{"month":"6 月","items":["World Bank Global Economic Prospects（2026 年 6 月）","Bain China Shopper Report 系列一"]},{"month":"7 月","items":["Bain-Altagamma 奢侈品研究春季更新（2026-07-14）"]},{"month":"8 月","items":["McKinsey State of AI（2026 年 8 月）"]},{"month":"9 月","items":["BCG Global Payments Report（2026-09-23 第一章）"]},{"month":"10 月","items":["a16z Top 100 Gen AI Consumer Apps（2026 年 10 月）","中国信通院智能原生研究报告（2026 年 10 月）"]},{"month":"11 月","items":["IEA World Energy Outlook（2026-11-19）","Menlo Ventures State of Enterprise AI（2026-11-03）","BoF × McKinsey State of Fashion（2026 年 11 月底 / 12 月初）"]},{"month":"12 月","items":["Bain China Shopper Report Vol. 2（2026 年 12 月）","Deloitte Tech Trends（下一版通常在 12 月）"]}],"sevenDay":[{"day":"Day 1","title":"行业结构","task":"读 Porter《五力模型》，选一个行业画利润池与五力；写 5 条“谁有议价权”。","reports":["five-forces"]},{"day":"Day 2","title":"战略取舍","task":"读 Porter《什么是战略？》与 BCG 增长—份额矩阵；找一家公司，判断它在做战略还是只做运营改善。","reports":["what-is-strategy","growth-share"]},{"day":"Day 3","title":"客户价值","task":"读 Bain《价值要素》与 a16z 消费 AI 榜；写出 3 个“用户愿意付钱的价值要素”与 2 个“只有流量没有付费”的反例。","reports":["elements-of-value","a16z-top100-7"]},{"day":"Day 4","title":"AI 现实检验","task":"读 McKinsey State of AI 2026 与 Stanford AI Index 2026；比较“个人提效”“采用率”与“企业 EBIT 回报”。","reports":["state-of-ai-2026","ai-index-2026"]},{"day":"Day 5","title":"中国消费","task":"读 Bain China Shopper 2026 Vol. 2；拆解量、价、渠道与 AI 购物；用国家统计局社零或一家上市公司财报交叉验证。","reports":["china-shopper-2026"]},{"day":"Day 6","title":"宏观与能源","task":"读 World Bank GEP 2026 与 IEA WEO 2026；写下你的业务最敏感的 3 个假设和 1 个反向情景。","reports":["world-bank-gep-2026","iea-weo-2026"]},{"day":"Day 7","title":"一页备忘","task":"用“问题—证据—结论—反证—行动”五栏写一页备忘；然后只保留 3–5 个官方订阅。","reports":["state-of-ai-2026","china-shopper-2026"]}],"pitfalls":[{"tag":"01","title":"把三个日期混在一起","desc":"报告年份、发布年份、数据年份经常不同。引用时写清“这份数据覆盖到什么时候”。","example":"《State of Fashion 2027》在 2026 年发布；《Tech Trends 2026》在 2025 年 12 月发布；《中国数字经济发展研究报告（2025年）》在 2026 年 3 月发布、数据为 2024 年。"},{"tag":"02","title":"把采用率当成利润","desc":"“有人用”与“公司赚钱”之间隔着流程、价格与组织。个人提效不会自动变成 EBIT。","example":"McKinsey State of AI 2026：80% 的人说个人生产力提升，但只有 37% 看到组织 EBIT 贡献，约 6% 是高绩效者。"},{"tag":"03","title":"把潜在价值或预测当成已实现","desc":"看数字时先问：这是历史统计、当期估计，还是未来情景？","example":"MGI 2015 的 IoT 预测是到 2025 年的潜在经济影响；BCG 的 2.6 万亿美元是 2030 年支付收入预测；World Bank 的 2.5% 是 2026 年预测。"},{"tag":"04","title":"把相关性、自报或利益当成因果","desc":"先看谁写的、谁付钱、谁受益；再看样本是不是自报、是不是有选择偏差。","example":"VC 报告看钱流、咨询报告看框架、行业协会看倡导； McKinsey/PwC/Bain 的调查数字都有口径，不能直接当审计事实。"},{"tag":"05","title":"把“报告作坊”与截图号当研究","desc":"漂亮封面、巨大 TAM、缺少方法说明，是低质报告的高发特征；“高收藏/高赞”也不等于可靠。","example":"r/consulting 用户批评过“research mills / research farms”与 data-mill；小红书高收藏渠道清单里，“全部免费”常已过时，部分高互动笔记带软广或引流。"}],"glossary":[{"term":"利润池","en":"Profit Pool","desc":"一个行业或价值链中，各环节合计的利润分布。五力帮你判断池子有多大、谁拿走；价值链帮你看价值如何分配。"},{"term":"TAM / SAM / SOM","en":"Market Sizing","desc":"总潜在市场 / 可服务市场 / 可获得市场。它们不是同一个数。把宏观规模乘一个百分比，通常得不出可行动的市场。"},{"term":"同比 / 环比","en":"YoY / MoM","desc":"与上年同期比 / 与上一期比。消费与零售有强季节性，看单月环比容易误判；年度或同店同比更常用。"},{"term":"名义 / 实际增长","en":"Nominal vs Real","desc":"名义增长包含价格变化；实际增长扣除通胀/价格因素。销售额增长 0.1% 而均价 -1.4%，说明“量”在扛，不是“价”在涨。"},{"term":"采用率 / 渗透率 / 付费率","en":"Adoption / Penetration / Paid Rate","desc":"有使用的人/组织占比、产品在潜在人群中的覆盖、真正付费的比例。三者不可互换，“用得多”不等于“付得多”。"},{"term":"EBITDA / EBIT","en":"Earnings Metrics","desc":"EBITDA 是息税折旧摊销前利润；EBIT 是息税前利润。它们不是现金流，也不等于利润表最终净利润。跨公司比较要统一口径。"},{"term":"单位经济","en":"Unit Economics","desc":"每单、每客户、每辆车、每家店的收入减可变成本是否赚钱。增长能不能变成利润，常常取决于单位经济，而不是规模本身。"},{"term":"估值倍数","en":"Valuation Multiple","desc":"如 EV/EBITDA、P/E、P/S。倍数由增长、利润率、资本强度、风险与利率共同决定；增长放缓时，相同利润也可能只配更低倍数。"},{"term":"互补资产","en":"Complementary Assets","desc":"要让一项技术产生回报所需的其他能力：数据、流程、组织、渠道、人才与治理。技术容易买，互补资产难复制，这正是 AI 回报分化的核心。"},{"term":"JTBD","en":"Jobs to Be Done","desc":"用户“雇佣”一个产品来完成什么任务。它和价值要素相配：价值要素问“用户在意什么”，JTBD 问“用户在什么场景下要完成什么”。"},{"term":"幸存者偏差","en":"Survivorship Bias","desc":"只看到活下来/成功的企业或案例，忽略消失的样本。读成功故事与 VC 报告时，要问分母是什么。"},{"term":"情景 / 预测 / 压力测试","en":"Scenario / Forecast / Stress Test","desc":"情景是“如果…那么…”；预测是基准判断；压力测试是极端不利条件下还能不能撑住。IEA WEO 与 WEF 风险报告更偏情景与风险，IMF/World Bank 的 WEO/GEP 更偏基准预测。"}],"audit":{"date":"2026-12-27","method":"Chrome 162 无头模式逐条加载；以最终 URL、页面标题与可见正文判定。HBR 官网当前为维护页，使用可读存档；Bain 全球站、PitchBook、Gartner 触发人机验证；McKinsey 栏目页、IMF 返回 Access Denied；SSRN 连接重置。上述链接均已替换或移除。","removed":["HBR 官网三篇原文页（维护页）→ 可读存档 + 贝恩中国中文版","Bain 全球站相关页（Cloudflare 验证）→ 贝恩中国官方稿 / PDF","McKinsey 栏目页（Access Denied）→ McKinsey 官方 PDF","IMF WEO 2026 官方页（Access Denied）→ 不列直链，宏观主读改为 World Bank GEP 2026","Gartner、PitchBook（人机验证）与 SSRN（连接重置）→ 不列直链","小红书笔记直达链接（网页登录门槛 / 1 篇已 404）→ 只保留标题、作者、日期，站内搜索","Reddit：移除 3 条正文为空或“等待版主批准”的帖子，只保留 3 条能打开且能看到内容的帖子"],"copyright":"本知识库不存储或转载付费报告全文。每条报告的「原文档案」保存规范出处、原文链接/存档、简短引文或忠实摘要与关键数据要点；完整原文请点击链接前往原机构或存档页面阅读，并遵守原机构的使用条款。"}}}</script>
+<script>(function () {
+  'use strict';
+
+  const DATA = JSON.parse(document.getElementById('kb-data').textContent);
+  const REPORTS = DATA.reports;
+  const REPORT_MAP = new Map(REPORTS.map(r => [r.id, r]));
+  const SHELF_MAP = new Map(DATA.shelves.map(s => [s.id, s]));
+  const METHOD = DATA.method;
+  const READ_KEY = 'biz-kb-read-v1';
+  const LINK_DATE = DATA.meta.asOf;
+  const ALL_LINKS = (() => {
+    const seen = new Map();
+    REPORTS.forEach(r => r.links.forEach(l => seen.set(l.url, l)));
+    METHOD.channels.forEach(ch => ch.links.forEach(l => seen.set(l.url, l)));
+    return Array.from(seen.values());
+  })();
+
+  const NAV_EN = { all: 'All reports', starter: 'Start here', classic: 'The canon', latest: 'Current signals', china: 'China focus', method: 'How to read' };
+  const DIFF = { 1: '入门', 2: '进阶', 3: '硬核' };
+  const KIND_LABEL = { official: '官方页', pdf: '官方 PDF', chinese: '官方中文', archive: '可读存档', directory: '站点入口', community: '社区帖' };
+  const SHELF_ORDER_FOR_BADGES = ['starter', 'classic', 'latest', 'china'];
+  const SHORT_TITLES = {
+    'five-forces': '五力模型', 'what-is-strategy': '什么是战略？', 'growth-share': '增长—份额矩阵', 'elements-of-value': '价值要素',
+    'state-of-ai-2026': 'State of AI 2026', 'china-shopper-2026': 'China Shopper 2026', 'pwc-ceo-survey-2026': 'PwC CEO 调查',
+    'a16z-top100-7': 'a16z 消费 AI 榜', 'ai-index-2026': 'AI Index 2026', 'world-bank-gep-2026': 'World Bank GEP 2026', 'iea-weo-2026': 'IEA WEO 2026'
+  };
+  const SECTION_META = [
+    { key: 'question', title: '它想回答什么问题' },
+    { key: 'method', title: '怎么论证：方法与证据' },
+    { key: 'findings', title: '核心结论，翻译成人话' },
+    { key: 'advanced', title: '专业加餐：放进分析框架' },
+    { key: 'howto', title: '新人怎么读：带着问题动手' },
+    { key: 'limits', title: '边界、争议与常见误读' }
+  ];
+  const ORG_ALIASES = [
+    ['Bain', '贝恩'], ['McKinsey', '麦肯锡'], ['BCG', '波士顿咨询'], ['Boston Consulting', '波士顿咨询'], ['Deloitte', '德勤'],
+    ['PwC', '普华永道'], ['World Bank', '世界银行'], ['IEA', '国际能源署'], ['WEF', '世界经济论坛'], ['World Economic Forum', '世界经济论坛'],
+    ['Stanford', '斯坦福'], ['Menlo', '门洛'], ['a16z', '安德森'], ['Altagamma', '阿尔塔伽马'], ['Business of Fashion', 'BoF'], ['Harvard Business Review', '哈佛商业评论']
+  ];
+  const ICONS = {
+    all: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>',
+    starter: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/></svg>',
+    classic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5c2.8-.8 5.2-.3 7.5 1.4 2.3-1.7 4.7-2.2 7.5-1.4v12.8c-2.8-.8-5.2-.3-7.5 1.4-2.3-1.7-4.7-2.2-7.5-1.4z"/><path d="M12 6.9v12.8"/></svg>',
+    latest: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.8L5.6 13h5.6l-1 8.2L18.4 11h-5.6z"/></svg>',
+    china: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11.1A6.5 6.5 0 0 0 5.5 9.9C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>',
+    method: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18c3.2 0 3.2-6 6.4-6s3.2-6 6.4-6"/><circle cx="5" cy="18" r="1.5"/><circle cx="18" cy="6" r="1.5"/></svg>',
+    externalSmall: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5L5 19"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    checkSmall: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg>'
+  };
+
+  // ---------- small helpers ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const normalize = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim();
+  const shortTitle = (id) => SHORT_TITLES[id] || (REPORT_MAP.get(id)?.zhTitle.split('：')[0] || id);
+  const cardDate = (r) => r.dateSort.slice(0, 7).replace('-', '.');
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // search index including Chinese aliases for institutions
+  const SEARCH_INDEX = new Map();
+  REPORTS.forEach(r => {
+    const aliases = [];
+    ORG_ALIASES.forEach(([needle, alias]) => { if (((r.org || '') + ' ' + (r.author || '')).toLowerCase().includes(needle.toLowerCase())) aliases.push(alias); });
+    const shelfNames = r.shelves.map(id => SHELF_MAP.get(id)?.name || '').join(' ');
+    SEARCH_INDEX.set(r.id, normalize([r.title, r.zhTitle, r.author, r.org, r.dateLabel, r.kind, r.hook, r.memory, ...r.topics, ...r.keywords, ...aliases, shelfNames].join(' ')));
+  });
+
+  // ---------- storage ----------
+  let readSet = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(READ_KEY) || '[]');
+    if (Array.isArray(saved)) readSet = new Set(saved.filter(id => REPORT_MAP.has(id)));
+  } catch (_) {}
+  function persistRead() { try { localStorage.setItem(READ_KEY, JSON.stringify(Array.from(readSet))); } catch (_) {} }
+
+  // ---------- state & dom ----------
+  const state = { shelf: 'all', topic: 'all', level: 'all', sort: 'recommended', query: '', currentReport: null, activeTab: 'interpretation', lastFocus: null };
+  const dom = {
+    sidebar: $('#sidebar'), sidebarScrim: $('#sidebarScrim'), menuBtn: $('#menuBtn'), sidebarClose: $('#sidebarClose'),
+    shelfNav: $('#shelfNav'), mobileShelves: $('#mobileShelves'), progressLabel: $('#progressLabel'), progressBar: $('#progressBar'), linkHealthText: $('#linkHealthText'),
+    crumbNow: $('#crumbNow'), searchWrap: $('#searchWrap'), searchInput: $('#searchInput'),
+    libraryView: $('#libraryView'), methodView: $('#methodView'), hero: $('#hero'), shelfBanner: $('#shelfBanner'),
+    resultsKicker: $('#resultsKicker'), resultsTitle: $('#resultsTitle'), resultsCount: $('#resultsCount'),
+    topicFilter: $('#topicFilter'), levelFilter: $('#levelFilter'), sortSelect: $('#sortSelect'),
+    activeFilters: $('#activeFilters'), cardsGrid: $('#cardsGrid'), emptyState: $('#emptyState'), emptyClearBtn: $('#emptyClearBtn'),
+    startReadingBtn: $('#startReadingBtn'), openMethodBtn: $('#openMethodBtn'), readNoteFive: $('#readNoteFive'),
+    reportModal: $('#reportModal'), modalBackdrop: $('#modalBackdrop'), modalPanel: $('#modalPanel'), modalCloseBtn: $('#modalCloseBtn'),
+    readToggleBtn: $('#readToggleBtn'), modalPrimaryLink: $('#modalPrimaryLink'), modalScroll: $('#modalScroll'),
+    modalShelf: $('#modalShelf'), modalKind: $('#modalKind'), modalBadges: $('#modalBadges'), modalTitle: $('#modalTitle'), modalTitleEn: $('#modalTitleEn'),
+    modalByline: $('#modalByline'), modalHook: $('#modalHook'), modalFacts: $('#modalFacts'),
+    tabInterpretation: $('#tabInterpretation'), tabOriginal: $('#tabOriginal'), panelInterpretation: $('#panelInterpretation'), panelOriginal: $('#panelOriginal'), modalRelated: $('#modalRelated')
+  };
+
+  // ---------- init content ----------
+  function buildTopicOptions() {
+    const order = ['技术/AI', '战略', '行业分析', '消费/零售', '中国', '投资/PE', '支付/金融', '宏观', '能源', '风险', '客户与增长', '时尚/品牌', '组织与转型', '数字经济', '数据素养', '资本周期', '业务组合'];
+    const counts = new Map();
+    REPORTS.forEach(r => r.topics.forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+    const sorted = Array.from(counts.keys()).sort((a, b) => {
+      const ia = order.indexOf(a), ib = order.indexOf(b);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      return counts.get(b) - counts.get(a) || a.localeCompare(b, 'zh');
+    });
+    dom.topicFilter.innerHTML = '<option value="all">全部主题</option>' + sorted.map(t => `<option value="${esc(t)}">${esc(t)} · ${counts.get(t)}</option>`).join('');
+  }
+
+  function setText(sel, text) { const el = $(sel); if (el) el.textContent = text; }
+  function updateStaticStats() {
+    setText('#statReports', String(REPORTS.length));
+    setText('#statClassic', String(REPORTS.filter(r => r.shelves.includes('classic')).length).padStart(2, '0'));
+    setText('#statLatest', String(REPORTS.filter(r => r.shelves.includes('latest')).length));
+    setText('#statLinks', String(ALL_LINKS.length));
+    dom.linkHealthText.textContent = LINK_DATE + ' · Chrome 逐条加载';
+  }
+
+  function renderNav() {
+    const navMarkup = DATA.shelves.map(s => {
+      const count = s.id === 'all' ? REPORTS.length : REPORTS.filter(r => r.shelves.includes(s.id)).length;
+      const active = state.shelf === s.id;
+      const item = `<button class="nav-item${active ? ' is-active' : ''}" type="button" data-shelf="${esc(s.id)}"${active ? ' aria-current="page"' : ''}>
+        <span class="nav-icon">${ICONS[s.id] || ''}</span>
+        <span class="nav-text"><span class="nav-name">${esc(s.name)}</span><span class="nav-en">${esc(NAV_EN[s.id] || '')}</span></span>
+        <span class="nav-count">${s.id === 'method' ? '→' : count}</span>
+      </button>`;
+      return s.id === 'method' ? '<div class="nav-divider" role="presentation"></div>' + item : item;
+    }).join('');
+    dom.shelfNav.innerHTML = navMarkup;
+    dom.mobileShelves.innerHTML = DATA.shelves.map(s => {
+      const count = s.id === 'all' ? REPORTS.length : REPORTS.filter(r => r.shelves.includes(s.id)).length;
+      return `<button class="mobile-shelf${state.shelf === s.id ? ' is-active' : ''}" type="button" data-shelf="${esc(s.id)}">${esc(s.name)}<span>${s.id === 'method' ? '→' : count}</span></button>`;
+    }).join('');
+  }
+
+  function getFilteredReports() {
+    const q = normalize(state.query);
+    let list = REPORTS.filter(r => {
+      if (state.shelf !== 'all' && !r.shelves.includes(state.shelf)) return false;
+      if (state.topic !== 'all' && !r.topics.includes(state.topic)) return false;
+      if (state.level !== 'all' && String(r.difficulty) !== String(state.level)) return false;
+      if (q && !(SEARCH_INDEX.get(r.id) || '').includes(q)) return false;
+      return true;
+    });
+    if (state.sort === 'newest') list = list.slice().sort((a, b) => b.dateSort.localeCompare(a.dateSort) || a.rank - b.rank);
+    else if (state.sort === 'easiest') list = list.slice().sort((a, b) => a.difficulty - b.difficulty || a.rank - b.rank);
+    else list = list.slice().sort((a, b) => a.rank - b.rank);
+    return list;
+  }
+
+  function renderActiveFilters() {
+    const hasQuery = !!state.query.trim();
+    const parts = [];
+    if (hasQuery) parts.push(`<span class="filter-chip">关键词：<b>${esc(state.query.trim())}</b></span>`);
+    if (state.topic !== 'all') parts.push(`<span class="filter-chip">主题：<b>${esc(state.topic)}</b></span>`);
+    if (state.level !== 'all') parts.push(`<span class="filter-chip">难度：<b>${esc(DIFF[state.level])}</b></span>`);
+    if (parts.length) parts.push('<button class="clear-filters" type="button" data-clear-filters>清除筛选</button>');
+    dom.activeFilters.innerHTML = parts.join('');
+    dom.activeFilters.hidden = parts.length === 0;
+  }
+
+  function cardHtml(r, index) {
+    const isRead = readSet.has(r.id);
+    const firstLink = r.links[0];
+    const topics = r.topics.slice(0, 2).map(t => `<span class="topic-tag">${esc(t)}</span>`).join('');
+    return `<article class="report-card${isRead ? ' is-read' : ''}" data-id="${esc(r.id)}">
+      <div class="card-top">
+        <div class="card-kind-group"><span class="kind-tag">${esc(r.kind)}</span><span class="level-pill level-${r.difficulty}">${DIFF[r.difficulty]}</span></div>
+        <span class="card-date">${esc(cardDate(r))}</span>
+      </div>
+      <h3 class="card-title"><button class="card-title-btn" id="card-title-${esc(r.id)}" type="button" data-open="${esc(r.id)}">${esc(r.zhTitle)}</button></h3>
+      <p class="card-en">${esc(r.title)}</p>
+      <p class="card-org">${esc(r.author)} · ${esc(r.org)}</p>
+      <p class="card-hook">${esc(r.hook)}</p>
+      <div class="card-bottom">
+        <div class="card-tags">${topics}</div>
+        <div class="card-actions">
+          <a class="text-link" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="打开原文：${esc(r.title)}">原文 ${ICONS.externalSmall}</a>
+          <button class="read-more" type="button" data-open="${esc(r.id)}" aria-label="阅读解读：${esc(r.zhTitle)}">读解读 ${ICONS.arrow}</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderLibrary() {
+    if (state.shelf === 'method') return;
+    const shelf = SHELF_MAP.get(state.shelf) || SHELF_MAP.get('all');
+    const isAll = state.shelf === 'all';
+    dom.hero.hidden = !isAll;
+    if (!isAll) {
+      const mark = { starter: '01', classic: '02', latest: '03', china: '04' }[shelf.id] || '';
+      dom.shelfBanner.dataset.mark = mark;
+      dom.shelfBanner.className = 'shelf-banner shelf-' + shelf.id;
+      dom.shelfBanner.innerHTML = `<p class="kicker">${esc(shelf.kicker)}</p><h2>${esc(shelf.title)}</h2><p>${esc(shelf.desc)}</p>${shelf.hint ? `<span class="shelf-hint">${esc(shelf.hint)}</span>` : ''}`;
+      dom.shelfBanner.hidden = false;
+    } else {
+      dom.shelfBanner.hidden = true;
+    }
+    dom.resultsKicker.textContent = shelf.kicker || 'THE LIBRARY';
+    dom.resultsTitle.textContent = isAll ? '全部报告' : shelf.name;
+    dom.searchWrap.hidden = false;
+    dom.searchInput.placeholder = isAll ? `搜索 ${REPORTS.length} 份报告…` : `在「${shelf.name}」中搜索…`;
+    dom.topicFilter.value = state.topic;
+    dom.levelFilter.value = state.level;
+    dom.sortSelect.value = state.sort;
+
+    const list = getFilteredReports();
+    dom.cardsGrid.innerHTML = list.map((r, i) => cardHtml(r, i)).join('');
+    dom.cardsGrid.hidden = list.length === 0;
+    dom.emptyState.hidden = list.length !== 0;
+    dom.resultsCount.textContent = `${list.length} 篇`;
+    renderActiveFilters();
+  }
+
+  function clearFilters() {
+    state.topic = 'all'; state.level = 'all'; state.query = '';
+    dom.searchInput.value = '';
+    dom.topicFilter.value = 'all'; dom.levelFilter.value = 'all';
+    renderLibrary();
+  }
+
+  function updateProgress() {
+    const n = readSet.size;
+    dom.progressLabel.textContent = `${n} / ${REPORTS.length}`;
+    dom.progressBar.style.width = `${Math.round((n / REPORTS.length) * 100)}%`;
+  }
+  function syncReadUI() {
+    updateProgress();
+    $$('.report-card', dom.cardsGrid).forEach(card => card.classList.toggle('is-read', readSet.has(card.dataset.id)));
+    if (state.currentReport) updateReadButton(REPORT_MAP.get(state.currentReport));
+  }
+  function updateReadButton(r) {
+    const isRead = readSet.has(r.id);
+    dom.readToggleBtn.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+    dom.readToggleBtn.textContent = isRead ? '✓ 已读' : '标记已读';
+  }
+  function toggleRead(id) {
+    if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
+    persistRead(); syncReadUI();
+  }
+
+  // ---------- method view ----------
+  function methodLink(el) {
+    return `<a href="${esc(el.url)}" target="_blank" rel="noopener noreferrer" title="${esc(el.note || '')}">${esc(el.label)}</a>`;
+  }
+  function methodHtml(m) {
+    const navItems = [ ['method-steps', '读法'], ['method-ladder', '来源阶梯'], ['method-channels', '渠道地图'], ['method-calendar', '发布日历'], ['method-route', '7 天路线'], ['method-traps', '常见陷阱'], ['method-glossary', '新人术语'], ['method-audit', '链接核验'] ];
+    const stepsHtml = m.steps.map(s => `<article class="step-card" data-n="${esc(s.n)}"><span class="step-no">STEP ${esc(s.n)}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><div class="step-action"><strong>马上用：</strong>${esc(s.action)}</div></article>`).join('');
+    const ladderHtml = m.ladder.map(l => `<div class="ladder-step"><div class="ladder-no">${esc(l.n)}</div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p></div>`).join('');
+    const channelsHtml = m.channels.map(ch => `<article class="channel-card" id="${esc(ch.id)}">
+      <div class="channel-head"><h3>${esc(ch.name)}</h3><span class="channel-tag">${esc(ch.tag)}</span></div>
+      <div class="channel-links">${ch.links.map(methodLink).join('')}</div>
+      <dl class="channel-meta"><dt>节奏</dt><dd>${esc(ch.rhythm)}</dd><dt>费用</dt><dd>${esc(ch.cost)}</dd><dt>用途</dt><dd>${esc(ch.use)}</dd></dl>
+      <p class="channel-caution">${esc(ch.caution)}</p>
+    </article>`).join('');
+    const calendarHtml = m.calendar.map(c => `<div class="calendar-item"><div class="calendar-month">${esc(c.month)}</div><ul class="calendar-items">${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+    const routeHtml = m.sevenDay.map(d => `<div class="route-item"><div class="route-day">${esc(d.day)}</div><div class="route-main"><h3>${esc(d.title)}</h3><p>${esc(d.task)}</p></div><div class="route-reports">${d.reports.map(id => `<button type="button" data-open="${esc(id)}">${esc(shortTitle(id))}</button>`).join('')}</div></div>`).join('');
+    const trapsHtml = m.pitfalls.map(p => `<article class="pitfall-card"><div class="pitfall-tag">${esc(p.tag)}</div><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><p class="pitfall-example">${esc(p.example)}</p></div></article>`).join('');
+    const glossaryHtml = m.glossary.map(g => `<article class="glossary-card"><h3>${esc(g.term)}</h3><p class="glossary-en">${esc(g.en)}</p><p>${esc(g.desc)}</p></article>`).join('');
+    return `
+    <div class="method-hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span>${esc(m.hero.eyebrow)}</p>
+      <h1>${esc(m.hero.title)}</h1>
+      <p>${esc(m.hero.lead)}</p>
+      <div class="method-stats">
+        <div><strong>${m.steps.length}</strong><span>步读法</span></div>
+        <div><strong>${m.channels.length}</strong><span>组渠道</span></div>
+        <div><strong>${m.glossary.length}</strong><span>个新人术语</span></div>
+        <div><strong>${ALL_LINKS.length}</strong><span>个实测外链</span></div>
+      </div>
+    </div>
+    <nav class="method-subnav" aria-label="方法目录">${navItems.map(([id, label], i) => `<button type="button" data-scroll="${id}" class="${i === 0 ? 'is-active' : ''}">${label}</button>`).join('')}</nav>
+    <section class="method-section" id="method-steps">
+      <div class="section-heading"><div><p class="eyebrow-sm">01 / READING SYSTEM</p><h2>6 步读法：把 100 页压缩成一页判断</h2></div><p>读报告不是从头翻到尾。每一步都带着一个明确的输出，读完就能拿去讨论或写进备忘录。</p></div>
+      <div class="steps-grid">${stepsHtml}</div>
+    </section>
+    <section class="method-section" id="method-ladder">
+      <div class="section-heading"><div><p class="eyebrow-sm">02 / SOURCE LADDER</p><h2>来源阶梯：先找到原文，再谈相信</h2></div><p>社区可以给你线索，机构可以给你框架，但最终能支撑决策的，是能追溯到出处的事实与数据。</p></div>
+      <div class="ladder">${ladderHtml}</div>
+    </section>
+    <section class="method-section" id="method-channels">
+      <div class="section-heading"><div><p class="eyebrow-sm">03 / CHANNEL MAP</p><h2>渠道地图：按场景，而不是按名气收藏</h2></div><p>下面只列本次在 Chrome 中实测可打开、且持续更新的入口；部分站点有访问验证或付费墙，备注写在各组里。</p></div>
+      <div class="channels-grid">${channelsHtml}</div>
+    </section>
+    <section class="method-section" id="method-calendar">
+      <div class="section-heading"><div><p class="eyebrow-sm">04 / RELEASE CALENDAR</p><h2>发布季日历：把“等报告”变成可计划的节奏</h2></div><p>按 2026 年可核验的发布期整理。机构会调整日期，实际以官网为准；固定节奏能帮你少追垃圾信息。</p></div>
+      <div class="calendar-grid">${calendarHtml}</div>
+      <p class="calendar-note">提示：同一年度报告的标题年份、发布日期与数据年份常常不同，例如《State of Fashion 2027》在 2026 年发布，《中国数字经济发展研究报告（2025年）》在 2026 年 3 月发布、数据为 2024 年。</p>
+    </section>
+    <section class="method-section" id="method-route">
+      <div class="section-heading"><div><p class="eyebrow-sm">05 / 7-DAY ROUTE</p><h2>7 天共读路线：从入门到写出一页判断</h2></div><p>每天 30–60 分钟。点右侧报告名可以直接打开解读；先自己读，再看解读。</p></div>
+      <div class="routes-list">${routeHtml}</div>
+    </section>
+    <section class="method-section" id="method-traps">
+      <div class="section-heading"><div><p class="eyebrow-sm">06 / TRAPS</p><h2>5 个常见陷阱，以及本库里的反例</h2></div><p>优秀分析的第一步，不是记住更多结论，而是少犯几个系统性错误。</p></div>
+      <div class="pitfalls-grid">${trapsHtml}</div>
+    </section>
+    <section class="method-section" id="method-glossary">
+      <div class="section-heading"><div><p class="eyebrow-sm">07 / GLOSSARY</p><h2>新人术语卡：12 个必须分清的词</h2></div><p>不需要背定义，先知道你每天会遇到的这些词分别回答什么问题。</p></div>
+      <div class="glossary-grid">${glossaryHtml}</div>
+    </section>
+    <section class="method-section" id="method-audit">
+      <div class="audit-panel">
+        <p class="eyebrow-sm" style="color:var(--gold)">08 / LINK AUDIT</p>
+        <h2>链接核验记录：为什么这些链接能点开</h2>
+        <p>${esc(m.audit.method)}</p>
+        <div class="audit-stats">
+          <div><strong>${REPORTS.length}</strong><span>份报告</span></div>
+          <div><strong>${ALL_LINKS.length}</strong><span>个唯一外链</span></div>
+          <div><strong>${m.channels.length}</strong><span>组渠道</span></div>
+          <div><strong>${m.glossary.length}</strong><span>个术语</span></div>
+        </div>
+        <div class="audit-columns">
+          <div><h3>核验方式</h3><ul><li>核验日期：${esc(m.audit.date)}；工具：Chrome 162 无头模式逐条加载。</li><li>判定标准：最终 URL、页面标题与可见正文；403/404、维护页、验证页、仅空壳页均不算可用。</li><li>所有保留外链均已至少一次在 Chrome 中加载到正常页面内容；个别站点偶发超时，重试可恢复。</li></ul></div>
+          <div><h3>已替换 / 移除</h3><ul>${m.audit.removed.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        </div>
+        <p class="audit-foot">${esc(m.audit.copyright)}</p>
+      </div>
+    </section>`;
+  }
+
+  // ---------- modal ----------
+  function sourceCardHtml(link) {
+    return `<a class="source-card" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" title="${esc(link.note || '')}">
+      <span class="source-kind kind-${esc(link.kind)}">${esc(KIND_LABEL[link.kind] || '链接')}</span>
+      <span class="source-main"><strong>${esc(link.label)}</strong><small>${esc(link.note || '')}</small></span>
+      <span class="source-go">打开 ↗</span>
+    </a>`;
+  }
+  function interpretationHtml(r) {
+    const sections = SECTION_META.map((s, i) => `<section class="interp-section"><div class="interp-num">0${i + 1}</div><div class="interp-body"><h3>${esc(s.title)}</h3><div class="prose">${r.sections[s.key]}</div></div></section>`).join('');
+    return `<div class="memory-box"><span class="memory-label">一句话记住</span><p>${esc(r.memory)}</p></div>${sections}`;
+  }
+  function originalHtml(r) {
+    const o = r.original;
+    let html = `<div class="original-top"><p class="original-label">CITATION · 原文出处</p><blockquote class="citation">${esc(o.citation)}</blockquote></div>`;
+    if (o.quoteEn || o.quoteZh) {
+      html += `<div class="orig-quote">${o.quoteEn ? `<p class="quote-en">“${esc(o.quoteEn)}”</p>` : ''}${o.quoteZh ? `<p class="quote-zh">${esc(o.quoteZh)}</p>` : ''}</div>`;
+    }
+    html += `<div class="orig-block"><h3>原文摘要 · 忠实概括</h3><p>${esc(o.summary)}</p></div>`;
+    html += `<div class="orig-block"><h3>原文要点</h3><ul class="keypoints">${o.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
+    html += `<div class="orig-block"><h3>原文链接</h3><div class="source-list">${r.links.map(sourceCardHtml).join('')}</div><p class="link-check-note">${ICONS.checkSmall} 链接已于 ${LINK_DATE} 用 Chrome 加载核验可开；如你所在网络受限，可按标题与机构检索。</p></div>`;
+    html += `<p class="original-copyright">${esc(METHOD.audit.copyright)}</p>`;
+    return html;
+  }
+  function relatedHtml(r) {
+    if (!r.related || !r.related.length) return '';
+    const chips = r.related.filter(id => REPORT_MAP.has(id)).map(id => `<button class="related-chip" type="button" data-open="${esc(id)}" data-related="1">${esc(shortTitle(id))}</button>`).join('');
+    return `<h3>关联阅读</h3><div class="related-list">${chips}</div>`;
+  }
+  function fillModal(r) {
+    dom.modalShelf.textContent = state.shelf === 'method' ? '方法与渠道' : (SHELF_MAP.get(state.shelf)?.name || '知识库');
+    dom.modalKind.textContent = r.kind;
+    const shelfBadges = SHELF_ORDER_FOR_BADGES.filter(s => r.shelves.includes(s)).map(s => `<span class="pill pill-shelf">${esc(SHELF_MAP.get(s)?.name || s)}</span>`).join('');
+    const topicBadges = r.topics.map(t => `<span class="pill">${esc(t)}</span>`).join('');
+    dom.modalBadges.innerHTML = `<span class="level-pill level-${r.difficulty}">${DIFF[r.difficulty]}</span>${shelfBadges}${topicBadges}<span class="pill pill-verified">链接实测 ${LINK_DATE}</span>`;
+    dom.modalTitle.textContent = r.zhTitle;
+    dom.modalTitleEn.textContent = r.title;
+    dom.modalByline.textContent = `${r.author} · ${r.org} · ${r.dateLabel}`;
+    dom.modalHook.textContent = r.hook;
+    dom.modalFacts.innerHTML = r.facts.map(([k, v]) => `<div class="fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const primary = r.links[0];
+    dom.modalPrimaryLink.href = primary.url;
+    dom.modalPrimaryLink.setAttribute('aria-label', `打开原文：${r.title}（新窗口）`);
+    updateReadButton(r);
+    dom.panelInterpretation.innerHTML = interpretationHtml(r);
+    dom.panelOriginal.innerHTML = originalHtml(r);
+    dom.modalRelated.innerHTML = relatedHtml(r);
+    setActiveTab('interpretation');
+  }
+  function setActiveTab(tab) {
+    state.activeTab = tab;
+    const isInterp = tab === 'interpretation';
+    dom.tabInterpretation.classList.toggle('is-active', isInterp);
+    dom.tabOriginal.classList.toggle('is-active', !isInterp);
+    dom.tabInterpretation.setAttribute('aria-selected', isInterp ? 'true' : 'false');
+    dom.tabOriginal.setAttribute('aria-selected', !isInterp ? 'true' : 'false');
+    dom.panelInterpretation.hidden = !isInterp;
+    dom.panelOriginal.hidden = isInterp;
+  }
+  function openReport(id, opts = {}) {
+    const r = REPORT_MAP.get(id);
+    if (!r) return;
+    const wasOpen = !dom.reportModal.hidden;
+    if (!wasOpen) state.lastFocus = document.activeElement;
+    state.currentReport = id;
+    fillModal(r);
+    dom.reportModal.hidden = false;
+    document.body.classList.add('modal-open');
+    closeSidebar();
+    requestAnimationFrame(() => {
+      dom.modalScroll.scrollTop = 0;
+      dom.modalCloseBtn.focus({ preventScroll: true });
+    });
+  }
+  function closeModal() {
+    if (dom.reportModal.hidden) return;
+    dom.reportModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    state.currentReport = null;
+    if (state.lastFocus && typeof state.lastFocus.focus === 'function' && document.contains(state.lastFocus)) state.lastFocus.focus({ preventScroll: true });
+    state.lastFocus = null;
+  }
+
+  // ---------- sidebar ----------
+  function openSidebar() {
+    dom.sidebar.classList.add('is-open');
+    dom.sidebarScrim.classList.add('is-visible');
+    dom.menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('nav-open');
+    dom.sidebarClose.focus({ preventScroll: true });
+  }
+  function closeSidebar() {
+    if (!dom.sidebar.classList.contains('is-open')) return;
+    dom.sidebar.classList.remove('is-open');
+    dom.sidebarScrim.classList.remove('is-visible');
+    dom.menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-open');
+  }
+
+  // ---------- shelf switching ----------
+  function setShelf(id) {
+    if (!SHELF_MAP.has(id)) return;
+    state.shelf = id;
+    state.topic = 'all'; state.level = 'all'; state.query = '';
+    state.sort = (id === 'latest' || id === 'china') ? 'newest' : 'recommended';
+    dom.searchInput.value = '';
+    dom.topicFilter.value = 'all'; dom.levelFilter.value = 'all'; dom.sortSelect.value = state.sort;
+    renderNav();
+    closeSidebar();
+    if (id === 'method') {
+      dom.libraryView.hidden = true;
+      dom.methodView.hidden = false;
+      dom.searchWrap.hidden = true;
+      dom.crumbNow.textContent = '方法与渠道';
+      document.title = '方法与渠道 · 商业分析报告知识库';
+    } else {
+      dom.libraryView.hidden = false;
+      dom.methodView.hidden = true;
+      dom.searchWrap.hidden = false;
+      dom.crumbNow.textContent = SHELF_MAP.get(id).name;
+      document.title = SHELF_MAP.get(id).name + ' · 商业分析报告知识库';
+      renderLibrary();
+    }
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  // ---------- event wiring ----------
+  function handleShelfClick(e) {
+    const btn = e.target.closest('[data-shelf]');
+    if (btn) { e.preventDefault(); setShelf(btn.dataset.shelf); }
+  }
+  dom.shelfNav.addEventListener('click', handleShelfClick);
+  dom.mobileShelves.addEventListener('click', handleShelfClick);
+  dom.menuBtn.addEventListener('click', openSidebar);
+  dom.sidebarClose.addEventListener('click', closeSidebar);
+  dom.sidebarScrim.addEventListener('click', closeSidebar);
+
+  dom.startReadingBtn.addEventListener('click', () => setShelf('starter'));
+  dom.openMethodBtn.addEventListener('click', () => setShelf('method'));
+  dom.readNoteFive.addEventListener('click', () => openReport('five-forces'));
+
+  dom.topicFilter.addEventListener('change', () => { state.topic = dom.topicFilter.value; renderLibrary(); });
+  dom.levelFilter.addEventListener('change', () => { state.level = dom.levelFilter.value; renderLibrary(); });
+  dom.sortSelect.addEventListener('change', () => { state.sort = dom.sortSelect.value; renderLibrary(); });
+  dom.searchInput.addEventListener('input', () => { state.query = dom.searchInput.value; renderLibrary(); });
+  dom.searchInput.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dom.searchInput.value) { e.preventDefault(); dom.searchInput.value = ''; state.query = ''; renderLibrary(); } });
+  dom.activeFilters.addEventListener('click', (e) => { if (e.target.closest('[data-clear-filters]')) clearFilters(); });
+  dom.emptyClearBtn.addEventListener('click', clearFilters);
+
+  dom.cardsGrid.addEventListener('click', (e) => {
+    const openEl = e.target.closest('[data-open]');
+    if (openEl) { e.preventDefault(); openReport(openEl.dataset.open); return; }
+    const card = e.target.closest('.report-card');
+    if (card && !e.target.closest('a,button')) openReport(card.dataset.id);
+  });
+
+  dom.modalCloseBtn.addEventListener('click', closeModal);
+  dom.modalBackdrop.addEventListener('click', closeModal);
+  dom.readToggleBtn.addEventListener('click', () => { if (state.currentReport) toggleRead(state.currentReport); });
+  dom.tabInterpretation.addEventListener('click', () => setActiveTab('interpretation'));
+  dom.tabOriginal.addEventListener('click', () => setActiveTab('original'));
+  dom.modalRelated.addEventListener('click', (e) => { const chip = e.target.closest('[data-open]'); if (chip) openReport(chip.dataset.open, { fromRelated: true }); });
+  dom.reportModal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    const focusables = $$('a[href], button:not([disabled])', dom.reportModal).filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dom.modalPanel)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  dom.methodView.addEventListener('click', (e) => {
+    const scrollBtn = e.target.closest('[data-scroll]');
+    if (scrollBtn) {
+      const target = document.getElementById(scrollBtn.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      $$('[data-scroll]', dom.methodView).forEach(b => b.classList.toggle('is-active', b === scrollBtn));
+      return;
+    }
+    const openEl = e.target.closest('[data-open]');
+    if (openEl) { e.preventDefault(); openReport(openEl.dataset.open); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dom.reportModal.hidden && dom.sidebar.classList.contains('is-open')) { closeSidebar(); return; }
+    if (e.key === '/' && dom.reportModal.hidden && !dom.searchWrap.hidden) {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      e.preventDefault(); dom.searchInput.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && dom.sidebar.classList.contains('is-open')) closeSidebar();
+    if (dom.reportModal.hidden) closeSidebar();
+  });
+
+  // ---------- init ----------
+  function init() {
+    buildTopicOptions();
+    updateStaticStats();
+    dom.searchInput.value = '';
+    dom.levelFilter.value = 'all';
+    dom.topicFilter.value = 'all';
+    dom.sortSelect.value = state.sort;
+    dom.methodView.innerHTML = methodHtml(METHOD);
+    renderNav();
+    renderLibrary();
+    updateProgress();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

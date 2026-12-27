@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <style>
+    .ink { fill: #2b2b2b; }
+    .coral { fill: #E8552F; }
+    .line { stroke: #2b2b2b; stroke-width: 2.4; fill: none; }
+    .lead { stroke: #B9A9A2; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; }
+    .lbl { font-family: "PingFang SC","Heiti SC",sans-serif; font-size: 20px; fill: #2b2b2b; }
+    .sub { font-family: "PingFang SC","Heiti SC",sans-serif; font-size: 16px; fill: #8b7b74; }
+    .tiny { font-family: "PingFang SC","Heiti SC",sans-serif; font-size: 15px; fill: #ffffff; }
+  </style>
+
+  <!-- 机身 -->
+  <rect x="120" y="150" width="200" height="360" rx="34" fill="#F8F1ED" stroke="#2b2b2b" stroke-width="3"/>
+  <!-- 云台臂 -->
+  <rect x="200" y="108" width="26" height="60" rx="8" fill="#D9CCC6" stroke="#2b2b2b" stroke-width="2.4"/>
+  <!-- 镜头头 -->
+  <rect x="150" y="46" width="130" height="72" rx="18" fill="#EFE4DF" stroke="#2b2b2b" stroke-width="3"/>
+  <circle cx="215" cy="82" r="22" fill="#2b2b2b"/>
+  <circle cx="215" cy="82" r="12" fill="#5B6B7A"/>
+  <circle cx="209" cy="76" r="4" fill="#cfe3f5"/>
+
+  <!-- 屏幕 -->
+  <rect x="145" y="215" width="150" height="185" rx="10" fill="#1F1F1F"/>
+  <text x="220" y="315" text-anchor="middle" class="tiny" font-size="17">屏幕</text>
+
+  <!-- 摇杆 -->
+  <circle cx="170" cy="448" r="26" fill="#ffffff" stroke="#2b2b2b" stroke-width="3"/>
+  <circle cx="170" cy="448" r="11" class="ink"/>
+  <!-- C 键 -->
+  <circle cx="252" cy="435" r="17" fill="#FFF2ED" stroke="#2b2b2b" stroke-width="2.6"/>
+  <text x="252" y="442" text-anchor="middle" font-family="PingFang SC,Heiti SC,sans-serif" font-size="17" fill="#2b2b2b" font-weight="bold">C</text>
+  <!-- 录制键 -->
+  <circle cx="252" cy="482" r="17" class="coral"/>
+  <circle cx="252" cy="482" r="7" fill="#ffffff"/>
+
+  <!-- 引出线 -->
+  <path class="lead" d="M215 82 L470 82"/>
+  <path class="lead" d="M295 300 L470 300"/>
+  <path class="lead" d="M196 448 L470 392"/>
+  <path class="lead" d="M269 435 L470 458"/>
+  <path class="lead" d="M269 482 L470 520"/>
+
+  <text x="486" y="88" class="lbl" font-weight="bold">镜头 + 三轴云台</text>
+  <text x="486" y="112" class="sub">会自己转，别用手掰</text>
+
+  <text x="486" y="306" class="lbl" font-weight="bold">2 英寸旋转屏</text>
+  <text x="486" y="330" class="sub">顺时针转 = 开机</text>
+
+  <text x="486" y="398" class="lbl" font-weight="bold">摇杆</text>
+  <text x="486" y="422" class="sub">推 = 转镜头，双击 = 回正</text>
+
+  <text x="486" y="464" class="lbl" font-weight="bold">C 键</text>
+  <text x="486" y="488" class="sub">长按 = 自定义功能</text>
+
+  <text x="486" y="526" class="lbl" font-weight="bold">录制键</text>
+  <text x="486" y="550" class="sub">红点 = 开始 / 停止</text>
+
+  <text x="120" y="546" class="sub">示意图，细节以真机为准</text>
+</svg>

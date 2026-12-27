@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520">
+  <style>
+    .lbl { font-family: "PingFang SC","Heiti SC",sans-serif; font-size: 19px; fill: #2b2b2b; }
+    .sub { font-family: "PingFang SC","Heiti SC",sans-serif; font-size: 14px; fill: #8b7b74; }
+    .arrow { stroke: #E8552F; stroke-width: 7; fill: none; stroke-linecap: round; }
+  </style>
+
+  <!-- 屏幕上盖 -->
+  <rect x="250" y="90" width="300" height="310" rx="16" fill="#1F1F1F"/>
+  <text x="400" y="255" text-anchor="middle" font-family="PingFang SC,Heiti SC,sans-serif" font-size="18" fill="#7d7d7d">取景画面</text>
+
+  <!-- 上 -->
+  <path class="arrow" d="M400 88 L400 46"/>
+  <polygon points="400,28 388,50 412,50" fill="#E8552F"/>
+  <text x="414" y="36" class="lbl" font-weight="bold">上滑</text>
+  <text x="414" y="60" class="sub">分辨率 / 帧率 / 慢动作</text>
+
+  <!-- 下 -->
+  <path class="arrow" d="M400 402 L400 444"/>
+  <polygon points="400,462 388,440 412,440" fill="#E8552F"/>
+  <text x="414" y="470" class="lbl" font-weight="bold">下滑</text>
+  <text x="414" y="494" class="sub">设置：网格 / 云台 / 声音</text>
+
+  <!-- 左 -->
+  <path class="arrow" d="M248 245 L206 245"/>
+  <polygon points="188,245 210,233 210,257" fill="#E8552F"/>
+  <text x="180" y="238" text-anchor="end" class="lbl" font-weight="bold">左滑</text>
+  <text x="180" y="262" text-anchor="end" class="sub">参数：EV / 白平衡</text>
+
+  <!-- 右 -->
+  <path class="arrow" d="M552 245 L594 245"/>
+  <polygon points="612,245 590,233 590,257" fill="#E8552F"/>
+  <text x="620" y="238" class="lbl" font-weight="bold">右滑</text>
+  <text x="620" y="262" class="sub">相册：回看 / 删除</text>
+
+  <!-- 左下角小提示 -->
+</svg>

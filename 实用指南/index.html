@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实用指南</title>
+<style>
+:root{--bg:#f7f3ed;--paper:#fffdf9;--ink:#221e1b;--muted:#6f655d;--line:#e7ddd2;--accent:#d4552d;--accent-soft:#fff0e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffaf4 0%,rgba(247,243,237,0) 100%)}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.14em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--muted);max-width:780px;margin:0}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
+.stats strong{color:var(--ink);font-size:18px}
+.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:26px 0 8px;box-shadow:0 10px 30px rgba(65,42,20,.04);display:grid;gap:14px}
+.search input{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.filters,.tag-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:#cdb9a8}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tag-row .tag-label{font-size:13px;color:var(--muted);margin-right:2px}
+.tag-row .chip{font-size:13px;padding:4px 11px}
+.result{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.reset{border:0;background:transparent;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.shelf{margin:40px 0 54px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:baseline;gap:12px}
+.section-head h2{font-size:26px;margin:0;letter-spacing:-.01em}
+.section-count{font-size:13px;color:var(--muted)}
+.section-desc{color:var(--muted);margin:6px 0 18px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;min-height:196px}
+.card:hover{transform:translateY(-2px);border-color:#d5b9a8;box-shadow:0 12px 28px rgba(65,42,20,.08)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
+.status{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+.status-maintain{background:#e8f4ee;color:#1d684d}
+.status-evergreen{background:#e8f1fa;color:#245a80}
+.status-snapshot{background:#fff2d8;color:#885810}
+.status-archived{background:#eee9e4;color:#776a60}
+.updated{color:var(--muted)}
+.card h3{margin:0;font-size:20px;line-height:1.35;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:#f5ede5;color:#7a5d4b}
+.card-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12.5px;border-top:1px dashed var(--line);padding-top:11px;margin-top:2px}
+.card-foot .source{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{color:var(--accent);font-weight:600;white-space:nowrap}
+.empty{display:block;background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted);margin:20px 0 50px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topnav{border-bottom:1px solid var(--line);background:rgba(255,253,249,.9);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.topnav .wrap{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.topnav a{color:var(--ink);font-weight:600;text-decoration:none}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:640px){.wrap{padding:0 16px}.hero{padding:38px 0 24px}.card{min-height:0}.toolbar{padding:14px;border-radius:14px}.stats{gap:14px}.section-head h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="topnav"><div class="wrap"><a href="../">← 返回 open-life-tips</a><span>实用指南</span></div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">PERSONAL KNOWLEDGE LIBRARY</div>
+  <h1>实用指南</h1>
+  <p class="lead">操作步骤、清单与工具教程：解决具体问题，照着做即可。</p>
+  <div class="stats"><span><strong>2</strong> 条内容</span><span>全站共 <strong>7</strong> 条</span></div>
+</div></header>
+<main class="wrap">
+
+<section class="shelf" id="guides">
+  <div class="section-head"><h2>实用指南</h2><span class="section-count">2 条</span></div>
+  <p class="section-desc">操作步骤、清单与工具教程：解决具体问题，照着做即可。</p>
+  <div class="cards">
+      <a class="card" href="./pocket4-使用手册/" data-shelf="实用指南" data-topics="摄影|数码|指南" data-search="pocket 4 使用手册 dji osmo pocket 4 零基础友好手册：先会用，再拍好。 公开资料与用户调研整理 常青 实用指南 摄影 数码 指南">
+        <div class="card-top">
+          <span class="status status-evergreen">常青</span>
+          <span class="updated">更新 2026-12-13</span>
+        </div>
+        <h3>Pocket 4 使用手册</h3>
+        <p>DJI Osmo Pocket 4 零基础友好手册：先会用，再拍好。</p>
+        <div class="tags"><span class="tag">摄影</span><span class="tag">数码</span><span class="tag">指南</span></div>
+        <div class="card-foot"><span class="source">公开资料与用户调研整理</span><span class="go">打开 →</span></div>
+      </a>
+      <a class="card" href="./opencode-go-dsh-mac-教程/" data-shelf="实用指南" data-topics="数码|AI|教程|DSH" data-search="opencode go × dsh mac 图文教程 从订阅 opencode go、配置 dsh mac app 到安装 go-quota 插件的中文图文教程。 自编教程（核对日期 2026-12-25；dsh 0.3.0-rc.4） 维护中 实用指南 数码 ai 教程 dsh">
+        <div class="card-top">
+          <span class="status status-maintain">维护中</span>
+          <span class="updated">更新 2026-12-25</span>
+        </div>
+        <h3>OpenCode Go × DSH Mac 图文教程</h3>
+        <p>从订阅 OpenCode Go、配置 DSH Mac App 到安装 go-quota 插件的中文图文教程。</p>
+        <div class="tags"><span class="tag">数码</span><span class="tag">AI</span><span class="tag">教程</span><span class="tag">DSH</span></div>
+        <div class="card-foot"><span class="source">自编教程（核对日期 2026-12-25；DSH 0.3.0-rc.4）</span><span class="go">打开 →</span></div>
+      </a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">由 <code>scripts/build_index.py</code> 生成 · 一个仓库，四个栏目，持续更新</div></footer>
+
+</body>
+</html>
