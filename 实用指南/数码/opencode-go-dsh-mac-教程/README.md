@@ -7,6 +7,6 @@
 - DSH 版本：0.3.0-rc.4
 - 额度插件：HynUx/dsh-plugins 的 `dsh-opencode-go-quota`（社区源码插件）
 
-在线地址：https://hynux.github.io/open-life-tips/实用指南/opencode-go-dsh-mac-教程/
+在线地址：https://hynux.github.io/open-life-tips/实用指南/数码/opencode-go-dsh-mac-教程/
 
 > 原地址 `/数码/opencode-go-dsh-mac-教程/` 保留同名跳转页，旧链接仍可访问。

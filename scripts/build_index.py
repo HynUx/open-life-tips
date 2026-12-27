@@ -44,6 +44,9 @@ SHELVES = [
     },
 ]
 SHELF_NAMES = [s["name"] for s in SHELVES]
+SHELF_GROUPS = {
+    "实用指南": ["摄影", "数码", "出行", "居家", "吃喝"],
+}
 STATUSES = ("维护中", "常青", "快照", "已归档")
 STATUS_CLASS = {
     "维护中": "status-maintain",
@@ -134,6 +137,54 @@ def _clean_topics(value) -> list[str]:
     return topics
 
 
+def _load_entry(shelf: dict, shelf_index: int, group: str, entry_dir: Path) -> dict:
+    rel = entry_dir.relative_to(ROOT)
+    meta = load_meta(entry_dir / "meta.yml")
+    for field in REQUIRED_FIELDS:
+        if field not in meta or meta[field] == "":
+            raise SiteError(f"{rel}/meta.yml 缺少字段 {field}")
+    if not isinstance(meta["title"], str) or not meta["title"].strip():
+        raise SiteError(f"{rel}/meta.yml 的 title 不能为空")
+    if not isinstance(meta["summary"], str) or not meta["summary"].strip():
+        raise SiteError(f"{rel}/meta.yml 的 summary 不能为空")
+    if not isinstance(meta["source"], str) or not meta["source"].strip():
+        raise SiteError(f"{rel}/meta.yml 的 source 不能为空")
+    status = str(meta["status"]).strip()
+    if status not in STATUSES:
+        raise SiteError(f"{rel}/meta.yml 的 status 必须是：{'、'.join(STATUSES)}")
+    updated = str(meta["updated"]).strip()
+    try:
+        date.fromisoformat(updated)
+    except ValueError as exc:
+        raise SiteError(f"{rel}/meta.yml 的 updated 不是 YYYY-MM-DD：{updated}") from exc
+    order = meta.get("order", 999)
+    if not isinstance(order, int):
+        raise SiteError(f"{rel}/meta.yml 的 order 必须是整数")
+    topics = _clean_topics(meta["topics"])
+    readme = entry_dir / "README.md"
+    if not readme.is_file() or not readme.read_text(encoding="utf-8").strip():
+        raise SiteError(f"{rel}/README.md 不存在或为空")
+    url = f"{shelf['name']}/{group}/{entry_dir.name}/" if group else f"{shelf['name']}/{entry_dir.name}/"
+    return {
+        "shelf": shelf["name"],
+        "shelf_slug": shelf["slug"],
+        "shelf_index": shelf_index,
+        "group": group,
+        "slug": entry_dir.name,
+        "path": entry_dir,
+        "rel": rel.as_posix(),
+        "url": url,
+        "title": meta["title"].strip(),
+        "summary": meta["summary"].strip(),
+        "topics": topics,
+        "source": meta["source"].strip(),
+        "status": status,
+        "version": str(meta.get("version", "")).strip(),
+        "updated": updated,
+        "order": order,
+    }
+
+
 def load_entries() -> list[dict]:
     """Load and validate every entry under the four shelves."""
     entries: list[dict] = []
@@ -141,61 +192,36 @@ def load_entries() -> list[dict]:
         shelf_dir = ROOT / shelf["name"]
         if not shelf_dir.is_dir():
             raise SiteError(f"缺少栏目目录：{shelf['name']}/")
-        for entry_dir in sorted(shelf_dir.iterdir(), key=lambda p: p.name):
-            if not entry_dir.is_dir() or entry_dir.name.startswith("."):
-                continue
-            rel = entry_dir.relative_to(ROOT)
-            meta = load_meta(entry_dir / "meta.yml")
-            for field in REQUIRED_FIELDS:
-                if field not in meta or meta[field] == "":
-                    raise SiteError(f"{rel}/meta.yml 缺少字段 {field}")
-            if not isinstance(meta["title"], str) or not meta["title"].strip():
-                raise SiteError(f"{rel}/meta.yml 的 title 不能为空")
-            if not isinstance(meta["summary"], str) or not meta["summary"].strip():
-                raise SiteError(f"{rel}/meta.yml 的 summary 不能为空")
-            if not isinstance(meta["source"], str) or not meta["source"].strip():
-                raise SiteError(f"{rel}/meta.yml 的 source 不能为空")
-            status = str(meta["status"]).strip()
-            if status not in STATUSES:
-                raise SiteError(f"{rel}/meta.yml 的 status 必须是：{'、'.join(STATUSES)}")
-            updated = str(meta["updated"]).strip()
-            try:
-                date.fromisoformat(updated)
-            except ValueError as exc:
-                raise SiteError(f"{rel}/meta.yml 的 updated 不是 YYYY-MM-DD：{updated}") from exc
-            order = meta.get("order", 999)
-            if not isinstance(order, int):
-                raise SiteError(f"{rel}/meta.yml 的 order 必须是整数")
-            topics = _clean_topics(meta["topics"])
-            readme = entry_dir / "README.md"
-            if not readme.is_file() or not readme.read_text(encoding="utf-8").strip():
-                raise SiteError(f"{rel}/README.md 不存在或为空")
-            entries.append(
-                {
-                    "shelf": shelf["name"],
-                    "shelf_slug": shelf["slug"],
-                    "shelf_index": shelf_index,
-                    "slug": entry_dir.name,
-                    "path": entry_dir,
-                    "rel": rel.as_posix(),
-                    "url": f"{shelf['name']}/{entry_dir.name}/",
-                    "title": meta["title"].strip(),
-                    "summary": meta["summary"].strip(),
-                    "topics": topics,
-                    "source": meta["source"].strip(),
-                    "status": status,
-                    "version": str(meta.get("version", "")).strip(),
-                    "updated": updated,
-                    "order": order,
-                }
-            )
-    entries.sort(
-        key=lambda e: (
-            e["shelf_index"],
-            e["order"],
-            e["title"],
-        )
-    )
+        groups = SHELF_GROUPS.get(shelf["name"])
+        if groups is not None:
+            for child in sorted(shelf_dir.iterdir(), key=lambda p: p.name):
+                if child.is_dir() and child.name not in groups:
+                    raise SiteError(
+                        f"{child.relative_to(ROOT)}/ 不是约定的主题分组；"
+                        f"{shelf['name']} 下只允许：{'、'.join(groups)}"
+                    )
+            for group in groups:
+                group_dir = shelf_dir / group
+                if not group_dir.exists():
+                    continue
+                if not group_dir.is_dir():
+                    raise SiteError(f"{group_dir.relative_to(ROOT)} 必须是目录")
+                for entry_dir in sorted(group_dir.iterdir(), key=lambda p: p.name):
+                    if not entry_dir.is_dir() or entry_dir.name.startswith("."):
+                        continue
+                    entries.append(_load_entry(shelf, shelf_index, group, entry_dir))
+        else:
+            for entry_dir in sorted(shelf_dir.iterdir(), key=lambda p: p.name):
+                if not entry_dir.is_dir() or entry_dir.name.startswith("."):
+                    continue
+                entries.append(_load_entry(shelf, shelf_index, "", entry_dir))
+
+    def sort_key(entry: dict):
+        groups = SHELF_GROUPS.get(entry["shelf"], [])
+        group_index = groups.index(entry["group"]) if groups else 0
+        return (entry["shelf_index"], group_index, entry["order"], entry["title"])
+
+    entries.sort(key=sort_key)
     return entries
 
 
@@ -249,6 +275,10 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:10px 0 12px;letter-spac
 .section-head h2{font-size:26px;margin:0;letter-spacing:-.01em}
 .section-count{font-size:13px;color:var(--muted)}
 .section-desc{color:var(--muted);margin:6px 0 18px;font-size:15px}
+.group+.group{margin-top:28px}
+.group-head{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.group-head h3{font-size:18px;line-height:1.4;margin:0}
+.group-count{font-size:12px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;min-height:196px}
 .card:hover{transform:translateY(-2px);border-color:#d5b9a8;box-shadow:0 12px 28px rgba(65,42,20,.08)}
@@ -384,17 +414,36 @@ def build_home_html(entries: list[dict]) -> str:
 </div></div>"""
 
     sections = []
-    for shelf, group in _shelf_map(entries):
-        group = [e for e in group if e["status"] != "已归档"]
-        if not group:
+    for shelf, shelf_entries in _shelf_map(entries):
+        active_entries = [e for e in shelf_entries if e["status"] != "已归档"]
+        if not active_entries:
             continue
-        cards = "".join(_card_html(e, e["url"]) for e in group)
+        groups_cfg = SHELF_GROUPS.get(shelf["name"])
+        if groups_cfg:
+            blocks = []
+            for group_name in groups_cfg:
+                group_items = [e for e in active_entries if e["group"] == group_name]
+                if not group_items:
+                    continue
+                cards = "".join(_card_html(e, e["url"]) for e in group_items)
+                blocks.append(
+                    f"""
+    <div class="group" data-group="{_esc(group_name)}">
+      <div class="group-head"><h3>{_esc(group_name)}</h3><span class="group-count">{len(group_items)} 条</span></div>
+      <div class="cards">{cards}
+      </div>
+    </div>"""
+                )
+            body = "".join(blocks)
+        else:
+            cards = "".join(_card_html(e, e["url"]) for e in active_entries)
+            body = f"""
+    <div class="cards">{cards}
+    </div>"""
         sections.append(
             f"""<section class="shelf" id="{_esc(shelf['slug'])}" data-section="{_esc(shelf['name'])}">
-  <div class="section-head"><h2>{_esc(shelf['name'])}</h2><span class="section-count">{len(group)} 条</span></div>
-  <p class="section-desc">{_esc(shelf['description'])}</p>
-  <div class="cards">{cards}
-  </div>
+  <div class="section-head"><h2>{_esc(shelf['name'])}</h2><span class="section-count">{len(active_entries)} 条</span></div>
+  <p class="section-desc">{_esc(shelf['description'])}</p>{body}
 </section>"""
         )
     if archived:
@@ -419,6 +468,7 @@ def build_home_html(entries: list[dict]) -> str:
   var empty = document.getElementById('empty');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('.shelf'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
   var shelfButtons = Array.prototype.slice.call(document.querySelectorAll('[data-shelf-filter]'));
   var tagButtons = Array.prototype.slice.call(document.querySelectorAll('[data-tag]'));
   var activeShelf = 'all';
@@ -438,6 +488,9 @@ def build_home_html(entries: list[dict]) -> str:
       var visible = shelfOk && tagOk && textOk;
       card.hidden = !visible;
       if (visible) shown += 1;
+    }});
+    groups.forEach(function (group) {{
+      group.hidden = !group.querySelector('.card:not([hidden])');
     }});
     sections.forEach(function (section) {{
       section.hidden = !section.querySelector('.card:not([hidden])');
@@ -500,18 +553,61 @@ def build_home_html(entries: list[dict]) -> str:
 
 
 def build_shelf_html(shelf: dict, entries: list[dict], all_count: int) -> str:
-    group = [e for e in entries if e["shelf"] == shelf["name"] and e["status"] != "已归档"]
-    archived = [e for e in entries if e["shelf"] == shelf["name"] and e["status"] == "已归档"]
-    cards = "".join(_card_html(e, f"./{e['slug']}/") for e in group + archived)
+    shelf_entries = [e for e in entries if e["shelf"] == shelf["name"]]
+    active = [e for e in shelf_entries if e["status"] != "已归档"]
+    archived = [e for e in shelf_entries if e["status"] == "已归档"]
+
+    def from_shelf(e: dict) -> str:
+        return "./" + e["url"].split("/", 1)[1]
+
+    groups_cfg = SHELF_GROUPS.get(shelf["name"])
+    if groups_cfg:
+        blocks = []
+        for group_name in groups_cfg:
+            group_items = [e for e in active if e["group"] == group_name]
+            if not group_items:
+                continue
+            cards = "".join(_card_html(e, from_shelf(e)) for e in group_items)
+            blocks.append(
+                f"""
+    <div class="group" data-group="{_esc(group_name)}">
+      <div class="group-head"><h3>{_esc(group_name)}</h3><span class="group-count">{len(group_items)} 条</span></div>
+      <div class="cards">{cards}
+      </div>
+    </div>"""
+            )
+        body = "".join(blocks)
+    else:
+        cards = "".join(_card_html(e, from_shelf(e)) for e in active)
+        body = f"""
+    <div class="cards">{cards}
+    </div>"""
+    if archived:
+        cards = "".join(_card_html(e, from_shelf(e)) for e in archived)
+        body += f"""
+    <div class="group" data-group="已归档">
+      <div class="group-head"><h3>已归档</h3><span class="group-count">{len(archived)} 条</span></div>
+      <div class="cards">{cards}
+      </div>
+    </div>"""
     sections_html = f"""<section class="shelf" id="{_esc(shelf['slug'])}">
-  <div class="section-head"><h2>{_esc(shelf['name'])}</h2><span class="section-count">{len(group) + len(archived)} 条</span></div>
-  <p class="section-desc">{_esc(shelf['description'])}</p>
-  <div class="cards">{cards}
-  </div>
+  <div class="section-head"><h2>{_esc(shelf['name'])}</h2><span class="section-count">{len(shelf_entries)} 条</span></div>
+  <p class="section-desc">{_esc(shelf['description'])}</p>{body}
 </section>"""
-    stats = f"""<div class="stats"><span><strong>{len(group) + len(archived)}</strong> 条内容</span><span>全站共 <strong>{all_count}</strong> 条</span></div>"""
+    stats = f"""<div class="stats"><span><strong>{len(shelf_entries)}</strong> 条内容</span><span>全站共 <strong>{all_count}</strong> 条</span></div>"""
     topnav = f"""<div class="topnav"><div class="wrap"><a href="../">← 返回 open-life-tips</a><span>{_esc(shelf['name'])}</span></div></div>"""
     return _catalog_page(shelf["name"], shelf["description"], stats, topnav, "", sections_html)
+
+
+def _readme_table(items: list[dict], from_shelf: bool = False) -> list[str]:
+    lines = ["| 条目 | 说明 | 主题 | 状态 | 更新 |", "|---|---|---|---|---|"]
+    for e in items:
+        link = ("./" + e["url"].split("/", 1)[1]) if from_shelf else f"./{e['url']}"
+        lines.append(
+            f"| [{e['title']}]({link}) | {e['summary']} | {'、'.join(e['topics'])} | {e['status']} | {e['updated']} |"
+        )
+    lines.append("")
+    return lines
 
 
 def build_root_readme(entries: list[dict]) -> str:
@@ -527,27 +623,26 @@ def build_root_readme(entries: list[dict]) -> str:
         "## 目录",
         "",
     ]
-    for shelf, group in _shelf_map(entries):
-        if not group:
+    for shelf, shelf_entries in _shelf_map(entries):
+        if not shelf_entries:
             continue
-        lines += [
-            f"### [{shelf['name']}](./{shelf['name']}/)",
-            "",
-            shelf["description"],
-            "",
-            "| 条目 | 说明 | 主题 | 状态 | 更新 |",
-            "|---|---|---|---|---|",
-        ]
-        for e in group:
-            lines.append(
-                f"| [{e['title']}](./{e['url']}) | {e['summary']} | {'、'.join(e['topics'])} | {e['status']} | {e['updated']} |"
-            )
-        lines.append("")
+        lines += [f"### [{shelf['name']}](./{shelf['name']}/)", "", shelf["description"], ""]
+        groups_cfg = SHELF_GROUPS.get(shelf["name"])
+        if groups_cfg:
+            for group_name in groups_cfg:
+                group_items = [e for e in shelf_entries if e["group"] == group_name]
+                if not group_items:
+                    continue
+                lines += [f"#### {group_name}", ""]
+                lines += _readme_table(group_items)
+        else:
+            lines += _readme_table(shelf_entries)
     lines += [
         "## 约定",
         "",
         "- 一级目录固定为四个内容栏目：`实用指南`、`专题手册`、`报告与趋势`、`阅读笔记`；主题写进 `meta.yml` 的 `topics`，不再新建主题一级目录。",
-        "- 每个条目固定为 `栏目/条目/` 两层，至少包含 `meta.yml` 与 `README.md`；网页型内容再放 `index.html`，附件放 `files/`。只有 README 的条目由脚本生成阅读页。",
+        "- `实用指南/` 先按生活主题分组：`实用指南/<主题>/<条目>/`（摄影、数码、出行、居家、吃喝）；`专题手册/`、`报告与趋势/`、`阅读笔记/` 为 `栏目/<条目>/`。",
+        "- 每个条目至少包含 `meta.yml` 与 `README.md`；网页型内容再放 `index.html`，附件放 `files/`。只有 README 的条目由脚本生成阅读页。",
         "- 生命周期写进 `meta.yml` 的 `status`（`维护中` / `常青` / `快照` / `已归档`），不建 `归档/` 目录，不改原 URL。",
         "- 新增条目、更新内容或调整分类后，运行 `python3 scripts/build_index.py && python3 scripts/check_site.py`，提交并推送 `main`。",
         "- 给人和 Agent 的完整发布规则见 [AGENTS.md](./AGENTS.md)，新增条目可用 `python3 scripts/new_entry.py` 生成骨架。",
@@ -557,6 +652,7 @@ def build_root_readme(entries: list[dict]) -> str:
         "```bash",
         "python3 -m pip install -r requirements.txt",
         "python3 scripts/new_entry.py --shelf 阅读笔记 --slug 我的笔记 --title '我的笔记' --summary '一句话说明'",
+        "python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 拍摄笔记 --title '拍摄笔记' --summary '一句话说明'",
         "python3 scripts/build_index.py",
         "python3 scripts/check_site.py",
         "```",
@@ -568,7 +664,7 @@ def build_root_readme(entries: list[dict]) -> str:
 
 
 def build_shelf_readme(shelf: dict, entries: list[dict]) -> str:
-    group = [e for e in entries if e["shelf"] == shelf["name"]]
+    shelf_entries = [e for e in entries if e["shelf"] == shelf["name"]]
     lines = [
         f"# {shelf['name']}",
         "",
@@ -579,15 +675,19 @@ def build_shelf_readme(shelf: dict, entries: list[dict]) -> str:
         "[← 返回总目录](../README.md)",
         "",
     ]
-    if not group:
+    if not shelf_entries:
         lines += ["> 暂无条目。", ""]
         return "\n".join(lines)
-    lines += ["| 条目 | 说明 | 主题 | 状态 | 更新 |", "|---|---|---|---|---|"]
-    for e in group:
-        lines.append(
-            f"| [{e['title']}](./{e['slug']}/) | {e['summary']} | {'、'.join(e['topics'])} | {e['status']} | {e['updated']} |"
-        )
-    lines.append("")
+    groups_cfg = SHELF_GROUPS.get(shelf["name"])
+    if groups_cfg:
+        for group_name in groups_cfg:
+            group_items = [e for e in shelf_entries if e["group"] == group_name]
+            if not group_items:
+                continue
+            lines += [f"### {group_name}", ""]
+            lines += _readme_table(group_items, from_shelf=True)
+    else:
+        lines += _readme_table(shelf_entries, from_shelf=True)
     return "\n".join(lines)
 
 

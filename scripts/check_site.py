@@ -19,8 +19,8 @@ from build_index import ROOT, SHELF_NAMES, SiteError, load_entries
 
 LEGACY_DIRS = {"摄影", "数码"}
 LEGACY_REDIRECTS = {
-    "摄影/pocket4-使用手册/index.html": "../../实用指南/pocket4-使用手册/",
-    "数码/opencode-go-dsh-mac-教程/index.html": "../../实用指南/opencode-go-dsh-mac-教程/",
+    "摄影/pocket4-使用手册/index.html": "../../实用指南/摄影/pocket4-使用手册/",
+    "数码/opencode-go-dsh-mac-教程/index.html": "../../实用指南/数码/opencode-go-dsh-mac-教程/",
 }
 ALLOWED_TOP_DIRS = set(SHELF_NAMES) | LEGACY_DIRS | {"scripts", ".github"}
 ALLOWED_TOP_FILES = {

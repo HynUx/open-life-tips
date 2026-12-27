@@ -12,10 +12,17 @@
 
 操作步骤、清单与工具教程：解决具体问题，照着做即可。
 
+#### 摄影
+
 | 条目 | 说明 | 主题 | 状态 | 更新 |
 |---|---|---|---|---|
-| [Pocket 4 使用手册](./实用指南/pocket4-使用手册/) | DJI Osmo Pocket 4 零基础友好手册：先会用，再拍好。 | 摄影、数码、指南 | 常青 | 2026-12-13 |
-| [OpenCode Go × DSH Mac 图文教程](./实用指南/opencode-go-dsh-mac-教程/) | 从订阅 OpenCode Go、配置 DSH Mac App 到安装 go-quota 插件的中文图文教程。 | 数码、AI、教程、DSH | 维护中 | 2026-12-25 |
+| [Pocket 4 使用手册](./实用指南/摄影/pocket4-使用手册/) | DJI Osmo Pocket 4 零基础友好手册：先会用，再拍好。 | 摄影、数码、指南 | 常青 | 2026-12-13 |
+
+#### 数码
+
+| 条目 | 说明 | 主题 | 状态 | 更新 |
+|---|---|---|---|---|
+| [OpenCode Go × DSH Mac 图文教程](./实用指南/数码/opencode-go-dsh-mac-教程/) | 从订阅 OpenCode Go、配置 DSH Mac App 到安装 go-quota 插件的中文图文教程。 | 数码、AI、教程、DSH | 维护中 | 2026-12-25 |
 
 ### [专题手册](./专题手册/)
 
@@ -46,7 +53,8 @@
 ## 约定
 
 - 一级目录固定为四个内容栏目：`实用指南`、`专题手册`、`报告与趋势`、`阅读笔记`；主题写进 `meta.yml` 的 `topics`，不再新建主题一级目录。
-- 每个条目固定为 `栏目/条目/` 两层，至少包含 `meta.yml` 与 `README.md`；网页型内容再放 `index.html`，附件放 `files/`。只有 README 的条目由脚本生成阅读页。
+- `实用指南/` 先按生活主题分组：`实用指南/<主题>/<条目>/`（摄影、数码、出行、居家、吃喝）；`专题手册/`、`报告与趋势/`、`阅读笔记/` 为 `栏目/<条目>/`。
+- 每个条目至少包含 `meta.yml` 与 `README.md`；网页型内容再放 `index.html`，附件放 `files/`。只有 README 的条目由脚本生成阅读页。
 - 生命周期写进 `meta.yml` 的 `status`（`维护中` / `常青` / `快照` / `已归档`），不建 `归档/` 目录，不改原 URL。
 - 新增条目、更新内容或调整分类后，运行 `python3 scripts/build_index.py && python3 scripts/check_site.py`，提交并推送 `main`。
 - 给人和 Agent 的完整发布规则见 [AGENTS.md](./AGENTS.md)，新增条目可用 `python3 scripts/new_entry.py` 生成骨架。
@@ -56,6 +64,7 @@
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/new_entry.py --shelf 阅读笔记 --slug 我的笔记 --title '我的笔记' --summary '一句话说明'
+python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 拍摄笔记 --title '拍摄笔记' --summary '一句话说明'
 python3 scripts/build_index.py
 python3 scripts/check_site.py
 ```

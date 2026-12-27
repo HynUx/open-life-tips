@@ -34,6 +34,10 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:10px 0 12px;letter-spac
 .section-head h2{font-size:26px;margin:0;letter-spacing:-.01em}
 .section-count{font-size:13px;color:var(--muted)}
 .section-desc{color:var(--muted);margin:6px 0 18px;font-size:15px}
+.group+.group{margin-top:28px}
+.group-head{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.group-head h3{font-size:18px;line-height:1.4;margin:0}
+.group-count{font-size:12px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;min-height:196px}
 .card:hover{transform:translateY(-2px);border-color:#d5b9a8;box-shadow:0 12px 28px rgba(65,42,20,.08)}
@@ -75,7 +79,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 <section class="shelf" id="handbooks">
   <div class="section-head"><h2>专题手册</h2><span class="section-count">2 条</span></div>
   <p class="section-desc">围绕一个领域重新组织的系统读本：按章节学习，按版本迭代。</p>
-  <div class="cards">
+    <div class="cards">
       <a class="card" href="./看懂世界/" data-shelf="专题手册" data-topics="政经|宏观|地缘|方法" data-search="看懂世界 把 b 站 up 主「战国时代_姜汁汽水」127 条公开视频，整理成一套可追溯、可维护的宏观与地缘分析手册。 b站「战国时代_姜汁汽水」公开视频与图文（2024-04-19 至 2026-12-23） 维护中 专题手册 政经 宏观 地缘 方法">
         <div class="card-top">
           <span class="status status-maintain">维护中</span>
@@ -96,7 +100,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
         <div class="tags"><span class="tag">政经</span><span class="tag">产业</span><span class="tag">制度</span><span class="tag">中国</span></div>
         <div class="card-foot"><span class="source">B站「温竣岩」公开视频与可读图文（2022-04-23 至 2026-12-26）</span><span class="go">打开 →</span></div>
       </a>
-  </div>
+    </div>
 </section>
 </main>
 <footer><div class="wrap">由 <code>scripts/build_index.py</code> 生成 · 一个仓库，四个栏目，持续更新</div></footer>

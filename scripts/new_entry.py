@@ -9,7 +9,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from build_index import ROOT, SHELF_NAMES
+from build_index import ROOT, SHELF_GROUPS, SHELF_NAMES
 
 
 def _yaml_string(value: str) -> str:
@@ -19,6 +19,7 @@ def _yaml_string(value: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="在 open-life-tips 中创建一个新条目骨架")
     parser.add_argument("--shelf", required=True, choices=SHELF_NAMES, help="所属栏目")
+    parser.add_argument("--group", help="主题分组；仅 实用指南 必填（摄影/数码/出行/居家/吃喝）")
     parser.add_argument("--slug", required=True, help="条目目录名（建议短而稳定，不带日期和版本）")
     parser.add_argument("--title", help="条目标题，默认同 slug")
     parser.add_argument("--summary", default="待补充：一句话说明这条内容解决什么问题。")
@@ -31,7 +32,20 @@ def main() -> int:
     if not slug or any(ch in slug for ch in "/\\") or slug.startswith("."):
         print("错误：slug 不能包含路径分隔符，也不能以点开头。", file=sys.stderr)
         return 1
-    target = ROOT / args.shelf / slug
+    groups = SHELF_GROUPS.get(args.shelf)
+    if groups is not None:
+        if not args.group:
+            print(f"错误：--shelf {args.shelf} 必须同时指定 --group（{'、'.join(groups)}）。", file=sys.stderr)
+            return 1
+        if args.group not in groups:
+            print(f"错误：{args.shelf} 只允许 --group：{'、'.join(groups)}。", file=sys.stderr)
+            return 1
+        target = ROOT / args.shelf / args.group / slug
+    else:
+        if args.group:
+            print(f"错误：--shelf {args.shelf} 不使用 --group 分组。", file=sys.stderr)
+            return 1
+        target = ROOT / args.shelf / slug
     if target.exists():
         print(f"错误：{target.relative_to(ROOT)} 已存在。", file=sys.stderr)
         return 1
