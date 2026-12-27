@@ -78,6 +78,8 @@ python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 我的�
 
 当前 Pages 来源：`main` 分支根目录，站点基址 <https://hynux.github.io/open-life-tips/>。不要改部署分支或使用 force push；需要回滚用 `git revert`。
 
+如确需重写历史、force push、删除远端内容或修改仓库可见性等危险操作，必须先按全局规则完成**多个模型的独立复核**，再取得用户明确确认后才能执行；被拒绝的操作不得重试绕过。
+
 ## 4. 源项目逻辑对应关系
 
 | 源项目（逻辑名称；真实位置仅保存在本机私有规则） | 公开目标 |
