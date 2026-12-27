@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """Validate the published open-life-tips tree.
 
-Checks structure, metadata, generated pages, local links/anchors, local machine
-paths, secret patterns, and forbidden large/raw files. Network links are not
-fetched here.
+Checks structure, metadata, generated pages, local links/anchors, absolute
+filesystem paths in all public text (including docs), secret patterns, and
+forbidden large/raw files. Network links are not fetched here.
 """
 
 from __future__ import annotations
@@ -15,12 +14,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build_index import ROOT, SHELF_NAMES, SiteError, load_entries
+from build_catalog import ROOT, SHELF_NAMES, SiteError, load_entries
 
 ALLOWED_TOP_DIRS = set(SHELF_NAMES) | {"scripts", ".github"}
 ALLOWED_TOP_FILES = {
     "README.md",
-    "index.html",
+    "open-life-tips.html",
     "requirements.txt",
     ".gitignore",
     "AGENTS.md",
@@ -29,6 +28,7 @@ ALLOWED_TOP_FILES = {
     "CNAME",
     "404.html",
 }
+GENERIC_FILE_STEMS = {"index", "main", "default", "page"}
 TEXT_SUFFIXES = {
     ".html",
     ".md",
@@ -53,12 +53,19 @@ FORBIDDEN_SUFFIXES = {
     ".cookie",
 }
 MAX_FILE_SIZE = 25 * 1024 * 1024
-SCAN_EXEMPT_ROOT_FILES = {"AGENTS.md", "CONTRIBUTING.md"}
 
+URL_PATTERN = re.compile(r"https?://[^\s\"'<>)]+")
+
+# Build path patterns from components so this public checker does not contain
+# literal absolute filesystem paths itself.
+_ABS_ROOTS = (
+    "Users", "Volumes", "home", "root", "private", "Applications",
+    "mnt", "media", "tmp", "var", "etc", "opt", "srv", "usr", "bin", "lib",
+)
 LOCAL_PATH_PATTERNS = {
-    "用户目录绝对路径": re.compile(r"removed-local-path"),
-    "外置卷绝对路径": re.compile(r"removed-local-path"),
-    "本地 file:// 链接": re.compile(r"removed-local-path", re.I),
+    "绝对目录路径": re.compile(r"(?<![\w/])/(?:" + "|".join(_ABS_ROOTS) + r")(?=/|$)"),
+    "Windows 绝对目录路径": re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:\\"),
+    "本地文件 URL": re.compile("file:" + "//" + "/", re.I),
 }
 SECRET_PATTERNS = {
     "OpenAI 风格密钥": re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
@@ -66,6 +73,13 @@ SECRET_PATTERNS = {
     "私钥块": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
 }
 SKIP_SCHEMES = {"http", "https", "mailto", "tel", "javascript", "data", "blob"}
+BINARY_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
+# Construct markers from parts so this checker never contains literal local paths.
+BINARY_PATH_MARKERS = [
+    ("绝对目录路径", ("/" + "Users" + "/").encode()),
+    ("绝对目录路径", ("/" + "Volumes" + "/").encode()),
+    ("本地文件 URL", ("file:" + "//" + "/").encode()),
+]
 
 
 class LinkParser(HTMLParser):
@@ -108,8 +122,6 @@ def _published_files() -> list[Path]:
 def _is_published_text(rel: Path) -> bool:
     if rel.parts[0] in {"scripts", ".github"} or rel.name.startswith("."):
         return False
-    if len(rel.parts) == 1 and rel.name in SCAN_EXEMPT_ROOT_FILES:
-        return False
     return rel.suffix.lower() in TEXT_SUFFIXES
 
 
@@ -124,6 +136,8 @@ def _check_structure(failures: list[str]) -> None:
 
     for path in _published_files():
         rel = path.relative_to(ROOT)
+        if path.stem.lower() in GENERIC_FILE_STEMS:
+            failures.append(f"使用了无信息量的通用文件名：{rel}（请改为表达内容/用途的名称）")
         if path.suffix.lower() in FORBIDDEN_SUFFIXES:
             failures.append(f"发现不应进入发布仓库的大体积/原始文件：{rel}")
         if path.stat().st_size > MAX_FILE_SIZE:
@@ -138,8 +152,9 @@ def _scan_text(failures: list[str]) -> None:
         if not _is_published_text(rel):
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
+        scrubbed = URL_PATTERN.sub("", text)
         for label, pattern in LOCAL_PATH_PATTERNS.items():
-            if pattern.search(text):
+            if pattern.search(scrubbed):
                 failures.append(f"{rel}：包含{label}")
         for label, pattern in SECRET_PATTERNS.items():
             if pattern.search(text):
@@ -156,6 +171,22 @@ def _scan_text(failures: list[str]) -> None:
                     failures.append(f"{rel}：manifest 图标不存在 {src}")
 
 
+def _scan_binary(failures: list[str]) -> None:
+    """Catch local paths embedded uncompressed in PDF/Image files.
+
+    Compressed PDF text still requires a text/metadata check when publishing
+    (see AGENTS.md); this is the zero-dependency raw-bytes safety net in CI.
+    """
+    for path in _published_files():
+        if path.suffix.lower() not in BINARY_SUFFIXES:
+            continue
+        data = path.read_bytes()
+        rel = path.relative_to(ROOT)
+        for label, marker in BINARY_PATH_MARKERS:
+            if marker in data:
+                failures.append(f"{rel}：二进制内容包含{label}")
+
+
 def _check_entries(failures: list[str]) -> list[dict]:
     try:
         entries = load_entries()
@@ -163,9 +194,9 @@ def _check_entries(failures: list[str]) -> list[dict]:
         failures.append(str(exc))
         return []
     for entry in entries:
-        index_path = entry["path"] / "index.html"
-        if not index_path.is_file():
-            failures.append(f"{entry['rel']}/index.html 不存在（先运行 scripts/build_index.py）")
+        page_path = entry["path"] / entry["page"]
+        if not page_path.is_file():
+            failures.append(f"{entry['rel']}/{entry['page']} 不存在（先运行 scripts/build_catalog.py）")
     return entries
 
 
@@ -216,10 +247,9 @@ def _check_links(failures: list[str]) -> tuple[int, int, int]:
                 failures.append(f"{source.relative_to(ROOT)}：链接越出仓库 {raw[:100]}")
                 continue
             if target.is_dir():
-                for candidate in (target / "index.html", target / "README.md"):
-                    if candidate.is_file():
-                        target = candidate
-                        break
+                candidate = target / "README.md"
+                if candidate.is_file():
+                    target = candidate
             if not target.is_file():
                 failures.append(f"{source.relative_to(ROOT)}：站内链接不存在 {raw[:120]}")
                 continue
@@ -240,6 +270,7 @@ def main() -> int:
     failures: list[str] = []
     _check_structure(failures)
     _scan_text(failures)
+    _scan_binary(failures)
     entries = _check_entries(failures)
     html_count, link_count, anchor_count = _check_links(failures)
     if failures:

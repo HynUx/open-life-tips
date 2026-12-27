@@ -1,7 +1,7 @@
 {
   "name": "Pocket 4 零基础手册",
   "short_name": "Pocket 4",
-  "start_url": "./index.html",
+  "start_url": "./pocket4-使用手册.html",
   "display": "standalone",
   "background_color": "#FAF6F2",
   "theme_color": "#E8552F",

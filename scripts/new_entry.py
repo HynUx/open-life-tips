@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Create a new entry skeleton under one of the four shelves."""
 
 from __future__ import annotations
@@ -9,7 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from build_index import ROOT, SHELF_GROUPS, SHELF_NAMES
+from build_catalog import ROOT, SHELF_GROUPS, SHELF_NAMES, SiteError, validate_page_name
 
 
 def _yaml_string(value: str) -> str:
@@ -21,6 +20,7 @@ def main() -> int:
     parser.add_argument("--shelf", required=True, choices=SHELF_NAMES, help="所属栏目")
     parser.add_argument("--group", help="主题分组；仅 实用指南 必填（摄影/数码/出行/居家/吃喝）")
     parser.add_argument("--slug", required=True, help="条目目录名（建议短而稳定，不带日期和版本）")
+    parser.add_argument("--page", help="内容页的 .html 文件名（有信息量；默认 <slug>.html；禁止 index/main/page 等通用名）")
     parser.add_argument("--title", help="条目标题，默认同 slug")
     parser.add_argument("--summary", default="待补充：一句话说明这条内容解决什么问题。")
     parser.add_argument("--topics", default="", help="主题标签，用逗号分隔")
@@ -49,6 +49,11 @@ def main() -> int:
     if target.exists():
         print(f"错误：{target.relative_to(ROOT)} 已存在。", file=sys.stderr)
         return 1
+    try:
+        page = validate_page_name(args.page or f"{slug}.html")
+    except SiteError as exc:
+        print(f"错误：{exc}", file=sys.stderr)
+        return 1
     title = (args.title or slug).strip()
     topics = [item.strip() for item in args.topics.replace("，", ",").split(",") if item.strip()]
     if not topics:
@@ -65,6 +70,7 @@ def main() -> int:
             'version: "v1.0"',
             f"updated: {date.today().isoformat()}",
             "order: 100",
+            f"page: {_yaml_string(page)}",
             "",
         ]
     )
@@ -79,7 +85,7 @@ def main() -> int:
                 "- 来源：待补充",
                 "- 状态：首次发布",
                 "",
-                "在这里写正文。只要保存 `README.md`，运行 `build_index.py` 会自动生成阅读页 `index.html`。",
+                f"在这里写正文。只要保存 `README.md`，运行 `scripts/build_catalog.py` 会按 `meta.yml` 的 `page` 自动生成阅读页 `{page}`。",
                 "",
             ]
         ),
@@ -87,8 +93,8 @@ def main() -> int:
     )
     print(f"已创建 {target.relative_to(ROOT)}/（meta.yml + README.md）")
     print("下一步：")
-    print("  1. 编辑 meta.yml 与 README.md（或放入现成的 index.html / files/）")
-    print("  2. python3 scripts/build_index.py")
+    print(f"  1. 编辑 meta.yml 与 README.md（或放入内容页 {page} / files/）")
+    print("  2. python3 scripts/build_catalog.py")
     print("  3. python3 scripts/check_site.py")
     return 0
 

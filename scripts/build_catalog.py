@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """Build the catalog pages and Markdown-based note pages for open-life-tips.
 
 Usage:
-    python3 scripts/build_index.py
-    python3 scripts/build_index.py --check
+    python3 scripts/build_catalog.py
+    python3 scripts/build_catalog.py --check
 """
 
 from __future__ import annotations
@@ -19,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://hynux.github.io/open-life-tips/"
-AUTO_MARKER = "<!-- generated-by: open-life-tips/build_index.py -->"
+AUTO_MARKER = "<!-- generated-by: open-life-tips/build_catalog.py -->"
 
 SHELVES = [
     {
@@ -54,7 +53,16 @@ STATUS_CLASS = {
     "快照": "status-snapshot",
     "已归档": "status-archived",
 }
-REQUIRED_FIELDS = ("title", "summary", "topics", "source", "status", "updated")
+REQUIRED_FIELDS = ("title", "summary", "topics", "source", "status", "updated", "page")
+RESERVED_PAGE_NAMES = {
+    "index.html",
+    "index.htm",
+    "default.html",
+    "main.html",
+    "page.html",
+    "home.html",
+    "readme.html",
+}
 
 
 class SiteError(Exception):
@@ -137,6 +145,21 @@ def _clean_topics(value) -> list[str]:
     return topics
 
 
+def validate_page_name(value) -> str:
+    """Require a descriptive HTML filename; reject generic placeholder names."""
+    if not isinstance(value, str) or not value.strip():
+        raise SiteError("page 不能为空，必须填写有信息量的 HTML 文件名")
+    name = value.strip()
+    if "/" in name or "\\" in name or name.startswith(".") or not name.lower().endswith(".html"):
+        raise SiteError(f"page 必须是同目录下的 .html 文件名，不能含路径：{name}")
+    if name.lower() in RESERVED_PAGE_NAMES:
+        raise SiteError(f"page 不能使用无信息量的通用命名：{name}")
+    stem = name[:-5].strip(" .-_")
+    if len(stem) < 2:
+        raise SiteError(f"page 文件名信息量不足：{name}")
+    return name
+
+
 def _load_entry(shelf: dict, shelf_index: int, group: str, entry_dir: Path) -> dict:
     rel = entry_dir.relative_to(ROOT)
     meta = load_meta(entry_dir / "meta.yml")
@@ -161,16 +184,19 @@ def _load_entry(shelf: dict, shelf_index: int, group: str, entry_dir: Path) -> d
     if not isinstance(order, int):
         raise SiteError(f"{rel}/meta.yml 的 order 必须是整数")
     topics = _clean_topics(meta["topics"])
+    page = validate_page_name(meta["page"])
     readme = entry_dir / "README.md"
     if not readme.is_file() or not readme.read_text(encoding="utf-8").strip():
         raise SiteError(f"{rel}/README.md 不存在或为空")
-    url = f"{shelf['name']}/{group}/{entry_dir.name}/" if group else f"{shelf['name']}/{entry_dir.name}/"
+    base = f"{shelf['name']}/{group}/{entry_dir.name}/" if group else f"{shelf['name']}/{entry_dir.name}/"
+    url = f"{base}{page}"
     return {
         "shelf": shelf["name"],
         "shelf_slug": shelf["slug"],
         "shelf_index": shelf_index,
         "group": group,
         "slug": entry_dir.name,
+        "page": page,
         "path": entry_dir,
         "rel": rel.as_posix(),
         "url": url,
@@ -384,7 +410,7 @@ def _catalog_page(
 {toolbar_html}
 {sections_html}
 </main>
-<footer><div class="wrap">由 <code>scripts/build_index.py</code> 生成 · 一个仓库，四个栏目，持续更新</div></footer>
+<footer><div class="wrap">由 <code>scripts/build_catalog.py</code> 生成 · 一个仓库，四个栏目，持续更新</div></footer>
 {js}
 </body>
 </html>
@@ -541,7 +567,7 @@ def build_home_html(entries: list[dict]) -> str:
   apply();
 }})();
 </script>"""
-    return _catalog_page(
+    page = _catalog_page(
         "open-life-tips",
         "生活经验与专题知识库。一个仓库，四个栏目，持续生长。",
         stats,
@@ -550,6 +576,9 @@ def build_home_html(entries: list[dict]) -> str:
         sections_html,
         js,
     )
+    # GitHub Pages (Jekyll) builds this page to the site root; no generic
+    # index.html needs to exist in the source repository.
+    return "---\nlayout: null\npermalink: /\n---\n{% raw %}\n" + page + "\n{% endraw %}\n"
 
 
 def build_shelf_html(shelf: dict, entries: list[dict], all_count: int) -> str:
@@ -614,7 +643,7 @@ def build_root_readme(entries: list[dict]) -> str:
     lines = [
         "# open-life-tips",
         "",
-        "<!-- 自动生成：python3 scripts/build_index.py；请勿手改 -->",
+        "<!-- 自动生成：python3 scripts/build_catalog.py；请勿手改 -->",
         "",
         "> 生活经验与专题知识库：一个仓库、四个栏目、持续生长。",
         "",
@@ -626,7 +655,7 @@ def build_root_readme(entries: list[dict]) -> str:
     for shelf, shelf_entries in _shelf_map(entries):
         if not shelf_entries:
             continue
-        lines += [f"### [{shelf['name']}](./{shelf['name']}/)", "", shelf["description"], ""]
+        lines += [f"### {shelf['name']}", "", shelf["description"], ""]
         groups_cfg = SHELF_GROUPS.get(shelf["name"])
         if groups_cfg:
             for group_name in groups_cfg:
@@ -642,9 +671,9 @@ def build_root_readme(entries: list[dict]) -> str:
         "",
         "- 一级目录固定为四个内容栏目：`实用指南`、`专题手册`、`报告与趋势`、`阅读笔记`；主题写进 `meta.yml` 的 `topics`，不再新建主题一级目录。",
         "- `实用指南/` 先按生活主题分组：`实用指南/<主题>/<条目>/`（摄影、数码、出行、居家、吃喝）；`专题手册/`、`报告与趋势/`、`阅读笔记/` 为 `栏目/<条目>/`。",
-        "- 每个条目至少包含 `meta.yml` 与 `README.md`；网页型内容再放 `index.html`，附件放 `files/`。只有 README 的条目由脚本生成阅读页。",
+        "- 每个条目至少包含 `meta.yml` 与 `README.md`；`meta.yml` 的 `page` 指定有信息量的内容页文件名（禁止 `index.html`、`main.html`、`page.html` 等通用命名）；只有 README 的条目由脚本按 `page` 生成阅读页，附件放 `files/`。",
         "- 生命周期写进 `meta.yml` 的 `status`（`维护中` / `常青` / `快照` / `已归档`），不建 `归档/` 目录，不改原 URL。",
-        "- 新增条目、更新内容或调整分类后，运行 `python3 scripts/build_index.py && python3 scripts/check_site.py`，提交并推送 `main`。",
+        "- 新增条目、更新内容或调整分类后，运行 `python3 scripts/build_catalog.py && python3 scripts/check_site.py`，提交并推送 `main`。",
         "- 给人和 Agent 的完整发布规则见 [AGENTS.md](./AGENTS.md)，新增条目可用 `python3 scripts/new_entry.py` 生成骨架。",
         "",
         "## 本地命令",
@@ -653,7 +682,7 @@ def build_root_readme(entries: list[dict]) -> str:
         "python3 -m pip install -r requirements.txt",
         "python3 scripts/new_entry.py --shelf 阅读笔记 --slug 我的笔记 --title '我的笔记' --summary '一句话说明'",
         "python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 拍摄笔记 --title '拍摄笔记' --summary '一句话说明'",
-        "python3 scripts/build_index.py",
+        "python3 scripts/build_catalog.py",
         "python3 scripts/check_site.py",
         "```",
         "",
@@ -668,7 +697,7 @@ def build_shelf_readme(shelf: dict, entries: list[dict]) -> str:
     lines = [
         f"# {shelf['name']}",
         "",
-        "<!-- 自动生成：python3 scripts/build_index.py；请勿手改 -->",
+        "<!-- 自动生成：python3 scripts/build_catalog.py；请勿手改 -->",
         "",
         f"> {shelf['description']}",
         "",
@@ -710,6 +739,7 @@ def build_note_page(entry: dict) -> str:
     source = readme.read_text(encoding="utf-8")
     # The README's own H1 is the document title; avoid duplicating it in a separate header.
     body = _markdown_to_html(source)
+    back_prefix = "../../../" if entry["group"] else "../../"
     return f"""<!doctype html>
 {AUTO_MARKER}
 <html lang="zh-CN">
@@ -720,11 +750,11 @@ def build_note_page(entry: dict) -> str:
 <style>{READING_CSS}</style>
 </head>
 <body>
-<nav class="topbar"><div class="wrap"><a href="../../">← 返回 open-life-tips</a><span>{_esc(entry['shelf'])} / {_esc(entry['slug'])}</span></div></nav>
+<nav class="topbar"><div class="wrap"><a href="{back_prefix}">← 返回 open-life-tips</a><span>{_esc(entry['shelf'])} / {_esc(entry['slug'])}</span></div></nav>
 <article class="doc">
 {body}
 </article>
-<footer class="pagefoot">由 <code>scripts/build_index.py</code> 从 README.md 生成 · 条目更新日期 {_esc(entry['updated'])}</footer>
+<footer class="pagefoot">由 <code>scripts/build_catalog.py</code> 从 README.md 生成 · 条目更新日期 {_esc(entry['updated'])}</footer>
 </body>
 </html>
 """
@@ -733,17 +763,16 @@ def build_note_page(entry: dict) -> str:
 def build_outputs(entries: list[dict] | None = None) -> dict[Path, str]:
     entries = load_entries() if entries is None else entries
     outputs: dict[Path, str] = {}
-    outputs[ROOT / "index.html"] = build_home_html(entries)
+    outputs[ROOT / "open-life-tips.html"] = build_home_html(entries)
     outputs[ROOT / "README.md"] = build_root_readme(entries)
-    for shelf, group in _shelf_map(entries):
-        outputs[ROOT / shelf["name"] / "index.html"] = build_shelf_html(shelf, entries, len(entries))
+    for shelf, _ in _shelf_map(entries):
         outputs[ROOT / shelf["name"] / "README.md"] = build_shelf_readme(shelf, entries)
     for entry in entries:
-        index_path = entry["path"] / "index.html"
-        if index_path.exists() and not _is_auto_page(index_path):
+        page_path = entry["path"] / entry["page"]
+        if page_path.exists() and not _is_auto_page(page_path):
             # Authored page (single-file handbook, standalone HTML app, etc.): keep it.
             continue
-        outputs[index_path] = build_note_page(entry)
+        outputs[page_path] = build_note_page(entry)
     return outputs
 
 
@@ -763,7 +792,7 @@ def main(argv: list[str] | None = None) -> int:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 stale.append(path.relative_to(ROOT))
         if stale:
-            print("以下生成物缺失或过期，请运行 python3 scripts/build_index.py：")
+            print("以下生成物缺失或过期，请运行 python3 scripts/build_catalog.py：")
             for path in stale:
                 print(f"  - {path}")
             return 1
@@ -772,7 +801,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")
-    print(f"已生成 {len(outputs)} 个文件（首页、栏目页、README 与 Markdown 阅读页）")
+    print(f"已生成 {len(outputs)} 个文件（首页、README 与 Markdown 阅读页）")
     return 0
 
 

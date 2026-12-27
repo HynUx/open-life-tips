@@ -1,6 +1,6 @@
 # 维护与元数据说明
 
-面向人类维护者的简版规则；Agent 执行时必须同时遵循 [AGENTS.md](./AGENTS.md)。
+面向人类维护者的简版规则；Agent 执行时必须同时遵循 [AGENTS.md](./AGENTS.md)。**所有公开文本一律禁止绝对目录路径、真实用户名、设备名、私有源目录和本地文件 URL，只写相对路径或占位符。**
 
 ## 一条内容怎么放
 
@@ -28,6 +28,7 @@ open-life-tips/
 | `source` | 是 | 来源、作者或机构，可带日期与版本 |
 | `status` | 是 | `维护中` / `常青` / `快照` / `已归档` |
 | `updated` | 是 | 本条目最近一次更新日期，`YYYY-MM-DD` |
+| `page` | 是 | 内容页文件名（同目录下的 `.html`，必须有信息量，如 `看懂世界-手册.html`）；禁止 `index.html`、`main.html`、`page.html`、`default.html` 等通用命名 |
 | `version` | 否 | 内容版本，如 `v1.2`、`第一版` |
 | `order` | 否 | 同栏目排序，小号在前，默认 999 |
 
@@ -42,18 +43,18 @@ python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 我的�
   --title "我的拍摄笔记" --summary "一句话说明" --topics "摄影,教程"
 ```
 
-随后编辑该目录的 `meta.yml` 与 `README.md`。如果放入现成 `index.html`，构建器会保留它；否则根据 `README.md` 生成阅读页。
+随后编辑该目录的 `meta.yml` 与 `README.md`。如果放入文件名为 `page` 的现成内容页，构建器会保留它；否则会根据 `README.md` 生成同名阅读页。`--page` 可指定有信息量的文件名，默认 `<slug>.html`。
 
 ## 更新已有条目
 
 1. 在源项目修改并导出清洁发布包；
-2. 替换条目内 `index.html` / `files/` 与 `README.md`；
+2. 替换条目内 `page` 指定的内容页 / `files/` 与 `README.md`；
 3. 更新 `meta.yml` 的 `version`、`updated`；
 4. 运行：
 
    ```bash
    python3 -m pip install -r requirements.txt
-   python3 scripts/build_index.py
+   python3 scripts/build_catalog.py
    python3 scripts/check_site.py
    ```
 
@@ -62,7 +63,8 @@ python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 我的�
 ## 常见错误
 
 - 不要把长手册拆成独立仓库或独立 Pages；
-- 不要复制 `removed-local-path`、`removed-local-path`、`file://` 路径；
+- 不要复制本机绝对目录、用户目录、挂载卷、设备名或本地文件 URL；一律使用仓库内相对路径或通用占位符；
 - 不要把原始字幕、视频、凭据或未核验外链放进仓库；
-- 不要直接手改根目录或栏目的 `README.md`、`index.html`；
+- 不要直接手改自动生成的根 `README.md`、`open-life-tips.html` 或栏目 `README.md`；
+- 不要用 `index`、`main`、`page` 等无信息量名称命名内容页、脚本或资源；
 - 不再为旧路径保留跳转页；目录或 URL 变更后，以首页生成的链接为准并同步更新引用。
