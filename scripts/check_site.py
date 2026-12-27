@@ -17,12 +17,7 @@ from urllib.parse import unquote, urlsplit
 
 from build_index import ROOT, SHELF_NAMES, SiteError, load_entries
 
-LEGACY_DIRS = {"摄影", "数码"}
-LEGACY_REDIRECTS = {
-    "摄影/pocket4-使用手册/index.html": "../../实用指南/摄影/pocket4-使用手册/",
-    "数码/opencode-go-dsh-mac-教程/index.html": "../../实用指南/数码/opencode-go-dsh-mac-教程/",
-}
-ALLOWED_TOP_DIRS = set(SHELF_NAMES) | LEGACY_DIRS | {"scripts", ".github"}
+ALLOWED_TOP_DIRS = set(SHELF_NAMES) | {"scripts", ".github"}
 ALLOWED_TOP_FILES = {
     "README.md",
     "index.html",
@@ -126,26 +121,6 @@ def _check_structure(failures: list[str]) -> None:
             failures.append(f"根目录出现未约定目录：{path.name}/（请归入四个栏目之一）")
         if path.is_file() and path.name not in ALLOWED_TOP_FILES:
             failures.append(f"根目录出现未约定文件：{path.name}")
-
-    for old_dir in sorted(LEGACY_DIRS):
-        base = ROOT / old_dir
-        if not base.is_dir():
-            failures.append(f"旧链接跳转目录缺失：{old_dir}/")
-            continue
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(ROOT).as_posix()
-                if rel not in LEGACY_REDIRECTS:
-                    failures.append(f"旧目录中不应新增文件：{rel}（旧目录只保留跳转页）")
-
-    for rel, target in LEGACY_REDIRECTS.items():
-        path = ROOT / rel
-        if not path.is_file():
-            failures.append(f"缺少旧链接跳转页：{rel}")
-            continue
-        content = path.read_text(encoding="utf-8")
-        if f'url={target}' not in content:
-            failures.append(f"旧链接跳转目标不正确：{rel} 应跳到 {target}")
 
     for path in _published_files():
         rel = path.relative_to(ROOT)

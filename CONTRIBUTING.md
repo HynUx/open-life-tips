@@ -65,4 +65,4 @@ python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 我的�
 - 不要复制 `removed-local-path`、`removed-local-path`、`file://` 路径；
 - 不要把原始字幕、视频、凭据或未核验外链放进仓库；
 - 不要直接手改根目录或栏目的 `README.md`、`index.html`；
-- 不要删除旧条目的 URL。需要迁移时，在旧路径留跳转页。
+- 不再为旧路径保留跳转页；目录或 URL 变更后，以首页生成的链接为准并同步更新引用。
