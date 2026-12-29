@@ -68,3 +68,9 @@ python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 我的�
 - 不要直接手改自动生成的根 `README.md`、`open-life-tips.html` 或栏目 `README.md`；
 - 不要用 `index`、`main`、`page` 等无信息量名称命名内容页、脚本或资源；
 - 不再为旧路径保留跳转页；目录或 URL 变更后，以首页生成的链接为准并同步更新引用。
+
+## 许可
+
+本仓库原创内容采用 **MIT + NO CLAUDE License（MITNC-1.0）**，SPDX 标识：`LicenseRef-MITNC-1.0`；完整条款见 [LICENSE](./LICENSE)。该许可为 source-available，并非 OSI 认证的开源许可。
+
+第三方报告、视频、文章、商标、链接和引文归各自权利人，不在本许可范围内；引用时请保持简短并注明出处。

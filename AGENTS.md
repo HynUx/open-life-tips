@@ -101,3 +101,10 @@ python3 scripts/new_entry.py --shelf 实用指南 --group 摄影 --slug 我的�
 ## 6. 规则变更
 
 若修改栏目、字段、发布流程或隐私检查，同步更新：本文件、`CONTRIBUTING.md`、`scripts/`、全局/工作区规则、共享技能与源项目维护文档中的发布入口。
+
+## 7. 许可与第三方内容
+
+- 本仓库原创内容采用 **MIT + NO CLAUDE License（MITNC-1.0）**，SPDX 标识：`LicenseRef-MITNC-1.0`；完整条款见根目录 [LICENSE](./LICENSE)。这是 source-available 许可，不是 OSI 认证的开源许可。
+- 新增原创内容默认按 MITNC-1.0 发布；不得移除 `LICENSE`、版权与许可声明、SPDX 标识或第 2 节（NO CLAUDE EXCLUSION）。
+- 第三方报告、视频、文章、商标、链接及引文仍归各自权利人，不在本许可范围内；只保留必要短引文、出处标注与独立解读，不得因本许可对第三方作品重新许可。
+- 引入外部代码或内容前须确认版权归属并保留原始许可与归属声明；权利不清的第三方内容不得纳入本仓库。
